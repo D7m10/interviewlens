@@ -1,0 +1,74 @@
+# InterviewLens — Architecture
+
+## Data flow
+
+```mermaid
+flowchart LR
+    U[User uploads mp4/mov/webm/mkv/mp3/wav/m4a] --> API[FastAPI POST /api/jobs]
+    API -->|probe + save| J[(backend/data/jobs/&lt;id&gt;/)]
+    API -->|BackgroundTask| P
+
+    subgraph P[Pipeline · app/pipeline]
+        E[extract.py<br/>FFmpeg → 16 kHz WAV] --> T[transcribe.py<br/>faster-whisper<br/>word timestamps]
+        T --> S[vad.py Silero VAD<br/>+ segment.py Q/A split<br/>Gemini ▸ heuristic fallback]
+        S --> A[audio_features.py<br/>librosa RMS dB + pYIN pitch<br/>frame-level cache]
+        A --> V[video_features.py<br/>OpenCV + MediaPipe Pose/Face<br/>5 fps landmark cache]
+        V --> AA[answer_analysis.py<br/>per-answer metrics<br/>+ content flags Gemini ▸ embeddings]
+        AA --> CD[change_detection.py<br/>baseline = median<br/>robust z = x−med / 1.4826·MAD<br/>trends: Spearman, thirds, types]
+        CD --> R[report.py<br/>AR/EN templates<br/>observations · tips · warnings]
+    end
+
+    R --> J
+    J --> G1[GET /api/jobs/id] & G2[GET /report] & G3[GET /media · HTTP Range] & G4[GET /export HTML]
+    FE[React + Vite + Tailwind<br/>RTL/i18n] --> G1 & G2 & G3 & G4
+    FE -->|PUT /segments| RC[runner.recompute<br/>no re-transcription]
+    RC --> AA
+```
+
+## Stages and status
+
+`queued → extracting_audio → transcribing → segmenting → audio_analysis → video_analysis → answer_analysis → change_detection → done` (or `error`).
+Status lives in `status.json` (stage, progress %, error); the frontend polls `GET /api/jobs/{id}` every second.
+Jobs run one at a time (a lock) to keep a laptop responsive.
+
+## Per-answer metrics
+
+| Metric | How |
+|---|---|
+| `silence_before_s` | end of the last question word → start of the first VAD speech segment of the reply (falls back to word timing) |
+| `pause_count`, `pause_total_s`, `pauses_per_min` | gaps ≥ 0.7 s between Silero speech segments inside the answer |
+| `speech_rate_wpm` | answer words ÷ (answer duration − pauses) |
+| `filler_count`, `fillers_per_100_words` | configurable EN/AR filler lists + regexes for elongations (umm, uhh, اممم, آآ); "like" is skipped after "I/would/…" (verb use); "أم" (= "or") is never counted |
+| `loudness_mean_db`, `loudness_var` | librosa RMS in dB over speech frames (mean, std) |
+| `pitch_var` | std of pYIN f0 in semitones around the answer median |
+| `head_movement` | mean frame-to-frame nose displacement (% of frame) |
+| `posture_shift_events` / `_per_min` | shoulder-midpoint moves > 25 % of shoulder width vs. its median over the previous 2 s (1 s refractory) |
+| `gaze_away_ratio` | share of frames where head yaw/pitch (from the Face Landmarker transformation matrix) differs > 20°/15° from the person's own median direction |
+| `repetitive_movement_count` / `_per_min` | peaks of head+wrist speed above the person's own median + 3·MAD |
+| content flags | `answered`, `off_topic`, `has_example`, `length_label`, `organization`, `question_type`, `evidence_quote` |
+
+## Change-detection engine
+
+* Baseline = median of each metric across all answers.
+* Robust z = `(x − median) / (1.4826 · MAD)`. If MAD = 0, the scale falls back to `1.2533 · mean absolute deviation`; if that is also 0 all z = 0.
+* A metric is flagged when `|z| ≥ Z_THRESHOLD` (default 1.5) **and** the absolute difference ≥ a per-metric minimum (silence 1 s, rate 15 wpm, fillers 2.5/100 words, pauses 2/min, …, see `METRIC_SPECS`). Needs ≥ 3 answers.
+* Table arrows (↑ ↓ =) use a looser rule (|z| ≥ 1 and ≥ half the minimum difference).
+* Flags of one answer are merged into one observation card. Timestamp: end of question (long silence) ▸ densest 10 s filler cluster ▸ longest pause ▸ answer start.
+* Trends: Spearman ρ of each metric vs. answer order (reported when |ρ| ≥ 0.6 and first→last third change is meaningful), first third vs. last third, and question-type group means (technical vs. personal vs. behavioral). Otherwise "No clear change".
+* Observation, trend and tip texts are deterministic templates in Arabic and English — no LLM writes them.
+
+## Decisions (documented as requested)
+
+* **Python version**: works on 3.10–3.12 (3.11 recommended). The dev machine had 3.10 / 3.13; MediaPipe and the torch stack are most reliable on ≤ 3.12.
+* **FFmpeg**: system `ffmpeg` if found, otherwise the binary from the `imageio-ffmpeg` pip package, so setup works without installing FFmpeg. `ffprobe` is not required (we parse `ffmpeg -i` output).
+* **Storage**: plain JSON + `.npz` files per job (no DB). Frame-level audio/video features are cached so editing segments recomputes in seconds.
+* **Speaker separation**: no diarization (keeps it light). Questions are found by Gemini from the transcript, or by the heuristic; the user can fix boundaries in "Edit segments".
+* **Heuristic Q/A split**: a sentence is a question if it ends in `?`/`؟` (≥ 3 words) or starts with an Arabic/English question word (≥ 4 words) after a pause ≥ 0.6 s. Short "?" right after speech inside an answer is treated as rhetorical.
+* **Gaze**: approximated by head pose relative to the person's *own* usual direction (camera placement varies), not eye tracking.
+* **Video sampling**: 5 fps, frames downscaled to 640 px wide; MediaPipe face blendshapes are disabled (no expression analysis).
+* **Whisper**: `vad_filter=True` to suppress hallucinations on silence; `condition_on_previous_text=False` to avoid repetition loops; filler-rich `initial_prompt`.
+* **Pitch**: pYIN on audio resampled to 8 kHz with 40 ms hop, in 60 s chunks (speech f0 < 400 Hz) — ~2–4× faster on CPU.
+* **Routing**: hash router (`#/report/<id>`) so the built frontend can be served by FastAPI as static files without server-side SPA fallbacks.
+* **Timeline direction**: always LTR (like the video's own seek bar) even in Arabic RTL mode.
+* **Demo**: `/api/demo` serves `backend/demo_data/demo_report.json` (from `scripts/precompute_demo.py`, git-ignored because it contains a real transcript) or else the committed, clearly fictional `sample_report.json` (generated by `scripts/make_sample_report.py`). With no media, the report page uses a virtual clock so click-to-seek still works.
+* **Ethics**: hard rules live in `config.HARD_RULES` (sent to Gemini as system prompt), templates avoid psychological vocabulary and a unit test checks report text for forbidden words.
