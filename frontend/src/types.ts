@@ -3,28 +3,45 @@ export type Bi = { ar: string; en: string }
 
 export interface Word { w: string; s: number; e: number }
 
+export type QType = 'personal' | 'technical' | 'behavioral' | 'other'
+export type PointStatus = 'covered' | 'partial' | 'not_covered'
+export type MatchStatus = 'answered' | 'partial' | 'not_answered' | 'not_detected'
+export type Decision = 'advance' | 'hold' | 'reject' | 'undecided'
+
+export interface PointCoverage { point: string; status: PointStatus; quote: string; time_s: number | null }
+
 export interface Content {
   answered?: 'yes' | 'partial' | 'no'
   off_topic?: boolean
   has_example?: boolean
   length_label?: 'too_short' | 'ok' | 'too_long'
   organization?: 'organized' | 'somewhat' | 'fragmented'
-  question_type?: 'personal' | 'technical' | 'behavioral' | 'other'
+  question_type?: QType
   evidence_quote?: string
+  summary?: string
+  summary_source?: string
+  points?: PointCoverage[]
 }
 
 export type Metrics = Record<string, number | null | undefined | unknown>
 
 export interface Question {
   index: number
+  question_id: string | null
+  source: 'entered' | 'additional' | 'detected'
   question_text: string
   question_title?: string
+  spoken_text?: string
   q_start: number
   q_end: number
   a_start: number
   a_end: number
   metrics: Metrics
   content: Content
+  match_status: MatchStatus
+  points_covered: number
+  points_partial: number
+  points_total: number
   z: Record<string, number | null>
   flags: Record<string, 'higher' | 'lower'>
   indicators: Record<string, 'up' | 'down' | 'same' | 'na'>
@@ -43,6 +60,7 @@ export interface Evidence {
 export interface Observation {
   id: string
   question_index: number
+  question_id: string | null
   question_title: string
   timestamp_s: number
   timestamp: string
@@ -61,7 +79,7 @@ export interface TipEvidence {
   baseline: number | null
 }
 
-export interface Tip { id: string; key: string; text: Bi; evidence: TipEvidence[] }
+export interface Tip { id: string; key: string; question_index: number | null; text: Bi; evidence: TipEvidence[] }
 
 export interface StartEndRow { metric: string; first: number; last: number; changed: boolean; direction: string }
 
@@ -71,6 +89,25 @@ export interface Trends {
   by_type: Record<string, Record<string, number | null>>
   type_comparisons: { metric: string; type_a: string; type_b: string; a: number; b: number }[]
   statements: { kind: string; metric: string | null; text: Bi }[]
+}
+
+export interface QuestionDef { id?: string; order?: number; text: string; type: QType; expected_points: string[] }
+
+export interface EnteredQuestion extends QuestionDef {
+  id: string
+  order: number
+  status: 'detected' | 'not_detected'
+  segment_index: number | null
+  match_status: MatchStatus
+}
+
+export interface InterviewInfo {
+  id: string
+  job_title: string
+  language: 'ar' | 'en' | 'auto'
+  candidate_label: string
+  criteria: string
+  created_at: number
 }
 
 export interface Report {
@@ -83,6 +120,9 @@ export interface Report {
   is_sample?: boolean
   media_url: string | null
   disclaimer: Bi
+  interview: InterviewInfo | null
+  entered_questions: EnteredQuestion[]
+  not_detected: string[]
   warnings: { code: string; text: Bi }[]
   metric_specs: Record<string, { min_diff: number; unit: string; name: Bi }>
   baseline: Record<string, number | null>
@@ -100,3 +140,23 @@ export interface JobStatus {
   error: string | null
   filename?: string
 }
+
+export interface Notes { general: string; per_question: Record<string, string>; decision: Decision | null; updated_at?: number | null }
+
+export interface Interview extends InterviewInfo {
+  questions: (QuestionDef & { id: string; order: number })[]
+  consent: boolean
+  status?: JobStatus
+  notes?: Notes
+}
+
+export interface PositionInterview {
+  id: string; candidate_label: string; created_at: number; stage: string | null; error: string | null
+  decision: Decision | null; question_count: number
+}
+export interface Position { job_title: string; interviews: PositionInterview[] }
+
+export interface Template { id: string; name: string; job_title: string; questions: QuestionDef[] }
+
+/** Key used for per-question notes: entered question id, or the segment index for additional questions. */
+export const noteKey = (q: { question_id: string | null; index: number }) => q.question_id ?? `seg-${q.index}`
