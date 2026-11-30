@@ -1,0 +1,2718 @@
+{
+ "version": 1,
+ "job_id": "sample",
+ "created_at": 1796063023.712112,
+ "language": "en",
+ "duration_s": 167.8,
+ "has_video": true,
+ "analysis_source": "sample",
+ "z_threshold": 1.5,
+ "disclaimer": {
+  "en": "InterviewLens describes observable patterns to help you review your interview. It does not judge honesty, personality or suitability.",
+  "ar": "يصف InterviewLens أنماطًا ملحوظة لمساعدتك على مراجعة مقابلتك. ولا يحكم على الصدق أو الشخصية أو الملاءمة للوظيفة."
+ },
+ "warnings": [],
+ "metric_specs": {
+  "speech_rate_wpm": {
+   "min_diff": 15.0,
+   "unit": "wpm",
+   "name": {
+    "en": "Speech rate",
+    "ar": "معدل الكلام"
+   }
+  },
+  "silence_before_s": {
+   "min_diff": 1.0,
+   "unit": "s",
+   "name": {
+    "en": "Silence before reply",
+    "ar": "الصمت قبل الرد"
+   }
+  },
+  "pauses_per_min": {
+   "min_diff": 2.0,
+   "unit": "/min",
+   "name": {
+    "en": "Pauses per minute",
+    "ar": "التوقفات في الدقيقة"
+   }
+  },
+  "fillers_per_100_words": {
+   "min_diff": 2.5,
+   "unit": "/100w",
+   "name": {
+    "en": "Filler words per 100 words",
+    "ar": "كلمات الحشو لكل 100 كلمة"
+   }
+  },
+  "answer_duration_s": {
+   "min_diff": 30.0,
+   "unit": "s",
+   "name": {
+    "en": "Answer length (s)",
+    "ar": "مدة الإجابة (ث)"
+   }
+  },
+  "loudness_mean_db": {
+   "min_diff": 3.0,
+   "unit": "dB",
+   "name": {
+    "en": "Voice level",
+    "ar": "مستوى الصوت"
+   }
+  },
+  "loudness_var": {
+   "min_diff": 2.0,
+   "unit": "dB",
+   "name": {
+    "en": "Voice level variation",
+    "ar": "تغيّر مستوى الصوت"
+   }
+  },
+  "pitch_var": {
+   "min_diff": 1.0,
+   "unit": "st",
+   "name": {
+    "en": "Pitch variation",
+    "ar": "تنوّع طبقة الصوت"
+   }
+  },
+  "head_movement": {
+   "min_diff": 0.3,
+   "unit": "%",
+   "name": {
+    "en": "Head movement",
+    "ar": "حركة الرأس"
+   }
+  },
+  "posture_shift_per_min": {
+   "min_diff": 1.5,
+   "unit": "/min",
+   "name": {
+    "en": "Posture shifts per minute",
+    "ar": "تغيّرات الجلسة في الدقيقة"
+   }
+  },
+  "gaze_away_ratio": {
+   "min_diff": 0.2,
+   "unit": "",
+   "name": {
+    "en": "Head turned away (share)",
+    "ar": "نسبة الالتفات بعيدًا"
+   }
+  },
+  "repetitive_movement_per_min": {
+   "min_diff": 3.0,
+   "unit": "/min",
+   "name": {
+    "en": "Repeated movement peaks per minute",
+    "ar": "قمم الحركة المتكررة في الدقيقة"
+   }
+  },
+  "organization_score": {
+   "min_diff": 0.67,
+   "unit": "",
+   "name": {
+    "en": "Answer organization (0–2)",
+    "ar": "تنظيم الإجابة (0–2)"
+   }
+  }
+ },
+ "baseline": {
+  "speech_rate_wpm": 141.5,
+  "silence_before_s": 1.1,
+  "pauses_per_min": 3.175,
+  "fillers_per_100_words": 0.0,
+  "answer_duration_s": 21.1,
+  "loudness_mean_db": -22.05,
+  "loudness_var": 4.9,
+  "pitch_var": 2.5,
+  "head_movement": 0.525,
+  "posture_shift_per_min": 0.85,
+  "gaze_away_ratio": 0.11,
+  "repetitive_movement_per_min": 5.5
+ },
+ "questions": [
+  {
+   "index": 0,
+   "question_text": "Thanks for joining us today. Could you introduce yourself?",
+   "question_title": "Thanks for joining us today. Could you introduce yourself?",
+   "q_start": 2.0,
+   "q_end": 5.37,
+   "a_start": 6.57,
+   "a_end": 29.21,
+   "metrics": {
+    "word_count": 49,
+    "silence_before_s": 1.2,
+    "answer_duration_s": 22.6,
+    "pause_count": 1,
+    "pause_total_s": 1.4,
+    "pauses_per_min": 2.65,
+    "longest_pause": null,
+    "speech_rate_wpm": 138.0,
+    "filler_count": 0,
+    "fillers_per_100_words": 0.0,
+    "filler_times": [],
+    "loudness_mean_db": -21.1,
+    "loudness_var": 4.9,
+    "pitch_var": 2.1,
+    "head_movement": 0.42,
+    "posture_shift_events": 0,
+    "posture_shift_per_min": 0.6,
+    "gaze_away_ratio": 0.08,
+    "repetitive_movement_count": 2,
+    "repetitive_movement_per_min": 4.0,
+    "answer_onset_s": 6.57,
+    "mean_word_prob": 0.93
+   },
+   "content": {
+    "answered": "yes",
+    "off_topic": false,
+    "has_example": true,
+    "length_label": "ok",
+    "organization": "organized",
+    "question_type": "personal",
+    "evidence_quote": "Sure. My name is Sample Candidate and I am a final year software engineering …"
+   },
+   "z": {
+    "speech_rate_wpm": -0.139,
+    "silence_before_s": 0.112,
+    "pauses_per_min": -0.162,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 0.235,
+    "loudness_mean_db": 1.282,
+    "loudness_var": 0.0,
+    "pitch_var": -1.799,
+    "head_movement": -0.944,
+    "posture_shift_per_min": -0.843,
+    "gaze_away_ratio": -1.012,
+    "repetitive_movement_per_min": -1.012
+   },
+   "flags": {},
+   "indicators": {
+    "speech_rate_wpm": "same",
+    "silence_before_s": "same",
+    "pauses_per_min": "same",
+    "fillers_per_100_words": "same",
+    "answer_duration_s": "same",
+    "loudness_mean_db": "same",
+    "loudness_var": "same",
+    "pitch_var": "same",
+    "head_movement": "same",
+    "posture_shift_per_min": "same",
+    "gaze_away_ratio": "same",
+    "repetitive_movement_per_min": "down"
+   },
+   "labels": {
+    "speech_rate": "typical",
+    "answer_pattern": "organized"
+   },
+   "organization_score": 2
+  },
+  {
+   "index": 1,
+   "question_text": "Great. Tell me about a project you are proud of.",
+   "question_title": "Great. Tell me about a project you are proud of.",
+   "q_start": 31.71,
+   "q_end": 35.46,
+   "a_start": 35.86,
+   "a_end": 66.33,
+   "metrics": {
+    "word_count": 83,
+    "silence_before_s": 0.4,
+    "answer_duration_s": 30.5,
+    "pause_count": 1,
+    "pause_total_s": 1.4,
+    "pauses_per_min": 1.97,
+    "longest_pause": null,
+    "speech_rate_wpm": 171.0,
+    "filler_count": 0,
+    "fillers_per_100_words": 0.0,
+    "filler_times": [],
+    "loudness_mean_db": -22.8,
+    "loudness_var": 5.1,
+    "pitch_var": 2.6,
+    "head_movement": 0.55,
+    "posture_shift_events": 0,
+    "posture_shift_per_min": 0.9,
+    "gaze_away_ratio": 0.1,
+    "repetitive_movement_count": 3,
+    "repetitive_movement_per_min": 6.0,
+    "answer_onset_s": 35.86,
+    "mean_word_prob": 0.93
+   },
+   "content": {
+    "answered": "yes",
+    "off_topic": false,
+    "has_example": true,
+    "length_label": "ok",
+    "organization": "organized",
+    "question_type": "technical",
+    "evidence_quote": "So the project I am most proud of is a study planner app. I …"
+   },
+   "z": {
+    "speech_rate_wpm": 1.17,
+    "silence_before_s": -0.787,
+    "pauses_per_min": -0.371,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 1.474,
+    "loudness_mean_db": -1.012,
+    "loudness_var": 0.674,
+    "pitch_var": 0.45,
+    "head_movement": 0.225,
+    "posture_shift_per_min": 0.169,
+    "gaze_away_ratio": -0.337,
+    "repetitive_movement_per_min": 0.337
+   },
+   "flags": {},
+   "indicators": {
+    "speech_rate_wpm": "up",
+    "silence_before_s": "same",
+    "pauses_per_min": "same",
+    "fillers_per_100_words": "same",
+    "answer_duration_s": "same",
+    "loudness_mean_db": "same",
+    "loudness_var": "same",
+    "pitch_var": "same",
+    "head_movement": "same",
+    "posture_shift_per_min": "same",
+    "gaze_away_ratio": "same",
+    "repetitive_movement_per_min": "same"
+   },
+   "labels": {
+    "speech_rate": "faster",
+    "answer_pattern": "organized"
+   },
+   "organization_score": 2
+  },
+  {
+   "index": 2,
+   "question_text": "What is your biggest weakness?",
+   "question_title": "What is your biggest weakness?",
+   "q_start": 68.83,
+   "q_end": 70.68,
+   "a_start": 74.48,
+   "a_end": 99.29,
+   "metrics": {
+    "word_count": 36,
+    "silence_before_s": 3.8,
+    "answer_duration_s": 24.8,
+    "pause_count": 4,
+    "pause_total_s": 5.6,
+    "pauses_per_min": 9.67,
+    "longest_pause": null,
+    "speech_rate_wpm": 112.0,
+    "filler_count": 8,
+    "fillers_per_100_words": 22.22,
+    "filler_times": [
+     74.48,
+     76.09,
+     84.57,
+     89.72,
+     91.33,
+     94.54,
+     96.69
+    ],
+    "loudness_mean_db": -22.2,
+    "loudness_var": 4.7,
+    "pitch_var": 2.4,
+    "head_movement": 1.05,
+    "posture_shift_events": 1,
+    "posture_shift_per_min": 2.4,
+    "gaze_away_ratio": 0.34,
+    "repetitive_movement_count": 5,
+    "repetitive_movement_per_min": 12.0,
+    "answer_onset_s": 74.48,
+    "mean_word_prob": 0.93
+   },
+   "content": {
+    "answered": "partial",
+    "off_topic": false,
+    "has_example": false,
+    "length_label": "too_short",
+    "organization": "fragmented",
+    "question_type": "personal",
+    "evidence_quote": "Umm, I think, uh, my weakness is, you know, sometimes I, um, I spend …"
+   },
+   "z": {
+    "speech_rate_wpm": -1.17,
+    "silence_before_s": 3.035,
+    "pauses_per_min": 2.0,
+    "fillers_per_100_words": 2.811,
+    "answer_duration_s": 0.58,
+    "loudness_mean_db": -0.202,
+    "loudness_var": -0.674,
+    "pitch_var": -0.45,
+    "head_movement": 4.721,
+    "posture_shift_per_min": 5.227,
+    "gaze_away_ratio": 7.757,
+    "repetitive_movement_per_min": 4.384
+   },
+   "flags": {
+    "silence_before_s": "higher",
+    "pauses_per_min": "higher",
+    "fillers_per_100_words": "higher",
+    "head_movement": "higher",
+    "posture_shift_per_min": "higher",
+    "gaze_away_ratio": "higher",
+    "repetitive_movement_per_min": "higher"
+   },
+   "indicators": {
+    "speech_rate_wpm": "down",
+    "silence_before_s": "up",
+    "pauses_per_min": "up",
+    "fillers_per_100_words": "up",
+    "answer_duration_s": "same",
+    "loudness_mean_db": "same",
+    "loudness_var": "same",
+    "pitch_var": "same",
+    "head_movement": "up",
+    "posture_shift_per_min": "up",
+    "gaze_away_ratio": "up",
+    "repetitive_movement_per_min": "up"
+   },
+   "labels": {
+    "speech_rate": "slower",
+    "answer_pattern": "fragmented"
+   },
+   "organization_score": 0
+  },
+  {
+   "index": 3,
+   "question_text": "How do you handle work pressure?",
+   "question_title": "How do you handle work pressure?",
+   "q_start": 101.79,
+   "q_end": 104.02,
+   "a_start": 104.62,
+   "a_end": 112.16,
+   "metrics": {
+    "word_count": 20,
+    "silence_before_s": 0.6,
+    "answer_duration_s": 7.5,
+    "pause_count": 0,
+    "pause_total_s": 0.0,
+    "pauses_per_min": 0.0,
+    "longest_pause": null,
+    "speech_rate_wpm": 158.0,
+    "filler_count": 0,
+    "fillers_per_100_words": 0.0,
+    "filler_times": [],
+    "loudness_mean_db": -22.9,
+    "loudness_var": 5.1,
+    "pitch_var": 2.7,
+    "head_movement": 0.5,
+    "posture_shift_events": 0,
+    "posture_shift_per_min": 0.8,
+    "gaze_away_ratio": 0.12,
+    "repetitive_movement_count": 1,
+    "repetitive_movement_per_min": 5.0,
+    "answer_onset_s": 104.62,
+    "mean_word_prob": 0.93
+   },
+   "content": {
+    "answered": "yes",
+    "off_topic": false,
+    "has_example": false,
+    "length_label": "too_short",
+    "organization": "somewhat",
+    "question_type": "behavioral",
+    "evidence_quote": "I make a list of tasks and prioritize the urgent ones. Then I focus …"
+   },
+   "z": {
+    "speech_rate_wpm": 0.655,
+    "silence_before_s": -0.562,
+    "pauses_per_min": -0.978,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": -2.133,
+    "loudness_mean_db": -1.147,
+    "loudness_var": 0.674,
+    "pitch_var": 0.899,
+    "head_movement": -0.225,
+    "posture_shift_per_min": -0.169,
+    "gaze_away_ratio": 0.337,
+    "repetitive_movement_per_min": -0.337
+   },
+   "flags": {},
+   "indicators": {
+    "speech_rate_wpm": "same",
+    "silence_before_s": "same",
+    "pauses_per_min": "same",
+    "fillers_per_100_words": "same",
+    "answer_duration_s": "same",
+    "loudness_mean_db": "same",
+    "loudness_var": "same",
+    "pitch_var": "same",
+    "head_movement": "same",
+    "posture_shift_per_min": "same",
+    "gaze_away_ratio": "same",
+    "repetitive_movement_per_min": "same"
+   },
+   "labels": {
+    "speech_rate": "typical",
+    "answer_pattern": "short"
+   },
+   "organization_score": 1
+  },
+  {
+   "index": 4,
+   "question_text": "Tell me about a time you dealt with failure.",
+   "question_title": "Tell me about a time you dealt with failure.",
+   "q_start": 114.66,
+   "q_end": 118.03,
+   "a_start": 120.93,
+   "a_end": 140.54,
+   "metrics": {
+    "word_count": 32,
+    "silence_before_s": 2.9,
+    "answer_duration_s": 19.6,
+    "pause_count": 3,
+    "pause_total_s": 4.2,
+    "pauses_per_min": 9.18,
+    "longest_pause": null,
+    "speech_rate_wpm": 124.0,
+    "filler_count": 5,
+    "fillers_per_100_words": 15.62,
+    "filler_times": [
+     120.93,
+     121.9,
+     130.07,
+     134.38
+    ],
+    "loudness_mean_db": -21.8,
+    "loudness_var": 4.9,
+    "pitch_var": 2.7,
+    "head_movement": 0.95,
+    "posture_shift_events": 1,
+    "posture_shift_per_min": 2.0,
+    "gaze_away_ratio": 0.3,
+    "repetitive_movement_count": 3,
+    "repetitive_movement_per_min": 10.0,
+    "answer_onset_s": 120.93,
+    "mean_word_prob": 0.93
+   },
+   "content": {
+    "answered": "partial",
+    "off_topic": false,
+    "has_example": false,
+    "length_label": "ok",
+    "organization": "fragmented",
+    "question_type": "behavioral",
+    "evidence_quote": "Uh, well, um, failure is, you know, part of learning. I think everyone fails …"
+   },
+   "z": {
+    "speech_rate_wpm": -0.694,
+    "silence_before_s": 2.023,
+    "pauses_per_min": 1.849,
+    "fillers_per_100_words": 1.976,
+    "answer_duration_s": -0.235,
+    "loudness_mean_db": 0.337,
+    "loudness_var": 0.0,
+    "pitch_var": 0.899,
+    "head_movement": 3.822,
+    "posture_shift_per_min": 3.878,
+    "gaze_away_ratio": 6.408,
+    "repetitive_movement_per_min": 3.035
+   },
+   "flags": {
+    "silence_before_s": "higher",
+    "pauses_per_min": "higher",
+    "fillers_per_100_words": "higher",
+    "head_movement": "higher",
+    "repetitive_movement_per_min": "higher"
+   },
+   "indicators": {
+    "speech_rate_wpm": "same",
+    "silence_before_s": "up",
+    "pauses_per_min": "up",
+    "fillers_per_100_words": "up",
+    "answer_duration_s": "same",
+    "loudness_mean_db": "same",
+    "loudness_var": "same",
+    "pitch_var": "same",
+    "head_movement": "up",
+    "posture_shift_per_min": "up",
+    "gaze_away_ratio": "up",
+    "repetitive_movement_per_min": "up"
+   },
+   "labels": {
+    "speech_rate": "typical",
+    "answer_pattern": "fragmented"
+   },
+   "organization_score": 0
+  },
+  {
+   "index": 5,
+   "question_text": "Why do you want to join our team?",
+   "question_title": "Why do you want to join our team?",
+   "q_start": 143.04,
+   "q_end": 146.03,
+   "a_start": 147.03,
+   "a_end": 163.26,
+   "metrics": {
+    "word_count": 36,
+    "silence_before_s": 1.0,
+    "answer_duration_s": 16.2,
+    "pause_count": 1,
+    "pause_total_s": 1.4,
+    "pauses_per_min": 3.7,
+    "longest_pause": null,
+    "speech_rate_wpm": 145.0,
+    "filler_count": 0,
+    "fillers_per_100_words": 0.0,
+    "filler_times": [],
+    "loudness_mean_db": -21.9,
+    "loudness_var": 4.6,
+    "pitch_var": 2.4,
+    "head_movement": 0.48,
+    "posture_shift_events": 0,
+    "posture_shift_per_min": 0.7,
+    "gaze_away_ratio": 0.1,
+    "repetitive_movement_count": 1,
+    "repetitive_movement_per_min": 5.0,
+    "answer_onset_s": 147.03,
+    "mean_word_prob": 0.93
+   },
+   "content": {
+    "answered": "yes",
+    "off_topic": false,
+    "has_example": true,
+    "length_label": "ok",
+    "organization": "organized",
+    "question_type": "personal",
+    "evidence_quote": "I like that your team builds products for education, which matches my study planner …"
+   },
+   "z": {
+    "speech_rate_wpm": 0.139,
+    "silence_before_s": -0.112,
+    "pauses_per_min": 0.162,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": -0.769,
+    "loudness_mean_db": 0.202,
+    "loudness_var": -1.012,
+    "pitch_var": -0.45,
+    "head_movement": -0.405,
+    "posture_shift_per_min": -0.506,
+    "gaze_away_ratio": -0.337,
+    "repetitive_movement_per_min": -0.337
+   },
+   "flags": {},
+   "indicators": {
+    "speech_rate_wpm": "same",
+    "silence_before_s": "same",
+    "pauses_per_min": "same",
+    "fillers_per_100_words": "same",
+    "answer_duration_s": "same",
+    "loudness_mean_db": "same",
+    "loudness_var": "same",
+    "pitch_var": "same",
+    "head_movement": "same",
+    "posture_shift_per_min": "same",
+    "gaze_away_ratio": "same",
+    "repetitive_movement_per_min": "same"
+   },
+   "labels": {
+    "speech_rate": "typical",
+    "answer_pattern": "organized"
+   },
+   "organization_score": 2
+  }
+ ],
+ "observations": [
+  {
+   "id": "obs-2",
+   "question_index": 2,
+   "question_title": "What is your biggest weakness?",
+   "timestamp_s": 70.68,
+   "timestamp": "01:11",
+   "severity": "high",
+   "evidence": [
+    {
+     "metric": "silence_before_s",
+     "value": 3.8,
+     "baseline": 1.1,
+     "z": 3.035,
+     "direction": "higher",
+     "diff": 2.7
+    },
+    {
+     "metric": "pauses_per_min",
+     "value": 9.67,
+     "baseline": 3.175,
+     "z": 2.0,
+     "direction": "higher",
+     "diff": 6.495
+    },
+    {
+     "metric": "fillers_per_100_words",
+     "value": 22.22,
+     "baseline": 0.0,
+     "z": 2.811,
+     "direction": "higher",
+     "diff": 22.22
+    },
+    {
+     "metric": "head_movement",
+     "value": 1.05,
+     "baseline": 0.525,
+     "z": 4.721,
+     "direction": "higher",
+     "diff": 0.525
+    },
+    {
+     "metric": "posture_shift_per_min",
+     "value": 2.4,
+     "baseline": 0.85,
+     "z": 5.227,
+     "direction": "higher",
+     "diff": 1.55
+    },
+    {
+     "metric": "gaze_away_ratio",
+     "value": 0.34,
+     "baseline": 0.11,
+     "z": 7.757,
+     "direction": "higher",
+     "diff": 0.23
+    },
+    {
+     "metric": "repetitive_movement_per_min",
+     "value": 12.0,
+     "baseline": 5.5,
+     "z": 4.384,
+     "direction": "higher",
+     "diff": 6.5
+    }
+   ],
+   "content_flags": [
+    "answered_partial",
+    "too_short",
+    "fragmented"
+   ],
+   "text": {
+    "en": "Silence before answering was longer (3.8 s vs. your typical 1.1 s). There were more pauses inside the answer (9.7 vs. 3.2 per minute). Filler words were more frequent (22.2 vs. 0.0 per 100 words). Head movement increased (1.05 vs. 0.53). More posture shifts were observed (2.4 vs. 0.8 per minute). Your head was turned away from your usual direction more often (34% vs. 11% of the time). More repeated movement peaks (head/hands) were observed (12.0 vs. 5.5 per minute). The answer addressed the question only partially. The answer was quite short (36 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with your other answers.",
+    "ar": "كان الصمت قبل الإجابة أطول (3.8 ث مقارنةً بمعدلك المعتاد 1.1 ث). كانت التوقفات داخل الإجابة أكثر (9.7 مقابل 3.2 في الدقيقة). كانت كلمات الحشو أكثر تكرارًا (22.2 مقابل 0.0 لكل 100 كلمة). زادت حركة الرأس (1.05 مقابل 0.53). لوحظت تغيّرات أكثر في وضعية الجلوس (2.4 مقابل 0.8 في الدقيقة). كان رأسك ملتفتًا بعيدًا عن اتجاهك المعتاد أكثر (34% مقابل 11% من الوقت). لوحظت قمم حركة متكررة أكثر (الرأس/اليدين) (12.0 مقابل 5.5 في الدقيقة). أجابت الإجابة عن السؤال بشكل جزئي. كانت الإجابة قصيرة جدًا (36 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجاباتك الأخرى."
+   }
+  },
+  {
+   "id": "obs-3",
+   "question_index": 3,
+   "question_title": "How do you handle work pressure?",
+   "timestamp_s": 104.62,
+   "timestamp": "01:45",
+   "severity": "low",
+   "evidence": [],
+   "content_flags": [
+    "no_example",
+    "too_short"
+   ],
+   "text": {
+    "en": "Your answer did not include a specific example of a real situation. The answer was quite short (20 words).",
+    "ar": "لم تتضمن إجابتك مثالًا محددًا من موقف حقيقي. كانت الإجابة قصيرة جدًا (20 كلمة)."
+   }
+  },
+  {
+   "id": "obs-4",
+   "question_index": 4,
+   "question_title": "Tell me about a time you dealt with failure.",
+   "timestamp_s": 118.03,
+   "timestamp": "01:58",
+   "severity": "high",
+   "evidence": [
+    {
+     "metric": "silence_before_s",
+     "value": 2.9,
+     "baseline": 1.1,
+     "z": 2.023,
+     "direction": "higher",
+     "diff": 1.8
+    },
+    {
+     "metric": "pauses_per_min",
+     "value": 9.18,
+     "baseline": 3.175,
+     "z": 1.849,
+     "direction": "higher",
+     "diff": 6.005
+    },
+    {
+     "metric": "fillers_per_100_words",
+     "value": 15.62,
+     "baseline": 0.0,
+     "z": 1.976,
+     "direction": "higher",
+     "diff": 15.62
+    },
+    {
+     "metric": "head_movement",
+     "value": 0.95,
+     "baseline": 0.525,
+     "z": 3.822,
+     "direction": "higher",
+     "diff": 0.425
+    },
+    {
+     "metric": "repetitive_movement_per_min",
+     "value": 10.0,
+     "baseline": 5.5,
+     "z": 3.035,
+     "direction": "higher",
+     "diff": 4.5
+    }
+   ],
+   "content_flags": [
+    "answered_partial",
+    "no_example",
+    "fragmented"
+   ],
+   "text": {
+    "en": "Silence before answering was longer (2.9 s vs. your typical 1.1 s). There were more pauses inside the answer (9.2 vs. 3.2 per minute). Filler words were more frequent (15.6 vs. 0.0 per 100 words). Head movement increased (0.95 vs. 0.53). More repeated movement peaks (head/hands) were observed (10.0 vs. 5.5 per minute). The answer addressed the question only partially. Your answer did not include a specific example of a real situation. The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with your other answers.",
+    "ar": "كان الصمت قبل الإجابة أطول (2.9 ث مقارنةً بمعدلك المعتاد 1.1 ث). كانت التوقفات داخل الإجابة أكثر (9.2 مقابل 3.2 في الدقيقة). كانت كلمات الحشو أكثر تكرارًا (15.6 مقابل 0.0 لكل 100 كلمة). زادت حركة الرأس (0.95 مقابل 0.53). لوحظت قمم حركة متكررة أكثر (الرأس/اليدين) (10.0 مقابل 5.5 في الدقيقة). أجابت الإجابة عن السؤال بشكل جزئي. لم تتضمن إجابتك مثالًا محددًا من موقف حقيقي. كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجاباتك الأخرى."
+   }
+  }
+ ],
+ "trends": {
+  "progression": [],
+  "start_vs_end": {
+   "k": 2,
+   "first_indices": [
+    0,
+    1
+   ],
+   "last_indices": [
+    4,
+    5
+   ],
+   "metrics": [
+    {
+     "metric": "speech_rate_wpm",
+     "first": 154.5,
+     "last": 134.5,
+     "changed": true,
+     "direction": "decrease"
+    },
+    {
+     "metric": "silence_before_s",
+     "first": 0.8,
+     "last": 1.95,
+     "changed": true,
+     "direction": "increase"
+    },
+    {
+     "metric": "fillers_per_100_words",
+     "first": 0.0,
+     "last": 7.81,
+     "changed": true,
+     "direction": "increase"
+    },
+    {
+     "metric": "pauses_per_min",
+     "first": 2.31,
+     "last": 6.44,
+     "changed": true,
+     "direction": "increase"
+    },
+    {
+     "metric": "answer_duration_s",
+     "first": 26.55,
+     "last": 17.9,
+     "changed": false,
+     "direction": "decrease"
+    },
+    {
+     "metric": "head_movement",
+     "first": 0.48,
+     "last": 0.71,
+     "changed": false,
+     "direction": "increase"
+    },
+    {
+     "metric": "gaze_away_ratio",
+     "first": 0.09,
+     "last": 0.2,
+     "changed": false,
+     "direction": "increase"
+    },
+    {
+     "metric": "organization_score",
+     "first": 2.0,
+     "last": 1.0,
+     "changed": true,
+     "direction": "decrease"
+    }
+   ]
+  },
+  "by_type": {
+   "behavioral": {
+    "count": 2,
+    "speech_rate_wpm": 141.0,
+    "silence_before_s": 1.75,
+    "fillers_per_100_words": 7.81,
+    "pauses_per_min": 4.59,
+    "answer_duration_s": 13.55,
+    "head_movement": 0.72,
+    "gaze_away_ratio": 0.21,
+    "organization_score": 0.5
+   },
+   "personal": {
+    "count": 3,
+    "speech_rate_wpm": 131.67,
+    "silence_before_s": 2.0,
+    "fillers_per_100_words": 7.41,
+    "pauses_per_min": 5.34,
+    "answer_duration_s": 21.2,
+    "head_movement": 0.65,
+    "gaze_away_ratio": 0.17,
+    "organization_score": 1.33
+   },
+   "technical": {
+    "count": 1,
+    "speech_rate_wpm": 171.0,
+    "silence_before_s": 0.4,
+    "fillers_per_100_words": 0.0,
+    "pauses_per_min": 1.97,
+    "answer_duration_s": 30.5,
+    "head_movement": 0.55,
+    "gaze_away_ratio": 0.1,
+    "organization_score": 2.0
+   }
+  },
+  "type_comparisons": [],
+  "statements": [
+   {
+    "kind": "start_vs_end",
+    "metric": "speech_rate_wpm",
+    "text": {
+     "en": "Speech rate: 154 in the first third vs. 134 in the last third.",
+     "ar": "معدل الكلام: 154 في الثلث الأول مقابل 134 في الثلث الأخير."
+    }
+   },
+   {
+    "kind": "start_vs_end",
+    "metric": "silence_before_s",
+    "text": {
+     "en": "Silence before reply: 0.8 in the first third vs. 1.9 in the last third.",
+     "ar": "الصمت قبل الرد: 0.8 في الثلث الأول مقابل 1.9 في الثلث الأخير."
+    }
+   },
+   {
+    "kind": "start_vs_end",
+    "metric": "fillers_per_100_words",
+    "text": {
+     "en": "Filler words per 100 words: 0.0 in the first third vs. 7.8 in the last third.",
+     "ar": "كلمات الحشو لكل 100 كلمة: 0.0 في الثلث الأول مقابل 7.8 في الثلث الأخير."
+    }
+   },
+   {
+    "kind": "start_vs_end",
+    "metric": "pauses_per_min",
+    "text": {
+     "en": "Pauses per minute: 2.3 in the first third vs. 6.4 in the last third.",
+     "ar": "التوقفات في الدقيقة: 2.3 في الثلث الأول مقابل 6.4 في الثلث الأخير."
+    }
+   },
+   {
+    "kind": "start_vs_end",
+    "metric": "organization_score",
+    "text": {
+     "en": "Answer organization (0–2): 2.0 in the first third vs. 1.0 in the last third.",
+     "ar": "تنظيم الإجابة (0–2): 2.0 في الثلث الأول مقابل 1.0 في الثلث الأخير."
+    }
+   }
+  ]
+ },
+ "tips": [
+  {
+   "id": "tip-0",
+   "key": "silence_before_s:higher",
+   "text": {
+    "en": "Prepare a short opening line for questions like \"What is your biggest weakness?\" (e.g. \"In my experience…\") so you can start while organizing your thoughts.",
+    "ar": "جهّز جملة افتتاحية قصيرة لأسئلة مثل \"What is your biggest weakness?\" (مثل: \"من خلال تجربتي…\") لتبدأ بينما ترتّب أفكارك."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 70.68,
+     "timestamp": "01:11",
+     "metric": "silence_before_s",
+     "value": 3.8,
+     "baseline": 1.1
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 118.03,
+     "timestamp": "01:58",
+     "metric": "silence_before_s",
+     "value": 2.9,
+     "baseline": 1.1
+    }
+   ]
+  },
+  {
+   "id": "tip-1",
+   "key": "pauses_per_min:higher",
+   "text": {
+    "en": "Outline 2–3 key points before answering questions like \"What is your biggest weakness?\" to reduce mid-answer pauses.",
+    "ar": "حدّد 2–3 نقاط رئيسية قبل الإجابة عن أسئلة مثل \"What is your biggest weakness?\" لتقليل التوقفات أثناء الإجابة."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 70.68,
+     "timestamp": "01:11",
+     "metric": "pauses_per_min",
+     "value": 9.67,
+     "baseline": 3.175
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 118.03,
+     "timestamp": "01:58",
+     "metric": "pauses_per_min",
+     "value": 9.18,
+     "baseline": 3.175
+    }
+   ]
+  },
+  {
+   "id": "tip-2",
+   "key": "fillers_per_100_words:higher",
+   "text": {
+    "en": "Replace filler words with a brief silent pause — they rose in \"What is your biggest weakness?\".",
+    "ar": "استبدل كلمات الحشو بتوقف قصير صامت — فقد زادت في \"What is your biggest weakness?\"."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 70.68,
+     "timestamp": "01:11",
+     "metric": "fillers_per_100_words",
+     "value": 22.22,
+     "baseline": 0.0
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 118.03,
+     "timestamp": "01:58",
+     "metric": "fillers_per_100_words",
+     "value": 15.62,
+     "baseline": 0.0
+    }
+   ]
+  },
+  {
+   "id": "tip-3",
+   "key": "head_movement:higher",
+   "text": {
+    "en": "Review the moments where head movement increased (\"What is your biggest weakness?\"); a stable framing makes video answers easier to follow.",
+    "ar": "راجع اللحظات التي زادت فيها حركة الرأس (\"What is your biggest weakness?\")؛ الإطار الثابت يجعل متابعة الإجابة أسهل."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 70.68,
+     "timestamp": "01:11",
+     "metric": "head_movement",
+     "value": 1.05,
+     "baseline": 0.525
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 118.03,
+     "timestamp": "01:58",
+     "metric": "head_movement",
+     "value": 0.95,
+     "baseline": 0.525
+    }
+   ]
+  },
+  {
+   "id": "tip-4",
+   "key": "posture_shift_per_min:higher",
+   "text": {
+    "en": "Settle into a comfortable, stable seated position before recording (posture shifts rose in \"What is your biggest weakness?\").",
+    "ar": "اتخذ وضعية جلوس مريحة وثابتة قبل التسجيل (زادت تغيّرات الجلسة في \"What is your biggest weakness?\")."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 70.68,
+     "timestamp": "01:11",
+     "metric": "posture_shift_per_min",
+     "value": 2.4,
+     "baseline": 0.85
+    }
+   ]
+  },
+  {
+   "id": "tip-5",
+   "key": "gaze_away_ratio:higher",
+   "text": {
+    "en": "Place the camera at eye level and return your view to it after each point (see \"What is your biggest weakness?\").",
+    "ar": "ضع الكاميرا بمستوى العين وأعد نظرك إليها بعد كل نقطة (انظر \"What is your biggest weakness?\")."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 70.68,
+     "timestamp": "01:11",
+     "metric": "gaze_away_ratio",
+     "value": 0.34,
+     "baseline": 0.11
+    }
+   ]
+  },
+  {
+   "id": "tip-6",
+   "key": "repetitive_movement_per_min:higher",
+   "text": {
+    "en": "Watch \"What is your biggest weakness?\" again: repeated hand/head movements were more frequent there; try resting your hands between gestures.",
+    "ar": "شاهد \"What is your biggest weakness?\" مرة أخرى: كانت الحركات المتكررة أكثر هناك؛ جرّب إراحة يديك بين الإيماءات."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 70.68,
+     "timestamp": "01:11",
+     "metric": "repetitive_movement_per_min",
+     "value": 12.0,
+     "baseline": 5.5
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 118.03,
+     "timestamp": "01:58",
+     "metric": "repetitive_movement_per_min",
+     "value": 10.0,
+     "baseline": 5.5
+    }
+   ]
+  },
+  {
+   "id": "tip-7",
+   "key": "answered",
+   "text": {
+    "en": "Start by restating the key word of the question (\"What is your biggest weakness?\") to keep your answer on target.",
+    "ar": "ابدأ بإعادة الكلمة المفتاحية في السؤال (\"What is your biggest weakness?\") لتبقى إجابتك مركّزة."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 74.48,
+     "timestamp": "01:14",
+     "metric": "answered_partial",
+     "value": null,
+     "baseline": null
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 120.93,
+     "timestamp": "02:01",
+     "metric": "answered_partial",
+     "value": null,
+     "baseline": null
+    }
+   ]
+  },
+  {
+   "id": "tip-8",
+   "key": "too_short",
+   "text": {
+    "en": "Expand short answers like \"What is your biggest weakness?\" with one supporting detail or example.",
+    "ar": "وسّع الإجابات القصيرة مثل \"What is your biggest weakness?\" بتفصيل داعم أو مثال واحد."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 74.48,
+     "timestamp": "01:14",
+     "metric": "too_short",
+     "value": null,
+     "baseline": null
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 104.62,
+     "timestamp": "01:45",
+     "metric": "too_short",
+     "value": null,
+     "baseline": null
+    }
+   ]
+  },
+  {
+   "id": "tip-9",
+   "key": "fragmented",
+   "text": {
+    "en": "Structure answers as point → example → result; \"What is your biggest weakness?\" was less organized than others.",
+    "ar": "رتّب إجاباتك: الفكرة ← المثال ← النتيجة؛ كانت \"What is your biggest weakness?\" أقل تنظيمًا من غيرها."
+   },
+   "evidence": [
+    {
+     "question_index": 2,
+     "timestamp_s": 74.48,
+     "timestamp": "01:14",
+     "metric": "fragmented",
+     "value": null,
+     "baseline": null
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 120.93,
+     "timestamp": "02:01",
+     "metric": "fragmented",
+     "value": null,
+     "baseline": null
+    }
+   ]
+  },
+  {
+   "id": "tip-10",
+   "key": "no_example",
+   "text": {
+    "en": "Use the STAR method (Situation, Task, Action, Result) to add one concrete example to answers like \"How do you handle work pressure?\".",
+    "ar": "استخدم طريقة STAR (الموقف، المهمة، الإجراء، النتيجة) لإضافة مثال واقعي لإجابات مثل \"How do you handle work pressure?\"."
+   },
+   "evidence": [
+    {
+     "question_index": 3,
+     "timestamp_s": 104.62,
+     "timestamp": "01:45",
+     "metric": "no_example",
+     "value": null,
+     "baseline": null
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 120.93,
+     "timestamp": "02:01",
+     "metric": "no_example",
+     "value": null,
+     "baseline": null
+    }
+   ]
+  }
+ ],
+ "transcript": {
+  "language": "en",
+  "words": [
+   {
+    "w": "Thanks",
+    "s": 2.0,
+    "e": 2.33
+   },
+   {
+    "w": "for",
+    "s": 2.38,
+    "e": 2.71
+   },
+   {
+    "w": "joining",
+    "s": 2.76,
+    "e": 3.09
+   },
+   {
+    "w": "us",
+    "s": 3.14,
+    "e": 3.47
+   },
+   {
+    "w": "today.",
+    "s": 3.52,
+    "e": 3.85
+   },
+   {
+    "w": "Could",
+    "s": 3.9,
+    "e": 4.23
+   },
+   {
+    "w": "you",
+    "s": 4.28,
+    "e": 4.61
+   },
+   {
+    "w": "introduce",
+    "s": 4.66,
+    "e": 4.99
+   },
+   {
+    "w": "yourself?",
+    "s": 5.04,
+    "e": 5.37
+   },
+   {
+    "w": "Sure.",
+    "s": 6.57,
+    "e": 6.94
+   },
+   {
+    "w": "My",
+    "s": 7.0,
+    "e": 7.37
+   },
+   {
+    "w": "name",
+    "s": 7.44,
+    "e": 7.81
+   },
+   {
+    "w": "is",
+    "s": 7.87,
+    "e": 8.24
+   },
+   {
+    "w": "Sample",
+    "s": 8.31,
+    "e": 8.68
+   },
+   {
+    "w": "Candidate",
+    "s": 8.74,
+    "e": 9.11
+   },
+   {
+    "w": "and",
+    "s": 9.18,
+    "e": 9.55
+   },
+   {
+    "w": "I",
+    "s": 9.61,
+    "e": 9.98
+   },
+   {
+    "w": "am",
+    "s": 10.05,
+    "e": 10.42
+   },
+   {
+    "w": "a",
+    "s": 10.48,
+    "e": 10.85
+   },
+   {
+    "w": "final",
+    "s": 10.92,
+    "e": 11.29
+   },
+   {
+    "w": "year",
+    "s": 11.35,
+    "e": 11.72
+   },
+   {
+    "w": "software",
+    "s": 11.79,
+    "e": 12.16
+   },
+   {
+    "w": "engineering",
+    "s": 12.22,
+    "e": 12.59
+   },
+   {
+    "w": "student.",
+    "s": 12.66,
+    "e": 13.03
+   },
+   {
+    "w": "I",
+    "s": 13.09,
+    "e": 13.46
+   },
+   {
+    "w": "enjoy",
+    "s": 13.53,
+    "e": 13.9
+   },
+   {
+    "w": "building",
+    "s": 13.96,
+    "e": 14.33
+   },
+   {
+    "w": "web",
+    "s": 14.4,
+    "e": 14.77
+   },
+   {
+    "w": "applications,",
+    "s": 14.83,
+    "e": 15.2
+   },
+   {
+    "w": "and",
+    "s": 15.27,
+    "e": 15.64
+   },
+   {
+    "w": "during",
+    "s": 15.7,
+    "e": 16.07
+   },
+   {
+    "w": "my",
+    "s": 16.14,
+    "e": 16.5
+   },
+   {
+    "w": "internship",
+    "s": 17.97,
+    "e": 18.34
+   },
+   {
+    "w": "I",
+    "s": 18.4,
+    "e": 18.77
+   },
+   {
+    "w": "worked",
+    "s": 18.84,
+    "e": 19.21
+   },
+   {
+    "w": "on",
+    "s": 19.27,
+    "e": 19.64
+   },
+   {
+    "w": "a",
+    "s": 19.71,
+    "e": 20.08
+   },
+   {
+    "w": "booking",
+    "s": 20.14,
+    "e": 20.51
+   },
+   {
+    "w": "system",
+    "s": 20.58,
+    "e": 20.95
+   },
+   {
+    "w": "used",
+    "s": 21.01,
+    "e": 21.38
+   },
+   {
+    "w": "by",
+    "s": 21.45,
+    "e": 21.82
+   },
+   {
+    "w": "three",
+    "s": 21.88,
+    "e": 22.25
+   },
+   {
+    "w": "clinics.",
+    "s": 22.32,
+    "e": 22.69
+   },
+   {
+    "w": "Outside",
+    "s": 22.75,
+    "e": 23.12
+   },
+   {
+    "w": "of",
+    "s": 23.19,
+    "e": 23.56
+   },
+   {
+    "w": "class",
+    "s": 23.62,
+    "e": 23.99
+   },
+   {
+    "w": "I",
+    "s": 24.06,
+    "e": 24.43
+   },
+   {
+    "w": "organize",
+    "s": 24.49,
+    "e": 24.86
+   },
+   {
+    "w": "a",
+    "s": 24.93,
+    "e": 25.3
+   },
+   {
+    "w": "small",
+    "s": 25.36,
+    "e": 25.73
+   },
+   {
+    "w": "coding",
+    "s": 25.8,
+    "e": 26.17
+   },
+   {
+    "w": "club",
+    "s": 26.23,
+    "e": 26.6
+   },
+   {
+    "w": "where",
+    "s": 26.67,
+    "e": 27.04
+   },
+   {
+    "w": "we",
+    "s": 27.1,
+    "e": 27.47
+   },
+   {
+    "w": "practice",
+    "s": 27.54,
+    "e": 27.9
+   },
+   {
+    "w": "algorithms",
+    "s": 27.97,
+    "e": 28.34
+   },
+   {
+    "w": "every",
+    "s": 28.4,
+    "e": 28.77
+   },
+   {
+    "w": "week.",
+    "s": 28.84,
+    "e": 29.21
+   },
+   {
+    "w": "Great.",
+    "s": 31.71,
+    "e": 32.04
+   },
+   {
+    "w": "Tell",
+    "s": 32.09,
+    "e": 32.42
+   },
+   {
+    "w": "me",
+    "s": 32.47,
+    "e": 32.8
+   },
+   {
+    "w": "about",
+    "s": 32.85,
+    "e": 33.18
+   },
+   {
+    "w": "a",
+    "s": 33.23,
+    "e": 33.56
+   },
+   {
+    "w": "project",
+    "s": 33.61,
+    "e": 33.94
+   },
+   {
+    "w": "you",
+    "s": 33.99,
+    "e": 34.32
+   },
+   {
+    "w": "are",
+    "s": 34.37,
+    "e": 34.7
+   },
+   {
+    "w": "proud",
+    "s": 34.75,
+    "e": 35.08
+   },
+   {
+    "w": "of.",
+    "s": 35.13,
+    "e": 35.46
+   },
+   {
+    "w": "So",
+    "s": 35.86,
+    "e": 36.16
+   },
+   {
+    "w": "the",
+    "s": 36.21,
+    "e": 36.51
+   },
+   {
+    "w": "project",
+    "s": 36.56,
+    "e": 36.86
+   },
+   {
+    "w": "I",
+    "s": 36.91,
+    "e": 37.21
+   },
+   {
+    "w": "am",
+    "s": 37.26,
+    "e": 37.56
+   },
+   {
+    "w": "most",
+    "s": 37.61,
+    "e": 37.91
+   },
+   {
+    "w": "proud",
+    "s": 37.97,
+    "e": 38.26
+   },
+   {
+    "w": "of",
+    "s": 38.32,
+    "e": 38.61
+   },
+   {
+    "w": "is",
+    "s": 38.67,
+    "e": 38.97
+   },
+   {
+    "w": "a",
+    "s": 39.02,
+    "e": 39.32
+   },
+   {
+    "w": "study",
+    "s": 39.37,
+    "e": 39.67
+   },
+   {
+    "w": "planner",
+    "s": 39.72,
+    "e": 40.02
+   },
+   {
+    "w": "app.",
+    "s": 40.07,
+    "e": 40.37
+   },
+   {
+    "w": "I",
+    "s": 40.42,
+    "e": 40.72
+   },
+   {
+    "w": "built",
+    "s": 40.77,
+    "e": 41.07
+   },
+   {
+    "w": "the",
+    "s": 41.12,
+    "e": 41.42
+   },
+   {
+    "w": "backend",
+    "s": 41.47,
+    "e": 41.77
+   },
+   {
+    "w": "with",
+    "s": 41.82,
+    "e": 42.12
+   },
+   {
+    "w": "FastAPI",
+    "s": 42.18,
+    "e": 42.47
+   },
+   {
+    "w": "and",
+    "s": 42.53,
+    "e": 42.82
+   },
+   {
+    "w": "the",
+    "s": 42.88,
+    "e": 43.18
+   },
+   {
+    "w": "frontend",
+    "s": 43.23,
+    "e": 43.53
+   },
+   {
+    "w": "with",
+    "s": 43.58,
+    "e": 43.88
+   },
+   {
+    "w": "React,",
+    "s": 43.93,
+    "e": 44.23
+   },
+   {
+    "w": "and",
+    "s": 44.28,
+    "e": 44.58
+   },
+   {
+    "w": "we",
+    "s": 44.63,
+    "e": 44.93
+   },
+   {
+    "w": "used",
+    "s": 44.98,
+    "e": 45.28
+   },
+   {
+    "w": "a",
+    "s": 45.33,
+    "e": 45.63
+   },
+   {
+    "w": "recommendation",
+    "s": 45.68,
+    "e": 45.98
+   },
+   {
+    "w": "module",
+    "s": 46.04,
+    "e": 46.33
+   },
+   {
+    "w": "that",
+    "s": 46.39,
+    "e": 46.68
+   },
+   {
+    "w": "suggests",
+    "s": 46.74,
+    "e": 47.04
+   },
+   {
+    "w": "study",
+    "s": 47.09,
+    "e": 47.39
+   },
+   {
+    "w": "slots",
+    "s": 47.44,
+    "e": 47.74
+   },
+   {
+    "w": "based",
+    "s": 47.79,
+    "e": 48.09
+   },
+   {
+    "w": "on",
+    "s": 48.14,
+    "e": 48.44
+   },
+   {
+    "w": "deadlines.",
+    "s": 48.49,
+    "e": 48.79
+   },
+   {
+    "w": "We",
+    "s": 48.84,
+    "e": 49.14
+   },
+   {
+    "w": "had",
+    "s": 49.19,
+    "e": 49.49
+   },
+   {
+    "w": "around",
+    "s": 49.54,
+    "e": 49.84
+   },
+   {
+    "w": "two",
+    "s": 49.9,
+    "e": 50.19
+   },
+   {
+    "w": "hundred",
+    "s": 50.25,
+    "e": 50.54
+   },
+   {
+    "w": "students",
+    "s": 50.6,
+    "e": 50.9
+   },
+   {
+    "w": "testing",
+    "s": 50.95,
+    "e": 51.25
+   },
+   {
+    "w": "it,",
+    "s": 51.3,
+    "e": 51.6
+   },
+   {
+    "w": "and",
+    "s": 51.65,
+    "e": 51.95
+   },
+   {
+    "w": "I",
+    "s": 52.0,
+    "e": 52.3
+   },
+   {
+    "w": "handled",
+    "s": 52.35,
+    "e": 52.65
+   },
+   {
+    "w": "the",
+    "s": 52.7,
+    "e": 53.0
+   },
+   {
+    "w": "database",
+    "s": 53.05,
+    "e": 53.35
+   },
+   {
+    "w": "design,",
+    "s": 53.4,
+    "e": 53.7
+   },
+   {
+    "w": "the",
+    "s": 53.75,
+    "e": 54.05
+   },
+   {
+    "w": "API,",
+    "s": 54.11,
+    "e": 54.4
+   },
+   {
+    "w": "the",
+    "s": 54.46,
+    "e": 54.75
+   },
+   {
+    "w": "deployment",
+    "s": 54.81,
+    "e": 55.11
+   },
+   {
+    "w": "on",
+    "s": 55.16,
+    "e": 55.46
+   },
+   {
+    "w": "a",
+    "s": 55.51,
+    "e": 55.81
+   },
+   {
+    "w": "small",
+    "s": 55.86,
+    "e": 56.16
+   },
+   {
+    "w": "cloud",
+    "s": 56.21,
+    "e": 56.51
+   },
+   {
+    "w": "server,",
+    "s": 56.56,
+    "e": 56.86
+   },
+   {
+    "w": "and",
+    "s": 56.91,
+    "e": 57.21
+   },
+   {
+    "w": "the",
+    "s": 57.26,
+    "e": 57.56
+   },
+   {
+    "w": "analytics",
+    "s": 57.61,
+    "e": 57.91
+   },
+   {
+    "w": "dashboard,",
+    "s": 57.97,
+    "e": 58.26
+   },
+   {
+    "w": "and",
+    "s": 58.32,
+    "e": 58.61
+   },
+   {
+    "w": "we",
+    "s": 58.67,
+    "e": 58.97
+   },
+   {
+    "w": "improved",
+    "s": 59.02,
+    "e": 59.32
+   },
+   {
+    "w": "the",
+    "s": 59.37,
+    "e": 59.67
+   },
+   {
+    "w": "response",
+    "s": 59.72,
+    "e": 60.02
+   },
+   {
+    "w": "time",
+    "s": 60.07,
+    "e": 60.37
+   },
+   {
+    "w": "from",
+    "s": 60.42,
+    "e": 60.72
+   },
+   {
+    "w": "two",
+    "s": 62.17,
+    "e": 62.47
+   },
+   {
+    "w": "seconds",
+    "s": 62.52,
+    "e": 62.82
+   },
+   {
+    "w": "to",
+    "s": 62.87,
+    "e": 63.17
+   },
+   {
+    "w": "about",
+    "s": 63.22,
+    "e": 63.52
+   },
+   {
+    "w": "three",
+    "s": 63.58,
+    "e": 63.87
+   },
+   {
+    "w": "hundred",
+    "s": 63.93,
+    "e": 64.22
+   },
+   {
+    "w": "milliseconds",
+    "s": 64.28,
+    "e": 64.58
+   },
+   {
+    "w": "by",
+    "s": 64.63,
+    "e": 64.93
+   },
+   {
+    "w": "adding",
+    "s": 64.98,
+    "e": 65.28
+   },
+   {
+    "w": "caching",
+    "s": 65.33,
+    "e": 65.63
+   },
+   {
+    "w": "and",
+    "s": 65.68,
+    "e": 65.98
+   },
+   {
+    "w": "indexes.",
+    "s": 66.03,
+    "e": 66.33
+   },
+   {
+    "w": "What",
+    "s": 68.83,
+    "e": 69.16
+   },
+   {
+    "w": "is",
+    "s": 69.21,
+    "e": 69.54
+   },
+   {
+    "w": "your",
+    "s": 69.59,
+    "e": 69.92
+   },
+   {
+    "w": "biggest",
+    "s": 69.97,
+    "e": 70.3
+   },
+   {
+    "w": "weakness?",
+    "s": 70.35,
+    "e": 70.68
+   },
+   {
+    "w": "Umm,",
+    "s": 74.48,
+    "e": 74.94
+   },
+   {
+    "w": "I",
+    "s": 75.02,
+    "e": 75.47
+   },
+   {
+    "w": "think,",
+    "s": 75.55,
+    "e": 76.01
+   },
+   {
+    "w": "uh,",
+    "s": 76.09,
+    "e": 76.54
+   },
+   {
+    "w": "my",
+    "s": 78.02,
+    "e": 78.48
+   },
+   {
+    "w": "weakness",
+    "s": 79.96,
+    "e": 80.41
+   },
+   {
+    "w": "is,",
+    "s": 80.49,
+    "e": 80.95
+   },
+   {
+    "w": "you",
+    "s": 81.03,
+    "e": 81.49
+   },
+   {
+    "w": "know,",
+    "s": 81.57,
+    "e": 82.02
+   },
+   {
+    "w": "sometimes",
+    "s": 83.5,
+    "e": 83.96
+   },
+   {
+    "w": "I,",
+    "s": 84.04,
+    "e": 84.49
+   },
+   {
+    "w": "um,",
+    "s": 84.57,
+    "e": 85.03
+   },
+   {
+    "w": "I",
+    "s": 85.11,
+    "e": 85.56
+   },
+   {
+    "w": "spend",
+    "s": 85.64,
+    "e": 86.1
+   },
+   {
+    "w": "too",
+    "s": 86.18,
+    "e": 86.64
+   },
+   {
+    "w": "much",
+    "s": 86.72,
+    "e": 87.17
+   },
+   {
+    "w": "time",
+    "s": 88.65,
+    "e": 89.11
+   },
+   {
+    "w": "on,",
+    "s": 89.19,
+    "e": 89.64
+   },
+   {
+    "w": "uh,",
+    "s": 89.72,
+    "e": 90.18
+   },
+   {
+    "w": "small",
+    "s": 90.26,
+    "e": 90.71
+   },
+   {
+    "w": "details.",
+    "s": 90.79,
+    "e": 91.25
+   },
+   {
+    "w": "Like,",
+    "s": 91.33,
+    "e": 91.79
+   },
+   {
+    "w": "I",
+    "s": 91.87,
+    "e": 92.32
+   },
+   {
+    "w": "want",
+    "s": 92.4,
+    "e": 92.86
+   },
+   {
+    "w": "things",
+    "s": 92.94,
+    "e": 93.39
+   },
+   {
+    "w": "to",
+    "s": 93.47,
+    "e": 93.93
+   },
+   {
+    "w": "be,",
+    "s": 94.01,
+    "e": 94.46
+   },
+   {
+    "w": "um,",
+    "s": 94.54,
+    "e": 95.0
+   },
+   {
+    "w": "perfect,",
+    "s": 95.08,
+    "e": 95.54
+   },
+   {
+    "w": "and",
+    "s": 95.62,
+    "e": 96.07
+   },
+   {
+    "w": "so,",
+    "s": 96.15,
+    "e": 96.61
+   },
+   {
+    "w": "uh,",
+    "s": 96.69,
+    "e": 97.14
+   },
+   {
+    "w": "sometimes",
+    "s": 97.22,
+    "e": 97.68
+   },
+   {
+    "w": "it",
+    "s": 97.76,
+    "e": 98.21
+   },
+   {
+    "w": "takes",
+    "s": 98.29,
+    "e": 98.75
+   },
+   {
+    "w": "longer.",
+    "s": 98.83,
+    "e": 99.29
+   },
+   {
+    "w": "How",
+    "s": 101.79,
+    "e": 102.12
+   },
+   {
+    "w": "do",
+    "s": 102.17,
+    "e": 102.5
+   },
+   {
+    "w": "you",
+    "s": 102.55,
+    "e": 102.88
+   },
+   {
+    "w": "handle",
+    "s": 102.93,
+    "e": 103.26
+   },
+   {
+    "w": "work",
+    "s": 103.31,
+    "e": 103.64
+   },
+   {
+    "w": "pressure?",
+    "s": 103.69,
+    "e": 104.02
+   },
+   {
+    "w": "I",
+    "s": 104.62,
+    "e": 104.94
+   },
+   {
+    "w": "make",
+    "s": 105.0,
+    "e": 105.32
+   },
+   {
+    "w": "a",
+    "s": 105.38,
+    "e": 105.7
+   },
+   {
+    "w": "list",
+    "s": 105.76,
+    "e": 106.08
+   },
+   {
+    "w": "of",
+    "s": 106.14,
+    "e": 106.46
+   },
+   {
+    "w": "tasks",
+    "s": 106.52,
+    "e": 106.84
+   },
+   {
+    "w": "and",
+    "s": 106.9,
+    "e": 107.22
+   },
+   {
+    "w": "prioritize",
+    "s": 107.28,
+    "e": 107.6
+   },
+   {
+    "w": "the",
+    "s": 107.66,
+    "e": 107.98
+   },
+   {
+    "w": "urgent",
+    "s": 108.04,
+    "e": 108.36
+   },
+   {
+    "w": "ones.",
+    "s": 108.42,
+    "e": 108.74
+   },
+   {
+    "w": "Then",
+    "s": 108.8,
+    "e": 109.12
+   },
+   {
+    "w": "I",
+    "s": 109.18,
+    "e": 109.5
+   },
+   {
+    "w": "focus",
+    "s": 109.56,
+    "e": 109.88
+   },
+   {
+    "w": "on",
+    "s": 109.94,
+    "e": 110.26
+   },
+   {
+    "w": "one",
+    "s": 110.32,
+    "e": 110.64
+   },
+   {
+    "w": "task",
+    "s": 110.7,
+    "e": 111.02
+   },
+   {
+    "w": "at",
+    "s": 111.08,
+    "e": 111.4
+   },
+   {
+    "w": "a",
+    "s": 111.46,
+    "e": 111.78
+   },
+   {
+    "w": "time.",
+    "s": 111.84,
+    "e": 112.16
+   },
+   {
+    "w": "Tell",
+    "s": 114.66,
+    "e": 114.99
+   },
+   {
+    "w": "me",
+    "s": 115.04,
+    "e": 115.37
+   },
+   {
+    "w": "about",
+    "s": 115.42,
+    "e": 115.75
+   },
+   {
+    "w": "a",
+    "s": 115.8,
+    "e": 116.13
+   },
+   {
+    "w": "time",
+    "s": 116.18,
+    "e": 116.51
+   },
+   {
+    "w": "you",
+    "s": 116.56,
+    "e": 116.89
+   },
+   {
+    "w": "dealt",
+    "s": 116.94,
+    "e": 117.27
+   },
+   {
+    "w": "with",
+    "s": 117.32,
+    "e": 117.65
+   },
+   {
+    "w": "failure.",
+    "s": 117.7,
+    "e": 118.03
+   },
+   {
+    "w": "Uh,",
+    "s": 120.93,
+    "e": 121.34
+   },
+   {
+    "w": "well,",
+    "s": 121.41,
+    "e": 121.83
+   },
+   {
+    "w": "um,",
+    "s": 121.9,
+    "e": 122.31
+   },
+   {
+    "w": "failure",
+    "s": 122.38,
+    "e": 122.79
+   },
+   {
+    "w": "is,",
+    "s": 124.27,
+    "e": 124.68
+   },
+   {
+    "w": "you",
+    "s": 124.75,
+    "e": 125.16
+   },
+   {
+    "w": "know,",
+    "s": 125.23,
+    "e": 125.64
+   },
+   {
+    "w": "part",
+    "s": 125.72,
+    "e": 126.13
+   },
+   {
+    "w": "of",
+    "s": 126.2,
+    "e": 126.61
+   },
+   {
+    "w": "learning.",
+    "s": 126.68,
+    "e": 127.1
+   },
+   {
+    "w": "I",
+    "s": 127.17,
+    "e": 127.58
+   },
+   {
+    "w": "think",
+    "s": 127.65,
+    "e": 128.06
+   },
+   {
+    "w": "everyone",
+    "s": 128.14,
+    "e": 128.55
+   },
+   {
+    "w": "fails",
+    "s": 128.62,
+    "e": 129.03
+   },
+   {
+    "w": "sometimes",
+    "s": 129.1,
+    "e": 129.52
+   },
+   {
+    "w": "and,",
+    "s": 129.59,
+    "e": 130.0
+   },
+   {
+    "w": "um,",
+    "s": 130.07,
+    "e": 130.48
+   },
+   {
+    "w": "the",
+    "s": 130.56,
+    "e": 130.97
+   },
+   {
+    "w": "important",
+    "s": 131.04,
+    "e": 131.45
+   },
+   {
+    "w": "thing",
+    "s": 131.52,
+    "e": 131.93
+   },
+   {
+    "w": "is",
+    "s": 132.01,
+    "e": 132.42
+   },
+   {
+    "w": "to,",
+    "s": 133.89,
+    "e": 134.3
+   },
+   {
+    "w": "uh,",
+    "s": 134.38,
+    "e": 134.79
+   },
+   {
+    "w": "keep",
+    "s": 136.26,
+    "e": 136.67
+   },
+   {
+    "w": "going",
+    "s": 136.74,
+    "e": 137.15
+   },
+   {
+    "w": "and",
+    "s": 137.23,
+    "e": 137.64
+   },
+   {
+    "w": "learn",
+    "s": 137.71,
+    "e": 138.12
+   },
+   {
+    "w": "and",
+    "s": 138.19,
+    "e": 138.61
+   },
+   {
+    "w": "improve",
+    "s": 138.68,
+    "e": 139.09
+   },
+   {
+    "w": "yourself",
+    "s": 139.16,
+    "e": 139.57
+   },
+   {
+    "w": "over",
+    "s": 139.65,
+    "e": 140.06
+   },
+   {
+    "w": "time.",
+    "s": 140.13,
+    "e": 140.54
+   },
+   {
+    "w": "Why",
+    "s": 143.04,
+    "e": 143.37
+   },
+   {
+    "w": "do",
+    "s": 143.42,
+    "e": 143.75
+   },
+   {
+    "w": "you",
+    "s": 143.8,
+    "e": 144.13
+   },
+   {
+    "w": "want",
+    "s": 144.18,
+    "e": 144.51
+   },
+   {
+    "w": "to",
+    "s": 144.56,
+    "e": 144.89
+   },
+   {
+    "w": "join",
+    "s": 144.94,
+    "e": 145.27
+   },
+   {
+    "w": "our",
+    "s": 145.32,
+    "e": 145.65
+   },
+   {
+    "w": "team?",
+    "s": 145.7,
+    "e": 146.03
+   },
+   {
+    "w": "I",
+    "s": 147.03,
+    "e": 147.38
+   },
+   {
+    "w": "like",
+    "s": 147.44,
+    "e": 147.8
+   },
+   {
+    "w": "that",
+    "s": 147.86,
+    "e": 148.21
+   },
+   {
+    "w": "your",
+    "s": 148.27,
+    "e": 148.62
+   },
+   {
+    "w": "team",
+    "s": 150.09,
+    "e": 150.44
+   },
+   {
+    "w": "builds",
+    "s": 150.5,
+    "e": 150.85
+   },
+   {
+    "w": "products",
+    "s": 150.91,
+    "e": 151.26
+   },
+   {
+    "w": "for",
+    "s": 151.33,
+    "e": 151.68
+   },
+   {
+    "w": "education,",
+    "s": 151.74,
+    "e": 152.09
+   },
+   {
+    "w": "which",
+    "s": 152.15,
+    "e": 152.51
+   },
+   {
+    "w": "matches",
+    "s": 152.57,
+    "e": 152.92
+   },
+   {
+    "w": "my",
+    "s": 152.98,
+    "e": 153.33
+   },
+   {
+    "w": "study",
+    "s": 153.4,
+    "e": 153.75
+   },
+   {
+    "w": "planner",
+    "s": 153.81,
+    "e": 154.16
+   },
+   {
+    "w": "project.",
+    "s": 154.22,
+    "e": 154.57
+   },
+   {
+    "w": "For",
+    "s": 154.64,
+    "e": 154.99
+   },
+   {
+    "w": "example,",
+    "s": 155.05,
+    "e": 155.4
+   },
+   {
+    "w": "your",
+    "s": 155.46,
+    "e": 155.82
+   },
+   {
+    "w": "tutoring",
+    "s": 155.88,
+    "e": 156.23
+   },
+   {
+    "w": "platform",
+    "s": 156.29,
+    "e": 156.64
+   },
+   {
+    "w": "solves",
+    "s": 156.71,
+    "e": 157.06
+   },
+   {
+    "w": "a",
+    "s": 157.12,
+    "e": 157.47
+   },
+   {
+    "w": "problem",
+    "s": 157.53,
+    "e": 157.89
+   },
+   {
+    "w": "I",
+    "s": 157.95,
+    "e": 158.3
+   },
+   {
+    "w": "saw",
+    "s": 158.36,
+    "e": 158.71
+   },
+   {
+    "w": "at",
+    "s": 158.77,
+    "e": 159.13
+   },
+   {
+    "w": "university,",
+    "s": 159.19,
+    "e": 159.54
+   },
+   {
+    "w": "and",
+    "s": 159.6,
+    "e": 159.95
+   },
+   {
+    "w": "I",
+    "s": 160.02,
+    "e": 160.37
+   },
+   {
+    "w": "would",
+    "s": 160.43,
+    "e": 160.78
+   },
+   {
+    "w": "like",
+    "s": 160.84,
+    "e": 161.2
+   },
+   {
+    "w": "to",
+    "s": 161.26,
+    "e": 161.61
+   },
+   {
+    "w": "learn",
+    "s": 161.67,
+    "e": 162.02
+   },
+   {
+    "w": "from",
+    "s": 162.09,
+    "e": 162.44
+   },
+   {
+    "w": "experienced",
+    "s": 162.5,
+    "e": 162.85
+   },
+   {
+    "w": "engineers.",
+    "s": 162.91,
+    "e": 163.26
+   }
+  ]
+ },
+ "is_sample": true,
+ "filename": "Fictional sample interview (synthetic data)",
+ "media_url": null
+}
