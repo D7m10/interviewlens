@@ -1,55 +1,53 @@
 # InterviewLens 🔍🎤
 
-**Evidence-based self-review for job-interview practice** · Team **Adaptech**
+**Evidence-based interview review for hiring teams** · Team **Adaptech**
 
 [العربية](#بالعربية) · [English](#english)
 
-> InterviewLens describes observable patterns to help you review your interview. It does not judge honesty, personality or suitability.
+> InterviewLens organizes observable evidence to support the evaluator's review. It does not judge honesty or personality and does not make hiring decisions.
 
 ---
 
 ## English
 
 ### The idea
-Upload a recording of a practice interview (video or audio). InterviewLens aligns **every question with its answer**, measures each answer (timing, silence, pauses, filler words, voice level/pitch variability, head/body movement), compares every answer with **your own baseline** (your median across all answers) and highlights **where your behavior changed** — with clickable timestamps that jump to the moment in the video.
+A company records a job interview and uploads it. Before that, the recruiter enters the **questions they plan to ask**, with the **points a good answer should cover**. InterviewLens then:
 
-| Question | Speech rate | Silence before reply | Answer pattern |
-|---|---|---|---|
-| Introduce yourself | normal | 1.2 s | organized |
-| Talk about your project | faster than usual | 0.4 s | very detailed |
-| What is your biggest weakness? | slower | 3.8 s | fragmented |
+1. **Locates each entered question in the recording** (multilingual embeddings + fuzzy matching, order-constrained; Gemini confirms when a key is set). Questions that were not asked are marked *not detected*; extra questions the interviewer asked are kept as *additional*.
+2. **Compares each answer with its question**: answered / partially / not answered, off-topic, concrete example, length, organization, a neutral 1–2 sentence summary, and an **expected-points checklist** — each point *covered / partially / not covered* with a quote and a clickable timestamp.
+3. **Detects changes in the candidate's response pattern** (silence before reply, speech rate, pauses, filler words, voice level, movement) against the **candidate's own baseline**, and attaches them to the matching question.
 
-> **02:23 — What is your biggest weakness?**
-> Silence before answering was longer (3.8 s vs. your typical 1.1 s). Filler words were more frequent (17.1 vs. 2.5 per 100 words). Your answer did not include a specific example of a real situation.
+The evaluator reviews everything in one screen — video, timeline colored by match status, per-question cards, transcript — writes notes per question and in general, and sets the **final decision themselves**.
 
-### Features
-- Upload (drag & drop) with stage-by-stage progress; demo report opens instantly
-- Interactive report: video + timeline with question blocks and observation markers, click-to-seek everywhere
-- Per-question table with ↑ ↓ = indicators vs. your baseline
-- Observation cards with timestamp, question and measured evidence
-- Change across the interview: Spearman trend, first-third vs last-third, technical vs personal questions
-- Improvement tips, each linked to evidence
-- Transcript with live word highlighting (click a word to seek)
-- "Edit segments" to fix question/answer boundaries → metrics recomputed without re-transcribing
-- Export to HTML, delete-my-data button
-- Arabic (RTL, default) / English toggle; Arabic & English speech
-- Works fully offline without any API key (heuristic fallback); Gemini improves Q/A splitting and content labels
+| Question | Answered? | Points covered | Silence before reply | Speech rate vs baseline | Answer pattern |
+|---|---|---|---|---|---|
+| Introduce yourself and your experience | answered | 2/2 | 1.1 s | normal | organized |
+| A time you dealt with an angry customer | partially | 0/3 | 4.1 s ↑ | slower ↓ | fragmented |
+| How do you prioritize waiting customers? | answered | 2/2 | 0.8 s | normal | organized |
 
-### Ethics (enforced in code, prompts and UI)
-- Never judges lying, honesty, confidence, personality, emotions, stress or job suitability; no hire/no-hire, no score of the person
-- No facial-expression or emotion recognition (MediaPipe blendshapes are disabled)
-- Body-language metrics are observable indicators only ("head movement increased")
-- Every observation carries question, timestamp and numbers vs. your own baseline
-- Files are processed locally and can be deleted
+### Flow
+**Dashboard → Create interview (job info, questions + expected points, consent) → Upload recording → Report → Notes & decision**
+
+- Reusable **question templates** per job.
+- **Interviews list per job** and an optional **side-by-side view** of two interviews (per-question evidence only — no totals, scores or ranking).
+- **Edit segments** (fix boundaries / place an undetected question) and **Edit questions** — both recompute without re-transcribing.
+- Export the report (HTML, includes the evaluator's notes) and **delete the interview** (video + data).
+- Arabic (RTL, default) / English UI; Arabic & English speech.
+
+### Ethics (enforced in code, prompts, UI and tests)
+- Never judges lying, honesty, personality, emotions, stress or confidence. No facial-expression or emotion recognition (MediaPipe blendshapes disabled).
+- **Never outputs hire / no-hire, an overall candidate score or a ranking.** The final decision field is only set by the human evaluator and is never pre-filled (unit-tested).
+- **Consent is required**: the evaluator must confirm the candidate was informed and agreed before a recording can be uploaded.
+- Candidate labels (e.g. "Candidate A") instead of real names; files are processed locally and can be deleted.
+- Every observation carries its question, a timestamp and the measured numbers vs. the candidate's own baseline.
 
 ### Stack (all free)
 **Backend** Python · FastAPI · FFmpeg · faster-whisper · Silero VAD · librosa · OpenCV + MediaPipe Tasks · Google Gemini (free tier, optional) · sentence-transformers · pandas/numpy/scipy
 **Frontend** React · Vite · TypeScript · Tailwind CSS · Recharts
 
-See [docs/architecture.md](docs/architecture.md) for the pipeline diagram, metric definitions and design decisions.
+See [docs/architecture.md](docs/architecture.md) for the pipeline, alignment algorithm, metric definitions and design decisions.
 
 ### Setup
-
 Requirements: **Python 3.10–3.12** (3.11 recommended), **Node.js 18+**, optionally **FFmpeg** (if missing, the bundled `imageio-ffmpeg` binary is used).
 
 #### 1. FFmpeg (optional but recommended)
@@ -75,8 +73,7 @@ pip install -r requirements.txt
 cp .env.example .env
 uvicorn app.main:app --reload
 ```
-The first run downloads the Whisper model (`small`, ~480 MB), the MediaPipe `.task` files and the embedding model into `backend/models/`.
-Set `WHISPER_MODEL=base` in `.env` for faster processing on slow laptops.
+The first run downloads the Whisper model (`small`), the MediaPipe `.task` files and the embedding model into `backend/models/`. Set `WHISPER_MODEL=base` in `.env` for faster processing on slow laptops.
 
 #### 3. Frontend
 ```bash
@@ -90,7 +87,7 @@ Open http://localhost:5173 (the dev server proxies `/api` to http://127.0.0.1:80
 1. Go to https://aistudio.google.com/apikey and sign in with a Google account.
 2. Click **Create API key**.
 3. Put it in `backend/.env`: `GEMINI_API_KEY=...` (never commit `.env`).
-Without a key the app still runs end to end using offline heuristics.
+`GEMINI_MODEL` (default `gemini-3.8-flash`) falls back to `GEMINI_FALLBACK_MODEL` (default `gemini-3.1-flash-lite`) when it is overloaded. Without a key the app runs fully offline with embeddings + heuristics.
 
 #### Tests
 ```bash
@@ -99,45 +96,54 @@ pytest -q
 ```
 
 #### Demo mode
-- **Open demo report** works immediately with a clearly fictional synthetic sample.
-- To demo a real recording without waiting: `python ../scripts/precompute_demo.py path/to/interview.mp4` (from `backend/` with the venv active). See [demo/README.md](demo/README.md).
+- **Open demo report** works immediately with a clearly fictional "Customer Service Specialist" scenario.
+- To demo a real recording without waiting:
+  ```bash
+  python ../scripts/precompute_demo.py path/to/interview.mp4 --questions ../demo/questions_example.json
+  ```
+  (from `backend/` with the venv active). See [demo/README.md](demo/README.md).
 
-### Project structure
-```
-backend/app/        FastAPI app, pipeline/, llm/gemini.py, storage.py
-backend/tests/      pytest unit tests (synthetic inputs)
-backend/demo_data/  sample_report.json (fictional)
-frontend/src/       pages, components, i18n, api client
-scripts/            precompute_demo.py, make_sample_report.py
-docs/               architecture.md
-```
+### API (main endpoints)
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/interviews` | job info, questions + expected points, consent → `interview_id` |
+| POST | `/api/interviews/{id}/recording` | upload the recording, starts processing |
+| GET/PUT | `/api/interviews/{id}/questions` | read / edit questions (re-aligns without re-transcribing) |
+| GET/PUT | `/api/interviews/{id}/notes` | evaluator notes + final decision (human only) |
+| GET/POST/DELETE | `/api/question-templates` | reusable question sets |
+| GET | `/api/positions` | jobs → interviews (dashboard) |
+| GET | `/api/jobs/{id}` · `/report` · `/media` · `/export` | status, report JSON, video with HTTP Range, HTML export |
+| PUT | `/api/jobs/{id}/segments` | edit question/answer boundaries |
+| DELETE | `/api/jobs/{id}` | delete interview (video + data) |
+| GET | `/api/demo` | demo report |
 
 ---
 
 ## بالعربية
 
 ### الفكرة
-ارفع تسجيلًا لمقابلة تدريبية (فيديو أو صوت). يطابق **InterviewLens** كل سؤال مع إجابته، ويقيس كل إجابة (التوقيت، الصمت قبل الرد، التوقفات، كلمات الحشو، تنوّع مستوى الصوت وطبقته، حركة الرأس والجسم)، ثم يقارن كل إجابة **بنمطك الشخصي** (الوسيط عبر جميع إجاباتك) ويُبرز **المواضع التي تغيّر فيها سلوكك** — مع توقيتات قابلة للنقر تنقلك مباشرة إلى اللحظة في الفيديو.
+تقوم الشركة بتسجيل مقابلة العمل ورفعها. وقبل ذلك يُدخل المقيّم **الأسئلة التي سيطرحها** مع **النقاط التي يجب أن تغطيها الإجابة الجيدة**. ثم يقوم InterviewLens بما يلي:
 
-### المزايا
-- رفع الملفات بالسحب والإفلات مع عرض مراحل المعالجة، وتقرير تجريبي يُفتح فورًا
-- تقرير تفاعلي: فيديو + خط زمني يعرض الأسئلة وعلامات الملاحظات، والنقر في أي مكان ينقلك للحظة المطلوبة
-- جدول لكل سؤال مع مؤشرات ↑ ↓ = مقارنةً بنمطك
-- بطاقات ملاحظات تحتوي التوقيت والسؤال والأرقام المقاسة كدليل
-- التغيّر على مدار المقابلة: البداية مقابل النهاية، والأسئلة التقنية مقابل الشخصية
-- نصائح لتحسين التواصل مرتبطة بالأدلة
-- نص المقابلة مع تمييز الكلمة الحالية أثناء التشغيل
-- «تعديل المقاطع» لتصحيح حدود الأسئلة والإجابات وإعادة الحساب دون إعادة التفريغ
-- تصدير HTML وزر «احذف بياناتي»
-- واجهة عربية (من اليمين لليسار، افتراضية) وإنجليزية، ودعم الكلام العربي والإنجليزي
-- يعمل دون أي مفتاح API (قواعد بديلة)، ويحسّن Gemini تقسيم الأسئلة وتحليل المحتوى
+1. **تحديد موضع كل سؤال مُدخل في التسجيل** (تمثيلات دلالية متعددة اللغات + مطابقة نصية تقريبية مع الحفاظ على الترتيب، ويؤكدها Gemini عند توفر مفتاح). الأسئلة التي لم تُطرح تظهر كـ«لم يُكتشف»، والأسئلة الإضافية التي طرحها المحاور تُحفظ كـ«سؤال إضافي».
+2. **مقارنة كل إجابة بسؤالها**: هل تمت الإجابة (نعم / جزئيًا / لا)، الخروج عن الموضوع، وجود مثال محدد، الطول، التنظيم، ملخص محايد من جملة أو جملتين، و**قائمة النقاط المتوقعة** — كل نقطة «مغطّاة / جزئيًا / غير مغطّاة» مع اقتباس وتوقيت قابل للنقر.
+3. **رصد التغيّر في نمط استجابة المرشح** (الصمت قبل الرد، سرعة الكلام، التوقفات، كلمات الحشو، مستوى الصوت، الحركة) مقارنةً **بمعدل المرشح نفسه**، وربطه بالسؤال المعني.
+
+يراجع المقيّم كل ذلك في شاشة واحدة — الفيديو، الخط الزمني الملوّن حسب حالة الإجابة، بطاقات الأسئلة، النص — ويكتب ملاحظاته لكل سؤال وملاحظات عامة، و**يحدد القرار النهائي بنفسه**.
+
+### سير العمل
+**لوحة المقابلات ← إنشاء مقابلة (بيانات الوظيفة، الأسئلة والنقاط المتوقعة، الموافقة) ← رفع التسجيل ← التقرير ← الملاحظات والقرار**
+
+- قوالب أسئلة قابلة لإعادة الاستخدام لكل وظيفة.
+- قائمة مقابلات لكل وظيفة، وعرض اختياري لمقابلتين جنبًا إلى جنب (أدلة لكل سؤال فقط — بدون مجاميع أو درجات أو ترتيب).
+- «تعديل المقاطع» و«تعديل الأسئلة» مع إعادة الحساب دون إعادة التفريغ.
+- تصدير التقرير (HTML مع ملاحظات المقيّم) و«حذف المقابلة» (الفيديو والبيانات).
+- واجهة عربية (من اليمين لليسار، افتراضية) وإنجليزية، ودعم الكلام العربي والإنجليزي.
 
 ### المبادئ الأخلاقية
-- لا يحكم أبدًا على الكذب أو الصدق أو الثقة أو الشخصية أو المشاعر أو التوتر أو الملاءمة للوظيفة، ولا يعطي توصية توظيف أو درجة للشخص
-- لا يوجد تعرّف على تعابير الوجه أو المشاعر
-- مؤشرات لغة الجسد ملاحظات قابلة للقياس فقط («زادت حركة الرأس») دون أي تفسير نفسي
-- كل ملاحظة مرتبطة بسؤال وتوقيت وأرقام مقارنة بنمطك
-- تتم المعالجة محليًا ويمكن حذف الملفات
+- لا يحكم أبدًا على الكذب أو الصدق أو الشخصية أو المشاعر أو التوتر أو الثقة، ولا يوجد تعرّف على تعابير الوجه أو المشاعر.
+- **لا يُخرج أبدًا توصية توظيف/رفض، ولا درجة إجمالية للمرشح، ولا ترتيبًا للمرشحين.** حقل القرار النهائي يحدده المقيّم البشري فقط ولا يُعبّأ مسبقًا أبدًا (مُختبر آليًا).
+- **الموافقة إلزامية**: يجب أن يؤكد المقيّم أن المرشح أُبلغ ووافق قبل رفع أي تسجيل.
+- تسميات للمرشحين (مثل «المرشح أ») بدل الأسماء الحقيقية، والمعالجة محلية مع إمكانية الحذف.
 
 ### التشغيل
 1. ثبّت **Python 3.11** و **Node.js 18+** (و FFmpeg اختياريًا: `winget install Gyan.FFmpeg` على ويندوز أو `brew install ffmpeg` على ماك).
@@ -160,8 +166,8 @@ docs/               architecture.md
 4. مفتاح Gemini المجاني (اختياري): من https://aistudio.google.com/apikey اضغط **Create API key** وضعه في `backend/.env` بالشكل `GEMINI_API_KEY=...` (لا ترفع ملف `.env` أبدًا).
 
 ### وضع العرض
-زر «فتح تقرير تجريبي» يعمل مباشرةً بتقرير خيالي مصطنع. ولعرض تسجيل حقيقي دون انتظار شغّل:
-`python ../scripts/precompute_demo.py path/to/interview.mp4`
+زر «فتح التقرير التجريبي» يعمل مباشرةً بسيناريو خيالي لوظيفة «أخصائي خدمة عملاء». ولعرض تسجيل حقيقي دون انتظار:
+`python ../scripts/precompute_demo.py path/to/interview.mp4 --questions ../demo/questions_example.json`
 
 ---
 

@@ -1,0 +1,34 @@
+{
+  "job_title": "Customer Service Specialist",
+  "language": "auto",
+  "candidate_label": "Candidate A",
+  "criteria": "Clear communication, ownership of customer issues.",
+  "consent": true,
+  "questions": [
+    {
+      "text": "Can you introduce yourself and your customer service experience?",
+      "type": "personal",
+      "expected_points": ["Mentions relevant customer-facing experience", "Mentions communication or support skills"]
+    },
+    {
+      "text": "Tell us about a time you dealt with an angry customer.",
+      "type": "behavioral",
+      "expected_points": ["Describes a specific situation", "Explains what they did", "States the result"]
+    },
+    {
+      "text": "How do you prioritize when many customers are waiting?",
+      "type": "behavioral",
+      "expected_points": ["Explains a prioritization method", "Mentions keeping customers informed"]
+    },
+    {
+      "text": "Which tools or systems have you used for customer support?",
+      "type": "technical",
+      "expected_points": ["Names specific tools (CRM, ticketing)", "Describes how they used them"]
+    },
+    {
+      "text": "Why do you want to work in customer service with us?",
+      "type": "personal",
+      "expected_points": ["Connects motivation to the role", "Mentions something specific about the company"]
+    }
+  ]
+}

@@ -1,29 +1,89 @@
 # InterviewLens — Architecture
 
+Target user: a **company evaluator** (HR / recruiter). Flow:
+**Create interview (job info + ordered questions with expected points + consent) → upload recording → report → evaluator notes & human decision.**
+
 ## Data flow
 
 ```mermaid
 flowchart LR
-    U[User uploads mp4/mov/webm/mkv/mp3/wav/m4a] --> API[FastAPI POST /api/jobs]
-    API -->|probe + save| J[(backend/data/jobs/&lt;id&gt;/)]
-    API -->|BackgroundTask| P
+    C[Evaluator: POST /api/interviews<br/>job · questions · expected points · consent] --> J[(backend/data/jobs/&lt;id&gt;/<br/>interview.json · notes.json)]
+    U[POST /api/interviews/id/recording<br/>mp4/mov/webm/mkv/mp3/wav/m4a] -->|probe + save| J
+    U -->|BackgroundTask| P
 
     subgraph P[Pipeline · app/pipeline]
-        E[extract.py<br/>FFmpeg → 16 kHz WAV] --> T[transcribe.py<br/>faster-whisper<br/>word timestamps]
-        T --> S[vad.py Silero VAD<br/>+ segment.py Q/A split<br/>Gemini ▸ heuristic fallback]
+        E[extract.py<br/>FFmpeg → 16 kHz WAV] --> T[transcribe.py<br/>faster-whisper, word timestamps<br/>language from interview]
+        T --> S[vad.py Silero VAD<br/>+ align.py: locate entered questions<br/>embeddings + fuzzy + order DP<br/>Gemini confirms ▸ local fallback]
         S --> A[audio_features.py<br/>librosa RMS dB + pYIN pitch<br/>frame-level cache]
         A --> V[video_features.py<br/>OpenCV + MediaPipe Pose/Face<br/>5 fps landmark cache]
-        V --> AA[answer_analysis.py<br/>per-answer metrics<br/>+ content flags Gemini ▸ embeddings]
+        V --> AA[answer_analysis.py<br/>metrics + answer vs question<br/>expected-points coverage<br/>Gemini ▸ embeddings + rules]
         AA --> CD[change_detection.py<br/>baseline = median<br/>robust z = x−med / 1.4826·MAD<br/>trends: Spearman, thirds, types]
-        CD --> R[report.py<br/>AR/EN templates<br/>observations · tips · warnings]
+        CD --> R[report.py<br/>evaluator view, AR/EN templates<br/>match status · observations · follow-ups]
     end
 
     R --> J
-    J --> G1[GET /api/jobs/id] & G2[GET /report] & G3[GET /media · HTTP Range] & G4[GET /export HTML]
-    FE[React + Vite + Tailwind<br/>RTL/i18n] --> G1 & G2 & G3 & G4
-    FE -->|PUT /segments| RC[runner.recompute<br/>no re-transcription]
+    J --> G[GET /api/jobs/id · /report · /media Range · /export]
+    FE[React + Vite + Tailwind<br/>RTL/i18n] --> G
+    FE -->|PUT /segments| RC[runner.recompute]
+    FE -->|PUT /questions| RA[runner.realign]
+    FE -->|PUT /notes| N[notes.json<br/>human-only decision]
     RC --> AA
+    RA --> S
 ```
+
+## Storage
+
+One folder per interview (`backend/data/jobs/<id>/`, the interview id is also the job id so all job endpoints work):
+`interview.json` (job title, language, candidate label, criteria, questions with ids/type/expected points, consent),
+`notes.json` (general + per-question notes, `decision` — `null` until the evaluator sets it), `status.json`, `source.<ext>`,
+`audio.wav`, `transcript.json`, `vad.json`, `audio_frames.npz`, `video_frames.npz`, `segments.json`
+(`{source, segments, not_detected}`), `content.json`, `report.json`. Templates: `backend/data/templates.json`.
+
+## Locating the entered questions (`align.py`)
+
+1. Transcript words → sentences (split on end punctuation or ≥ 1 s gaps).
+2. Score matrix *S[question, sentence]* = max(word-level fuzzy ratio, share of the question's content words found,
+   near-verbatim character ratio) blended with multilingual MiniLM cosine similarity, **+0.12** if the sentence looks like a
+   question ("?"/"؟", question word after a pause), **−0.1** otherwise (so answer sentences on the same topic don't win).
+3. **Order-constrained alignment** (dynamic programming, like sequence alignment): at most one start sentence per entered
+   question, strictly increasing, maximizing Σ(score − 0.45). Questions below the threshold → `not_detected`.
+4. A matched block extends over directly following question-like sentences (multi-sentence questions).
+5. Unmatched question-like sentences after a pause → **additional questions** (kept, shown neutrally).
+6. Answers run from the end of a question block to the start of the next block.
+7. With a Gemini key: Gemini receives the entered questions, numbered sentences and the local proposal and returns a
+   repaired alignment; it is validated (ranges in bounds, non-overlapping) or discarded.
+
+The evaluator can always fix it: **Edit segments** (assign a segment to an entered question, place an undetected one at the
+current video time) and **Edit questions** (re-aligns from the cached transcript).
+
+## Answer vs. question (`answer_analysis.evaluate`)
+
+Per located answer: `answered` (yes/partial/no), `off_topic`, `has_example`, `length_label`, `organization`,
+`summary` (1–2 neutral sentences), `evidence_quote`, and `points[]` — one per expected point with
+`covered / partial / not_covered`, a verbatim quote and the timestamp of the supporting sentence.
+
+* **Gemini** (JSON mode + Pydantic schema, retried once, then the fallback model) gets the job title, criteria, question,
+  expected points and the numbered answer sentences; evidence sentence indices are mapped back to timestamps.
+* **Offline fallback**: each expected point vs. each answer sentence by embedding cosine (≥ 0.55 covered, ≥ 0.38 partial;
+  word overlap ≥ 0.6 / 0.3 without the model) plus intent rules — "specific situation / example" points need an example
+  marker ("for example", "one time", "مثلاً", "مرة", "لما كنت"…), "result" points are covered by explicit outcome phrases
+  ("as a result", "في النهاية"…), "what they did" points accept first-person action sentences. The summary falls back to
+  the answer's opening sentences (labelled as such in the UI).
+
+`match_status` per question = answered / partial / not_answered (from `answered`) or not_detected; the timeline, table and
+cards are colored by it.
+
+## Ethics in the design
+
+* **Human decision only**: `notes.decision` is `null` by default, only `PUT /notes` can set it, nothing in the pipeline
+  reads or writes it, and the report has no score/total/ranking field (unit-tested). The side-by-side view shows
+  per-question evidence only.
+* **Consent** is required by the API (`consent: true`) before an interview exists, and therefore before any upload.
+* Gemini's system prompt contains the hard rules (no honesty/personality/emotion/stress/confidence judgement, no hire /
+  no-hire, no score or ranking); all evaluator-facing sentences are deterministic templates about observable patterns.
+* Candidate labels instead of names; local processing; "Delete interview" removes the video and all derived data.
+* "Suggested follow-ups" (stored under `report.tips`) only suggest what to review or ask next (missing expected points,
+  no example, partial answer, moments where the response pattern changed) — never a verdict.
 
 ## Stages and status
 
@@ -70,5 +130,8 @@ Jobs run one at a time (a lock) to keep a laptop responsive.
 * **Pitch**: pYIN on audio resampled to 8 kHz with 40 ms hop, in 60 s chunks (speech f0 < 400 Hz) — ~2–4× faster on CPU.
 * **Routing**: hash router (`#/report/<id>`) so the built frontend can be served by FastAPI as static files without server-side SPA fallbacks.
 * **Timeline direction**: always LTR (like the video's own seek bar) even in Arabic RTL mode.
+* **Gemini model**: default `gemini-3.8-flash` (`gemini-2.5-flash` is no longer available to new keys) with automatic
+  fallback to `gemini-3.1-flash-lite` when the main model is overloaded (503) or unavailable.
+* **Legacy flow**: `POST /api/jobs` (upload without entered questions) still works and detects questions automatically.
 * **Demo**: `/api/demo` serves `backend/demo_data/demo_report.json` (from `scripts/precompute_demo.py`, git-ignored because it contains a real transcript) or else the committed, clearly fictional `sample_report.json` (generated by `scripts/make_sample_report.py`). With no media, the report page uses a virtual clock so click-to-seek still works.
 * **Ethics**: hard rules live in `config.HARD_RULES` (sent to Gemini as system prompt), templates avoid psychological vocabulary and a unit test checks report text for forbidden words.

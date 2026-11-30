@@ -24,9 +24,15 @@ Use only recordings you have the rights to use (e.g. your university career cent
 
 ## Precompute for the live presentation
 
+Edit [`questions_example.json`](questions_example.json) so it lists the questions in the order you asked them, with the
+expected points for each, then run:
+
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe ..\scripts\precompute_demo.py ..\demo\my_interview.mp4
+.\.venv\Scripts\python.exe ..\scripts\precompute_demo.py ..\demo\my_interview.mp4 --questions ..\demo\questions_example.json
 ```
+
+Get the candidate's consent before recording — the app requires the evaluator to confirm it. Use a candidate label
+such as "Candidate A" rather than a real name.
 
 This writes `backend/demo_data/demo_report.json` + `demo_media.mp4` (both git-ignored). The **Open demo report** button then loads instantly. Without it, the button opens the committed fictional sample report.
