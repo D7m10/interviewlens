@@ -1,0 +1,42 @@
+# Secrets
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime data / models (never commit)
+backend/data/
+backend/models/
+data/
+models/
+
+# Real demo output (contains a real person's transcript) — keep local
+backend/demo_data/demo_report.json
+backend/demo_data/demo_media.*
+
+# Media (never commit interview recordings)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+
+# Node
+node_modules/
+frontend/dist/
+
+# Local tooling
+.claude/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
