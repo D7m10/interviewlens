@@ -251,7 +251,9 @@ def point_coverage(points: list[str], sents: list[dict], has_example: bool) -> l
     texts = [s["text"] for s in sents]
     S = _sim_matrix(points, texts) if texts else np.zeros((len(points), 0))
     emb = embeddings.embed(["x"]) is not None
-    hi, lo = (0.55, 0.38) if emb else (0.6, 0.3)
+    # MiniLM cosine between a short rubric phrase ("Mentions …") and a spoken sentence that covers it is usually
+    # 0.35–0.6; unrelated sentences stay below ~0.3 (measured on eval/ — see eval/results/before_after.md).
+    hi, lo = (0.40, 0.30) if emb else (0.6, 0.3)
     out = []
     for i, p in enumerate(points):
         j = int(np.argmax(S[i])) if texts else -1

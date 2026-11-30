@@ -68,8 +68,26 @@ def count_fillers(words: Iterable[str], fillers: Iterable[str]) -> tuple[int, li
     return count, hits
 
 
+def mark_segment_breaks(words: list[dict], segments: list[dict] | None) -> list[dict]:
+    """Flag (``sb``) the first word of every Whisper segment, in place.
+
+    Whisper often drops punctuation (especially in Arabic), but its segments usually end at a change of
+    speaker; using them as sentence breaks keeps an answer and the next question apart. Idempotent."""
+    if not words or not segments:
+        return words
+    starts = sorted(s["s"] for s in segments)
+    k = 0
+    for i, w in enumerate(words):
+        while k < len(starts) and starts[k] <= w["s"] + 0.02:
+            if i > 0 and abs(starts[k] - w["s"]) <= 0.3:
+                w["sb"] = True
+            k += 1
+    return words
+
+
 def build_sentences(words: list[dict], max_gap_s: float = 1.0) -> list[dict]:
-    """Group timed words into sentences: split at end punctuation or gaps ≥ ``max_gap_s``.
+    """Group timed words into sentences: split at end punctuation, gaps ≥ ``max_gap_s`` or a Whisper
+    segment start (``sb`` flag, see ``mark_segment_breaks``).
 
     Returns ``[{id, s, e, text, w0, w1, gap_before, is_q_mark}]`` where w0..w1 are word indices (inclusive).
     """
@@ -88,7 +106,7 @@ def build_sentences(words: list[dict], max_gap_s: float = 1.0) -> list[dict]:
         cur.clear()
 
     for i, w in enumerate(words):
-        if cur and w["s"] - words[cur[-1]]["e"] >= max_gap_s:
+        if cur and (w.get("sb") or w["s"] - words[cur[-1]]["e"] >= max_gap_s):
             flush()
         cur.append(i)
         if _SENT_END.search(w["w"]):

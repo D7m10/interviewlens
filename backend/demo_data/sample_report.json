@@ -1,7 +1,7 @@
 {
  "version": 2,
  "job_id": "sample",
- "created_at": 1796066931.4050276,
+ "created_at": 1796073223.0190935,
  "language": "en",
  "duration_s": 136.3,
  "has_video": true,
@@ -92,6 +92,7 @@
  "metric_specs": {
   "speech_rate_wpm": {
    "min_diff": 15.0,
+   "min_rel": 0.2,
    "unit": "wpm",
    "name": {
     "en": "Speech rate",
@@ -108,6 +109,8 @@
   },
   "pauses_per_min": {
    "min_diff": 2.0,
+   "min_count_diff": 2,
+   "count_key": "pause_count",
    "unit": "/min",
    "name": {
     "en": "Pauses per minute",

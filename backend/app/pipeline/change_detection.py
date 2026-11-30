@@ -18,10 +18,13 @@ import numpy as np
 import pandas as pd
 
 # min_diff = smallest absolute difference that is worth mentioning
+# min_rel  = also needs this relative difference vs. the baseline (speech rate naturally varies ~10–20 % per answer)
+# min_count_diff / count_key = rate metrics on short answers: one extra pause in a 10 s answer is already
+#                              "+6 per minute", so the underlying count must differ by at least this much too.
 METRIC_SPECS: dict[str, dict] = {
-    "speech_rate_wpm": {"min_diff": 15.0, "unit": "wpm"},
+    "speech_rate_wpm": {"min_diff": 15.0, "min_rel": 0.2, "unit": "wpm"},
     "silence_before_s": {"min_diff": 1.0, "unit": "s"},
-    "pauses_per_min": {"min_diff": 2.0, "unit": "/min"},
+    "pauses_per_min": {"min_diff": 2.0, "min_count_diff": 2, "count_key": "pause_count", "unit": "/min"},
     "fillers_per_100_words": {"min_diff": 2.5, "unit": "/100w"},
     "answer_duration_s": {"min_diff": 30.0, "unit": "s"},
     "loudness_mean_db": {"min_diff": 3.0, "unit": "dB"},
@@ -104,14 +107,23 @@ def analyze(questions: list[dict], z_thr: float = 1.5) -> dict:
     scale: dict[str, float] = {}
     per_q = [{"index": q["index"], "z": {}, "flags": {}, "indicators": {}} for q in questions]
     for m in metrics:
+        sp = spec(m)
         vals = [q["metrics"].get(m) for q in questions]
         zs, med, sc = robust_z(vals)
         baseline[m] = None if med is None else round(med, 3)
         scale[m] = round(sc, 4)
-        for pq, v, z in zip(per_q, vals, zs):
+        counts = [q["metrics"].get(sp["count_key"]) for q in questions] if sp.get("count_key") else None
+        known = [c for c in counts or [] if c is not None]
+        count_med = float(np.median(known)) if known else None
+        for k, (pq, v, z) in enumerate(zip(per_q, vals, zs)):
             pq["z"][m] = z
-            pq["indicators"][m] = indicator(v, med, z, spec(m)["min_diff"])
-            f = flag(v, med, z, spec(m)["min_diff"], z_thr) if enough else None
+            pq["indicators"][m] = indicator(v, med, z, sp["min_diff"])
+            f = flag(v, med, z, sp["min_diff"], z_thr) if enough else None
+            if f and sp.get("min_rel") and med and abs(v - med) < sp["min_rel"] * abs(med):
+                f = None
+            if f and counts is not None and (counts[k] is None or count_med is None
+                                             or abs(counts[k] - count_med) < sp["min_count_diff"]):
+                f = None
             if f:
                 pq["flags"][m] = f
     return {

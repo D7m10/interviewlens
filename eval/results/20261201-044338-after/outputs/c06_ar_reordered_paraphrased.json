@@ -1,0 +1,564 @@
+{
+ "llm": {
+  "job_id": "989598072f61445cafaf032ad6cfca47",
+  "elapsed_s": 75.7,
+  "stages": {
+   "extracting_audio": 0.19,
+   "transcribing": 42.35,
+   "segmenting": 5.5,
+   "audio_analysis": 0.91,
+   "video_analysis": 22.55,
+   "answer_analysis": 4.16,
+   "change_detection": 0.04,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "gemini",
+  "report": {
+   "analysis_source": "gemini",
+   "has_video": true,
+   "duration_s": 122.2,
+   "language": "ar",
+   "warnings": [],
+   "warning_texts": [],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 4
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 3
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في الدعم التقني.",
+     "spoken_text": "في البداية، حدثنا عن نفسك، وعن خبرتك في مجال الدعم الفني.",
+     "q_start": 0.66,
+     "q_end": 6.36,
+     "a_start": 6.98,
+     "a_end": 19.98,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate stated they worked for two years in a university IT department and handled network and password issues.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر خبرة في الدعم التقني",
+       "status": "covered",
+       "time_s": 6.98
+      },
+      {
+       "point": "يذكر أنواع المشاكل التي حلها",
+       "status": "covered",
+       "time_s": 11.7
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.94,
+      "speech_rate_wpm": 92.3,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 13.0,
+      "word_count": 20,
+      "loudness_mean_db": -24.17,
+      "loudness_var": 9.91,
+      "pitch_var": 2.98
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن مشكلة تقنية صعبة حللتها.",
+     "spoken_text": "اذكر لنا مشكلة تقنية معقدة واجهات، وكيف حلالتها.",
+     "q_start": 21.06,
+     "q_end": 27.0,
+     "a_start": 27.1,
+     "a_end": 49.9,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": true,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate described a network outage incident, the diagnostic steps taken to identify a faulty port, and the restoration of service.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يصف مشكلة محددة",
+       "status": "covered",
+       "time_s": 27.1
+      },
+      {
+       "point": "يشرح خطوات الحل",
+       "status": "covered",
+       "time_s": 32.82
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "covered",
+       "time_s": 43.76
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.1,
+      "speech_rate_wpm": 95.0,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 2.63,
+      "pause_count": 1,
+      "answer_duration_s": 22.8,
+      "word_count": 35,
+      "loudness_mean_db": -25.42,
+      "loudness_var": 10.36,
+      "pitch_var": 2.94
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تشرح حلًا تقنيًا لمستخدم غير تقني؟",
+     "spoken_text": "لو كان المستخدم لا يفهم المستلحات التقنية كيف توصل له الحل؟",
+     "q_start": 50.28,
+     "q_end": 57.62,
+     "a_start": 57.75,
+     "a_end": 72.63,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate explained their approach by avoiding technical jargon, using daily life examples, and asking the user to demonstrate the steps.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر تبسيط اللغة وتجنب المصطلحات",
+       "status": "covered",
+       "time_s": 57.75
+      },
+      {
+       "point": "يذكر التأكد من فهم المستخدم",
+       "status": "covered",
+       "time_s": 65.57
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.38,
+      "speech_rate_wpm": 110.0,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 4.03,
+      "pause_count": 1,
+      "answer_duration_s": 14.88,
+      "word_count": 26,
+      "loudness_mean_db": -24.51,
+      "loudness_var": 9.91,
+      "pitch_var": 2.33
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "ما الشهادات التقنية التي حصلت عليها أو تخطط لها؟",
+     "spoken_text": "هل لديك شهادات مهنية في التقنية أو تنوية الحصول على شهادة؟",
+     "q_start": 72.63,
+     "q_end": 80.72,
+     "a_start": 80.75,
+     "a_end": 90.25,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate mentioned holding a CompTIA certification and planning to obtain a Cisco certification within the year.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر شهادة محددة",
+       "status": "covered",
+       "time_s": 80.75
+      },
+      {
+       "point": "يذكر خطة للتطوير",
+       "status": "covered",
+       "time_s": 80.75
+      }
+     ],
+     "flags": {
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.03,
+      "speech_rate_wpm": 94.7,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 9.5,
+      "word_count": 15,
+      "loudness_mean_db": -25.28,
+      "loudness_var": 12.05,
+      "pitch_var": 3.06
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "كيف توثق المشاكل والحلول؟",
+     "spoken_text": "وأخيرا ما طريقتك في تسجيل الأعطال وحلولها",
+     "q_start": 90.76,
+     "q_end": 95.88,
+     "a_start": 95.92,
+     "a_end": 110.07,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate described using a ticketing system for logging issues and creating articles in a knowledge base for recurring problems.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر نظام تذاكر أو قاعدة معرفة",
+       "status": "covered",
+       "time_s": 95.92
+      },
+      {
+       "point": "يذكر كتابة الخطوات للرجوع إليها",
+       "status": "covered",
+       "time_s": 101.47
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.04,
+      "speech_rate_wpm": 107.9,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 4.24,
+      "pause_count": 1,
+      "answer_duration_s": 14.15,
+      "word_count": 24,
+      "loudness_mean_db": -23.98,
+      "loudness_var": 8.58,
+      "pitch_var": 2.83
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 2,
+     "timestamp_s": 57.75,
+     "content_flags": [
+      "no_example"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation.",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 80.75,
+     "content_flags": [],
+     "metrics": [
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level varied more than usual (12.1 vs. 9.9 dB spread). Compared with the candidate's other answers.",
+      "ar": "تغيّر مستوى الصوت أكثر من المعتاد (12.1 مقابل 9.9 ديسيبل). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "no_example",
+     "question_index": 2,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"كيف تشرح حلًا تقنيًا لمستخدم غير تقني؟\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"كيف تشرح حلًا تقنيًا لمستخدم غير تقني؟\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      57.75
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 3,
+     "text": {
+      "en": "Review the moment in \"ما الشهادات التقنية التي حصلت عليها أو تخطط لها؟\" where the candidate's response pattern changed (voice level variation).",
+      "ar": "راجع اللحظة في \"ما الشهادات التقنية التي حصلت عليها أو تخطط لها؟\" التي تغيّر فيها نمط استجابة المرشح (تغيّر مستوى الصوت)."
+     },
+     "times": [
+      80.75
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate: 92 in the first third vs. 108 in the last third.",
+     "ar": "معدل الكلام: 92 في الثلث الأول مقابل 108 في الثلث الأخير."
+    },
+    {
+     "en": "Pauses per minute: 0.0 in the first third vs. 4.2 in the last third.",
+     "ar": "التوقفات في الدقيقة: 0.0 في الثلث الأول مقابل 4.2 في الثلث الأخير."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 95.0,
+    "silence_before_s": 0.1,
+    "pauses_per_min": 2.63,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 14.15,
+    "loudness_mean_db": -24.51,
+    "loudness_var": 9.91,
+    "pitch_var": 2.94,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ },
+ "offline": {
+  "job_id": "989598072f61445cafaf032ad6cfca47",
+  "elapsed_s": 4.43,
+  "stages": {},
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 122.2,
+   "language": "ar",
+   "warnings": [
+    "few_answers",
+    "not_detected",
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Fewer than 3 answers: comparison with the candidate's own baseline is limited.",
+     "ar": "أقل من 3 إجابات: المقارنة مع معدل المرشح الشخصي محدودة."
+    },
+    {
+     "en": "3 entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 3 من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    },
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q2",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 1
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن مشكلة تقنية صعبة حللتها.",
+     "spoken_text": "اذكر لنا مشكلة تقنية معقدة واجهات، وكيف حلالتها.",
+     "q_start": 21.06,
+     "q_end": 27.0,
+     "a_start": 27.1,
+     "a_end": 72.63,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": true,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "مرات انقطعت الشبكة عن مبنى كامل في وقت الإختبارات. فحصت المحاول رئيسي ووجدت أن منفذاً تالفاً يسبب حلقة في الشبكة ففصلته ونقلت الأجهزة إلى منفذ آخر.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف مشكلة محددة",
+       "status": "covered",
+       "time_s": 43.76
+      },
+      {
+       "point": "يشرح خطوات الحل",
+       "status": "covered",
+       "time_s": 65.57
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "partial",
+       "time_s": 65.57
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.1,
+      "speech_rate_wpm": 102.3,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 5.27,
+      "pause_count": 4,
+      "answer_duration_s": 45.53,
+      "word_count": 72,
+      "loudness_mean_db": -25.14,
+      "loudness_var": 10.14,
+      "pitch_var": 2.9
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "ما الشهادات التقنية التي حصلت عليها أو تخطط لها؟",
+     "spoken_text": "هل لديك شهادات مهنية في التقنية أو تنوية الحصول على شهادة؟",
+     "q_start": 72.63,
+     "q_end": 80.72,
+     "a_start": 80.75,
+     "a_end": 110.07,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": true,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "حصلت على شهادة كومبتي يهبلسة وأدرس الآن للحصول على شهادة سيسكو للشبكات خلال هذا العامي وأخيرا ما طريقتك في تسجيل الأعطال وحلولها",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر شهادة محددة",
+       "status": "covered",
+       "time_s": 80.75
+      },
+      {
+       "point": "يذكر خطة للتطوير",
+       "status": "covered",
+       "time_s": 101.47
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.03,
+      "speech_rate_wpm": 103.7,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 6.14,
+      "pause_count": 3,
+      "answer_duration_s": 29.32,
+      "word_count": 46,
+      "loudness_mean_db": -24.67,
+      "loudness_var": 10.05,
+      "pitch_var": 3.04
+     }
+    }
+   ],
+   "observations": [],
+   "tips": [
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"عرّفنا بنفسك وبخبرتك في الدعم التقني.\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"عرّفنا بنفسك وبخبرتك في الدعم التقني.\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف تشرح حلًا تقنيًا لمستخدم غير تقني؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف تشرح حلًا تقنيًا لمستخدم غير تقني؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف توثق المشاكل والحلول؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف توثق المشاكل والحلول؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "No clear change across the interview.",
+     "ar": "لا يوجد تغيّر واضح على مدار المقابلة."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 103.0,
+    "silence_before_s": 0.065,
+    "pauses_per_min": 5.705,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 37.425,
+    "loudness_mean_db": -24.905,
+    "loudness_var": 10.095,
+    "pitch_var": 2.97,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}

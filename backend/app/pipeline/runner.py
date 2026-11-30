@@ -15,6 +15,7 @@ from ..config import get_settings
 from ..llm import gemini
 from . import align, answer_analysis, audio_features, extract, segment, transcribe, vad, video_features
 from .report import build_report
+from .text_utils import mark_segment_breaks
 
 log = logging.getLogger(__name__)
 
@@ -82,7 +83,8 @@ def _run(job_id: str) -> None:
 def locate_questions(interview: dict | None, words: list[dict]) -> tuple[list[dict], str, list[str]]:
     """Company flow: align the entered questions. Legacy flow (no interview): detect questions."""
     if interview and interview.get("questions"):
-        return align.align(interview["questions"], words)
+        segs, missing, source = align.align(interview["questions"], words)  # align returns (segs, missing, source)
+        return segs, source, missing
     segs, src = segment.split(words)
     return segs, src, []
 
@@ -92,6 +94,7 @@ def realign(job_id: str) -> None:
     try:
         d = storage.job_dir(job_id)
         tr = storage.read_json(d / "transcript.json", {"words": []})
+        mark_segment_breaks(tr["words"], tr.get("segments"))  # transcripts cached before the flag existed
         _stage(job_id, "segmenting")
         segs, src, missing = locate_questions(storage.read_json(d / "interview.json"), tr["words"])
         storage.write_json(d / "segments.json", {"source": src, "segments": segs, "not_detected": missing})
@@ -107,7 +110,8 @@ def analyze_and_report(job_id: str, segs: list[dict], seg_source: str) -> dict:
     d = storage.job_dir(job_id)
     media = storage.read_json(d / "media.json", {})
     tr = storage.read_json(d / "transcript.json", {"words": []})
-    speech = [tuple(x) for x in storage.read_json(d / "vad.json", {}).get("speech", [])]
+    mark_segment_breaks(tr.get("words", []), tr.get("segments"))
+    speech =[tuple(x) for x in storage.read_json(d / "vad.json", {}).get("speech", [])]
     aframes = audio_features.load_frames(d / "audio_frames.npz")
     vframes = video_features.load_frames(d / "video_frames.npz")
     words = tr.get("words", [])

@@ -1,0 +1,26 @@
+{
+ "llm": {
+  "job_id": "a6a69ab454f8409590ede16ac3556865",
+  "elapsed_s": 0.11,
+  "stages": {
+   "extracting_audio": 0.11
+  },
+  "error": "Could not read this file. It may be corrupted or in an unsupported format.",
+  "status_stage": "error",
+  "status_error": "Could not read this file. It may be corrupted or in an unsupported format.",
+  "align_source": null,
+  "report": null
+ },
+ "offline": {
+  "job_id": "91647a514ad34d30a019679a8f3b618b",
+  "elapsed_s": 0.12,
+  "stages": {
+   "extracting_audio": 0.12
+  },
+  "error": "Could not read this file. It may be corrupted or in an unsupported format.",
+  "status_stage": "error",
+  "status_error": "Could not read this file. It may be corrupted or in an unsupported format.",
+  "align_source": null,
+  "report": null
+ }
+}

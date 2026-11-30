@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Callable
 
 from ..config import get_settings
+from .text_utils import mark_segment_breaks
 
 log = logging.getLogger(__name__)
 
@@ -61,6 +62,7 @@ def transcribe(audio_path: Path, duration_s: float, on_progress: Callable[[float
                 words.append({"w": text, "s": round(w.start, 3), "e": round(w.end, 3), "p": round(w.probability, 3)})
         if on_progress and duration_s > 0:
             on_progress(min(1.0, seg.end / duration_s))
+    mark_segment_breaks(words, segs)
     mean_prob = sum(w["p"] for w in words) / len(words) if words else 0.0
     log.info("transcribed %d words, language=%s (%.2f)", len(words), info.language, info.language_probability)
     return {

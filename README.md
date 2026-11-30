@@ -95,6 +95,10 @@ cd backend
 pytest -q
 ```
 
+#### Evaluation
+A labeled synthetic test set (15 clearly fictional TTS interviews, 9 Arabic / 6 English) and an evaluation script live in
+[eval/](eval/README.md); the latest results and the fixes made from them are in `eval/results/`.
+
 #### Demo mode
 - **Open demo report** works immediately with a clearly fictional "Customer Service Specialist" scenario.
 - To demo a real recording without waiting:

@@ -41,7 +41,8 @@ One folder per interview (`backend/data/jobs/<id>/`, the interview id is also th
 
 ## Locating the entered questions (`align.py`)
 
-1. Transcript words → sentences (split on end punctuation or ≥ 1 s gaps).
+1. Transcript words → sentences (split on end punctuation, ≥ 1 s gaps, or the start of a Whisper segment — Whisper
+   often drops punctuation in Arabic, but its segments usually end at a change of speaker).
 2. Score matrix *S[question, sentence]* = max(word-level fuzzy ratio, share of the question's content words found,
    near-verbatim character ratio) blended with multilingual MiniLM cosine similarity, **+0.12** if the sentence looks like a
    question ("?"/"؟", question word after a pause), **−0.1** otherwise (so answer sentences on the same topic don't win).
@@ -64,7 +65,7 @@ Per located answer: `answered` (yes/partial/no), `off_topic`, `has_example`, `le
 
 * **Gemini** (JSON mode + Pydantic schema, retried once, then the fallback model) gets the job title, criteria, question,
   expected points and the numbered answer sentences; evidence sentence indices are mapped back to timestamps.
-* **Offline fallback**: each expected point vs. each answer sentence by embedding cosine (≥ 0.55 covered, ≥ 0.38 partial;
+* **Offline fallback**: each expected point vs. each answer sentence by embedding cosine (≥ 0.40 covered, ≥ 0.30 partial — recalibrated on the `eval/` set;
   word overlap ≥ 0.6 / 0.3 without the model) plus intent rules — "specific situation / example" points need an example
   marker ("for example", "one time", "مثلاً", "مرة", "لما كنت"…), "result" points are covered by explicit outcome phrases
   ("as a result", "في النهاية"…), "what they did" points accept first-person action sentences. The summary falls back to
@@ -110,7 +111,7 @@ Jobs run one at a time (a lock) to keep a laptop responsive.
 
 * Baseline = median of each metric across all answers.
 * Robust z = `(x − median) / (1.4826 · MAD)`. If MAD = 0, the scale falls back to `1.2533 · mean absolute deviation`; if that is also 0 all z = 0.
-* A metric is flagged when `|z| ≥ Z_THRESHOLD` (default 1.5) **and** the absolute difference ≥ a per-metric minimum (silence 1 s, rate 15 wpm, fillers 2.5/100 words, pauses 2/min, …, see `METRIC_SPECS`). Needs ≥ 3 answers.
+* A metric is flagged when `|z| ≥ Z_THRESHOLD` (default 1.5) **and** the absolute difference ≥ a per-metric minimum (silence 1 s, rate 15 wpm, fillers 2.5/100 words, pauses 2/min, …, see `METRIC_SPECS`). Needs ≥ 3 answers. Speech rate must also differ by ≥ 20 % of the baseline, and a pauses-per-minute flag also needs a pause-count difference of ≥ 2 (one pause in a short answer is not a pattern).
 * Table arrows (↑ ↓ =) use a looser rule (|z| ≥ 1 and ≥ half the minimum difference).
 * Flags of one answer are merged into one observation card. Timestamp: end of question (long silence) ▸ densest 10 s filler cluster ▸ longest pause ▸ answer start.
 * Trends: Spearman ρ of each metric vs. answer order (reported when |ρ| ≥ 0.6 and first→last third change is meaningful), first third vs. last third, and question-type group means (technical vs. personal vs. behavioral). Otherwise "No clear change".
@@ -147,3 +148,5 @@ Jobs run one at a time (a lock) to keep a laptop responsive.
 * **No speaker diarization.** Question/answer boundaries come from transcript alignment; the evaluator can correct them.
 * **Speech recognition quality** (faster-whisper small on CPU) drops on noisy audio and strong dialects, which affects
   every downstream label.
+* **Evaluation**: `eval/` holds a labeled synthetic test set (15 TTS interviews) and `run_eval.py`; results and the
+  fixes chosen from them are in `eval/results/`.

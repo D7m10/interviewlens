@@ -1,0 +1,900 @@
+{
+ "llm": {
+  "job_id": "345d96c297bd4923a125acd1018a0159",
+  "elapsed_s": 68.61,
+  "stages": {
+   "extracting_audio": 0.61,
+   "transcribing": 38.06,
+   "segmenting": 4.12,
+   "audio_analysis": 1.06,
+   "video_analysis": 21.26,
+   "answer_analysis": 3.45,
+   "change_detection": 0.04,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "gemini",
+  "report": {
+   "analysis_source": "gemini",
+   "has_video": true,
+   "duration_s": 114.6,
+   "language": "ar",
+   "warnings": [],
+   "warning_texts": [],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في التسويق.",
+     "spoken_text": "عرفنا بنفسك وبخبراتك في التسويق.",
+     "q_start": 0.69,
+     "q_end": 4.25,
+     "a_start": 4.96,
+     "a_end": 18.04,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "ذكر المرشح خبرته في وكالة إعلانية لمدة سنة ونصف، وأشار إلى عمله على منصتي انستغرام وسناب شات.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر خبرة في التسويق",
+       "status": "covered",
+       "time_s": 4.96
+      },
+      {
+       "point": "يذكر قنوات تسويقية عمل عليها",
+       "status": "covered",
+       "time_s": 9.74
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.05,
+      "speech_rate_wpm": 87.2,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 13.08,
+      "word_count": 19,
+      "loudness_mean_db": -23.58,
+      "loudness_var": 9.06,
+      "pitch_var": 2.74
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تقيس نجاح حملة تسويقية؟",
+     "spoken_text": "كيف تقيس نجاحة حملت تسويقيا.",
+     "q_start": 19.07,
+     "q_end": 22.53,
+     "a_start": 23.03,
+     "a_end": 35.5,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "أوضح المرشح أنه يحدد الأهداف قبل الحملة ويقارن النتائج الفعلية بها، معتمداً على مؤشرات مثل نسبة النقر وتكلفة الطلب.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر مؤشرات قياس مثل النقرات أو المبيعات",
+       "status": "covered",
+       "time_s": 28.16
+      },
+      {
+       "point": "يذكر مقارنة النتائج بالهدف",
+       "status": "covered",
+       "time_s": 28.16
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.77,
+      "speech_rate_wpm": 112.1,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 4.81,
+      "pause_count": 1,
+      "answer_duration_s": 12.47,
+      "word_count": 22,
+      "loudness_mean_db": -24.5,
+      "loudness_var": 9.87,
+      "pitch_var": 3.31
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن حملة لم تحقق النتائج المتوقعة، وماذا تعلمت منها.",
+     "spoken_text": "حدثنا عن حملة لم تحقق النتائج المتوقعة وماذا تعلمت منها",
+     "q_start": 36.37,
+     "q_end": 43.54,
+     "a_start": 46.33,
+     "a_end": 67.18,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": true,
+     "length_label": "ok",
+     "organization": "somewhat",
+     "summary": "ذكر المرشح حملة لمطعم لم تحقق النتائج المرجوة، وتعلم منها أهمية اختبار الإعلان على جمهور صغير قبل صرف كامل الميزانية.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يصف حملة محددة",
+       "status": "covered",
+       "time_s": 48.17
+      },
+      {
+       "point": "يذكر ما تعلمه",
+       "status": "covered",
+       "time_s": 57.3
+      }
+     ],
+     "flags": {
+      "silence_before_s": "higher",
+      "fillers_per_100_words": "higher",
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 2.79,
+      "speech_rate_wpm": 86.3,
+      "fillers_per_100_words": 16.67,
+      "filler_count": 5,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 20.85,
+      "word_count": 30,
+      "loudness_mean_db": -25.83,
+      "loudness_var": 12.65,
+      "pitch_var": 3.07
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "كيف تتعاون مع فريق التصميم؟",
+     "spoken_text": "كيف تتعاون مع فريق التصميم",
+     "q_start": 67.66,
+     "q_end": 71.26,
+     "a_start": 71.55,
+     "a_end": 85.4,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "وصف المرشح آلية عمله مع المصممين من خلال إرسال ملخص مكتوب والاتفاق على مواعيد محددة للمسودة والمراجعة.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر إرسال متطلبات واضحة",
+       "status": "covered",
+       "time_s": 71.55
+      },
+      {
+       "point": "يذكر مواعيد أو مراجعات",
+       "status": "covered",
+       "time_s": 78.26
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.29,
+      "speech_rate_wpm": 86.6,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 13.85,
+      "word_count": 20,
+      "loudness_mean_db": -24.36,
+      "loudness_var": 10.18,
+      "pitch_var": 2.68
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "لماذا اخترت التسويق مجالًا مهنيًا؟",
+     "spoken_text": "لماذا اخترت تسويق مجالاً بهنياً؟",
+     "q_start": 85.79,
+     "q_end": 89.79,
+     "a_start": 90.64,
+     "a_end": 102.11,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "أرجع المرشح اختياره للتسويق إلى اهتمامه بسلوك الجمهور وتحليل الأرقام، وربط ذلك بمهارته في الكتابة.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر سببًا مهنيًا واضحًا",
+       "status": "covered",
+       "time_s": 90.64
+      },
+      {
+       "point": "يربطه بمهارة لديه",
+       "status": "covered",
+       "time_s": 95.53
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.91,
+      "speech_rate_wpm": 105.8,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 5.23,
+      "pause_count": 1,
+      "answer_duration_s": 11.47,
+      "word_count": 19,
+      "loudness_mean_db": -24.26,
+      "loudness_var": 9.8,
+      "pitch_var": 2.91
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 1,
+     "timestamp_s": 23.03,
+     "content_flags": [],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (112 vs. 87 words/min). Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (112 مقابل 87 كلمة/دقيقة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 43.54,
+     "content_flags": [],
+     "metrics": [
+      "silence_before_s",
+      "fillers_per_100_words",
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Silence before answering was longer (2.8 s vs. the candidate's typical 0.9 s). Filler words were more frequent (16.7 vs. 0.0 per 100 words). Voice level varied more than usual (12.7 vs. 9.9 dB spread). Compared with the candidate's other answers.",
+      "ar": "كان الصمت قبل الإجابة أطول (2.8 ث مقارنةً بمعدل المرشح المعتاد 0.9 ث). كانت كلمات الحشو أكثر تكرارًا (16.7 مقابل 0.0 لكل 100 كلمة). تغيّر مستوى الصوت أكثر من المعتاد (12.7 مقابل 9.9 ديسيبل). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 71.55,
+     "content_flags": [
+      "no_example"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation.",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي."
+     }
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 90.64,
+     "content_flags": [],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (106 vs. 87 words/min). Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (106 مقابل 87 كلمة/دقيقة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "pattern",
+     "question_index": 1,
+     "text": {
+      "en": "Review the moment in \"كيف تقيس نجاح حملة تسويقية؟\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"كيف تقيس نجاح حملة تسويقية؟\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      23.03
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"حدثنا عن حملة لم تحقق النتائج المتوقعة، وماذا تعلمت منها.\" where the candidate's response pattern changed (silence before reply, filler words per 100 words, voice level variation).",
+      "ar": "راجع اللحظة في \"حدثنا عن حملة لم تحقق النتائج المتوقعة، وماذا تعلمت منها.\" التي تغيّر فيها نمط استجابة المرشح (الصمت قبل الرد، كلمات الحشو لكل 100 كلمة، تغيّر مستوى الصوت)."
+     },
+     "times": [
+      43.54,
+      43.54,
+      43.54
+     ]
+    },
+    {
+     "key": "no_example",
+     "question_index": 3,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"كيف تتعاون مع فريق التصميم؟\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"كيف تتعاون مع فريق التصميم؟\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      71.55
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 4,
+     "text": {
+      "en": "Review the moment in \"لماذا اخترت التسويق مجالًا مهنيًا؟\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"لماذا اخترت التسويق مجالًا مهنيًا؟\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      90.64
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate: 87 in the first third vs. 106 in the last third.",
+     "ar": "معدل الكلام: 87 في الثلث الأول مقابل 106 في الثلث الأخير."
+    },
+    {
+     "en": "Pauses per minute: 0.0 in the first third vs. 5.2 in the last third.",
+     "ar": "التوقفات في الدقيقة: 0.0 في الثلث الأول مقابل 5.2 في الثلث الأخير."
+    },
+    {
+     "en": "Filler words per 100 words differed between personal and behavioral questions (0.0 vs. 8.3).",
+     "ar": "اختلف كلمات الحشو لكل 100 كلمة بين الأسئلة الشخصية والسلوكية (0.0 مقابل 8.3)."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 87.2,
+    "silence_before_s": 0.91,
+    "pauses_per_min": 0.0,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 13.08,
+    "loudness_mean_db": -24.36,
+    "loudness_var": 9.87,
+    "pitch_var": 2.91,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ },
+ "offline": {
+  "job_id": "345d96c297bd4923a125acd1018a0159",
+  "elapsed_s": 5.11,
+  "stages": {},
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 114.6,
+   "language": "ar",
+   "warnings": [
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في التسويق.",
+     "spoken_text": "عرفنا بنفسك وبخبراتك في التسويق.",
+     "q_start": 0.69,
+     "q_end": 4.25,
+     "a_start": 4.96,
+     "a_end": 18.04,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "عملت سنة ونصفا في وكالة إعلانية صغيرة. كنت نسق حملات على انستغرام وسنابئشات وأتابع مع المصممين موعدة تسليم الإعلانات.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خبرة في التسويق",
+       "status": "covered",
+       "time_s": 4.96
+      },
+      {
+       "point": "يذكر قنوات تسويقية عمل عليها",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.05,
+      "speech_rate_wpm": 87.2,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 13.08,
+      "word_count": 19,
+      "loudness_mean_db": -23.58,
+      "loudness_var": 9.06,
+      "pitch_var": 2.74
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تقيس نجاح حملة تسويقية؟",
+     "spoken_text": "كيف تقيس نجاحة حملت تسويقيا.",
+     "q_start": 19.07,
+     "q_end": 22.53,
+     "a_start": 23.03,
+     "a_end": 35.5,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أحدد الهدف قبل الحملتي مثل عدد زيارات أو عدد طلبات. وبعد الحملة اقارن النتائج بالهدف وانظر إلى نسبة النقر وتكلفتي كل طلب",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر مؤشرات قياس مثل النقرات أو المبيعات",
+       "status": "covered",
+       "time_s": 28.16
+      },
+      {
+       "point": "يذكر مقارنة النتائج بالهدف",
+       "status": "covered",
+       "time_s": 28.16
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.77,
+      "speech_rate_wpm": 112.1,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 4.81,
+      "pause_count": 1,
+      "answer_duration_s": 12.47,
+      "word_count": 22,
+      "loudness_mean_db": -24.5,
+      "loudness_var": 9.87,
+      "pitch_var": 3.31
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن حملة لم تحقق النتائج المتوقعة، وماذا تعلمت منها.",
+     "spoken_text": "حدثنا عن حملة لم تحقق النتائج المتوقعة وماذا تعلمت منها",
+     "q_start": 36.37,
+     "q_end": 43.54,
+     "a_start": 46.33,
+     "a_end": 67.18,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "fragmented",
+     "summary": "يعني كانت هناك حملة يعني لمطعم الجديد",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف حملة محددة",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر ما تعلمه",
+       "status": "covered",
+       "time_s": 57.3
+      }
+     ],
+     "flags": {
+      "silence_before_s": "higher",
+      "fillers_per_100_words": "higher",
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 2.79,
+      "speech_rate_wpm": 86.3,
+      "fillers_per_100_words": 16.67,
+      "filler_count": 5,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 20.85,
+      "word_count": 30,
+      "loudness_mean_db": -25.83,
+      "loudness_var": 12.65,
+      "pitch_var": 3.07
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "كيف تتعاون مع فريق التصميم؟",
+     "spoken_text": "كيف تتعاون مع فريق التصميم",
+     "q_start": 67.66,
+     "q_end": 71.26,
+     "a_start": 71.55,
+     "a_end": 85.4,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "ارسل للمصمم ملخصا مكتوبا فيه الهدف والجمهور والمقاسات المطلوبة ونتفق على موعد للمسودة الاولى ثم جولة مرجعة واحدة قبل النشر",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر إرسال متطلبات واضحة",
+       "status": "covered",
+       "time_s": 71.55
+      },
+      {
+       "point": "يذكر مواعيد أو مراجعات",
+       "status": "covered",
+       "time_s": 78.26
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.29,
+      "speech_rate_wpm": 86.6,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 13.85,
+      "word_count": 20,
+      "loudness_mean_db": -24.36,
+      "loudness_var": 10.18,
+      "pitch_var": 2.68
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "لماذا اخترت التسويق مجالًا مهنيًا؟",
+     "spoken_text": "لماذا اخترت تسويق مجالاً بهنياً؟",
+     "q_start": 85.79,
+     "q_end": 89.79,
+     "a_start": 90.64,
+     "a_end": 102.11,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "لأنني أحب فهم سلوك الجمهور وتحويل الأرقام إلى قرارات ولدي مهارة في الكتابة وهذا يساعدني في سياغة الرسائل الإعلانية",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر سببًا مهنيًا واضحًا",
+       "status": "partial",
+       "time_s": 95.53
+      },
+      {
+       "point": "يربطه بمهارة لديه",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.91,
+      "speech_rate_wpm": 105.8,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 5.23,
+      "pause_count": 1,
+      "answer_duration_s": 11.47,
+      "word_count": 19,
+      "loudness_mean_db": -24.26,
+      "loudness_var": 9.8,
+      "pitch_var": 2.91
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 4.96,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر قنوات تسويقية عمل عليها”. The answer was quite short (19 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر قنوات تسويقية عمل عليها”. كانت الإجابة قصيرة جدًا (19 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 23.03,
+     "content_flags": [
+      "too_short"
+     ],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (112 vs. 87 words/min). The answer was quite short (22 words). Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (112 مقابل 87 كلمة/دقيقة). كانت الإجابة قصيرة جدًا (22 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 43.54,
+     "content_flags": [
+      "no_example",
+      "points_missing",
+      "fragmented"
+     ],
+     "metrics": [
+      "silence_before_s",
+      "fillers_per_100_words",
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Silence before answering was longer (2.8 s vs. the candidate's typical 0.9 s). Filler words were more frequent (16.7 vs. 0.0 per 100 words). Voice level varied more than usual (12.7 vs. 9.9 dB spread). The answer did not include a specific example of a real situation. Expected points not covered: “يصف حملة محددة”. The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with the candidate's other answers.",
+      "ar": "كان الصمت قبل الإجابة أطول (2.8 ث مقارنةً بمعدل المرشح المعتاد 0.9 ث). كانت كلمات الحشو أكثر تكرارًا (16.7 مقابل 0.0 لكل 100 كلمة). تغيّر مستوى الصوت أكثر من المعتاد (12.7 مقابل 9.9 ديسيبل). لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف حملة محددة”. كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 71.55,
+     "content_flags": [
+      "no_example",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. The answer was quite short (20 words).",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. كانت الإجابة قصيرة جدًا (20 كلمة)."
+     }
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 90.64,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (106 vs. 87 words/min). Expected points not covered: “يربطه بمهارة لديه”. The answer was quite short (19 words). Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (106 مقابل 87 كلمة/دقيقة). نقاط متوقعة لم تُغطَّ: “يربطه بمهارة لديه”. كانت الإجابة قصيرة جدًا (19 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"عرّفنا بنفسك وبخبرتك في التسويق.\", the expected points “يذكر قنوات تسويقية عمل عليها” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"عرّفنا بنفسك وبخبرتك في التسويق.\" لم تُغطَّ النقاط المتوقعة “يذكر قنوات تسويقية عمل عليها”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      4.96
+     ]
+    },
+    {
+     "key": "too_short",
+     "question_index": 1,
+     "text": {
+      "en": "The answer to \"كيف تقيس نجاح حملة تسويقية؟\" was short; a follow-up could ask for more detail.",
+      "ar": "كانت إجابة \"كيف تقيس نجاح حملة تسويقية؟\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."
+     },
+     "times": [
+      23.03
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 1,
+     "text": {
+      "en": "Review the moment in \"كيف تقيس نجاح حملة تسويقية؟\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"كيف تقيس نجاح حملة تسويقية؟\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      23.03
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"حدثنا عن حملة لم تحقق النتائج المتوقعة، وماذا تعلمت منها.\", the expected points “يصف حملة محددة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن حملة لم تحقق النتائج المتوقعة، وماذا تعلمت منها.\" لم تُغطَّ النقاط المتوقعة “يصف حملة محددة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      46.33
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"حدثنا عن حملة لم تحقق النتائج المتوقعة، وماذا تعلمت منها.\" where the candidate's response pattern changed (silence before reply, filler words per 100 words, voice level variation).",
+      "ar": "راجع اللحظة في \"حدثنا عن حملة لم تحقق النتائج المتوقعة، وماذا تعلمت منها.\" التي تغيّر فيها نمط استجابة المرشح (الصمت قبل الرد، كلمات الحشو لكل 100 كلمة، تغيّر مستوى الصوت)."
+     },
+     "times": [
+      43.54,
+      43.54,
+      43.54
+     ]
+    },
+    {
+     "key": "no_example",
+     "question_index": 3,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"كيف تتعاون مع فريق التصميم؟\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"كيف تتعاون مع فريق التصميم؟\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      71.55
+     ]
+    },
+    {
+     "key": "too_short",
+     "question_index": 3,
+     "text": {
+      "en": "The answer to \"كيف تتعاون مع فريق التصميم؟\" was short; a follow-up could ask for more detail.",
+      "ar": "كانت إجابة \"كيف تتعاون مع فريق التصميم؟\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."
+     },
+     "times": [
+      71.55
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 4,
+     "text": {
+      "en": "For \"لماذا اخترت التسويق مجالًا مهنيًا؟\", the expected points “يربطه بمهارة لديه” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"لماذا اخترت التسويق مجالًا مهنيًا؟\" لم تُغطَّ النقاط المتوقعة “يربطه بمهارة لديه”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      90.64
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 4,
+     "text": {
+      "en": "Review the moment in \"لماذا اخترت التسويق مجالًا مهنيًا؟\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"لماذا اخترت التسويق مجالًا مهنيًا؟\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      90.64
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate: 87 in the first third vs. 106 in the last third.",
+     "ar": "معدل الكلام: 87 في الثلث الأول مقابل 106 في الثلث الأخير."
+    },
+    {
+     "en": "Pauses per minute: 0.0 in the first third vs. 5.2 in the last third.",
+     "ar": "التوقفات في الدقيقة: 0.0 في الثلث الأول مقابل 5.2 في الثلث الأخير."
+    },
+    {
+     "en": "Filler words per 100 words differed between personal and behavioral questions (0.0 vs. 8.3).",
+     "ar": "اختلف كلمات الحشو لكل 100 كلمة بين الأسئلة الشخصية والسلوكية (0.0 مقابل 8.3)."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 87.2,
+    "silence_before_s": 0.91,
+    "pauses_per_min": 0.0,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 13.08,
+    "loudness_mean_db": -24.36,
+    "loudness_var": 9.87,
+    "pitch_var": 2.91,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}
