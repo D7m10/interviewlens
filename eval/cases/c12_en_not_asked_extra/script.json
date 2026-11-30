@@ -1,0 +1,108 @@
+{
+  "voices": {
+    "interviewer": "David",
+    "candidate": "Zira"
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 1.0,
+      "end_s": 3.99,
+      "asks": "q1",
+      "text": "Can you introduce yourself and your retail experience?"
+    },
+    {
+      "turn": 1,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 4.689,
+      "end_s": 14.019,
+      "asks": null,
+      "text": "I have worked in retail for four years, first as a cashier and then as a shift leader in a clothing store. As shift leader I train new staff and plan the breaks."
+    },
+    {
+      "turn": 2,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 15.292,
+      "end_s": 17.602,
+      "asks": "q2",
+      "text": "How do you motivate your team on a busy day?"
+    },
+    {
+      "turn": 3,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 18.415,
+      "end_s": 28.415,
+      "asks": null,
+      "text": "Before we open, I give everyone a clear area and one goal for the day. During the day I help at the busiest counter myself, and I thank people by name in the evening meeting."
+    },
+    {
+      "turn": 4,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 29.518,
+      "end_s": 33.188,
+      "asks": "q4",
+      "text": "Tell us about a time you handled a conflict between two employees."
+    },
+    {
+      "turn": 5,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 33.993,
+      "end_s": 46.023,
+      "asks": null,
+      "text": "Two cashiers argued about who should take the weekend shifts. I met them separately, then together, and we made a fair rotation for the next two months. After that there were no more complaints about weekends."
+    },
+    {
+      "turn": 6,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 47.437,
+      "end_s": 49.297,
+      "asks": null,
+      "text": "Are you able to start next month?"
+    },
+    {
+      "turn": 7,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 50.217,
+      "end_s": 53.077,
+      "asks": null,
+      "text": "Yes, I can start on the first of next month."
+    },
+    {
+      "turn": 8,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 54.536,
+      "end_s": 57.446,
+      "asks": "q5",
+      "text": "What would you improve in a store's customer experience?"
+    },
+    {
+      "turn": 9,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 58.168,
+      "end_s": 65.528,
+      "asks": null,
+      "text": "I would add a small express counter for customers with one or two items, because long queues are the main complaint in most stores."
+    }
+  ]
+}

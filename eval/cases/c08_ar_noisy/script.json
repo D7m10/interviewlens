@@ -1,0 +1,108 @@
+{
+  "voices": {
+    "interviewer": "Naayf",
+    "candidate": "Hoda"
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 1.0,
+      "end_s": 4.27,
+      "asks": "q1",
+      "text": "عرّفنا بنفسك وبخبرتك في الضيافة."
+    },
+    {
+      "turn": 1,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 5.229,
+      "end_s": 15.099,
+      "asks": null,
+      "text": "عملت سنتين في استقبال فندق في جدة. كنت أسجل دخول الضيوف وخروجهم، وأرد على طلباتهم عبر الهاتف."
+    },
+    {
+      "turn": 2,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 16.217,
+      "end_s": 21.077,
+      "asks": "q2",
+      "text": "ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟"
+    },
+    {
+      "turn": 3,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 21.988,
+      "end_s": 36.438,
+      "asks": null,
+      "text": "أطلب منه رقم التأكيد وأبحث بالاسم والتاريخ ورقم الهاتف. وإذا لم أجد الحجز أعرض عليه غرفة متاحة بنفس السعر، ثم أتابع مع قسم الحجوزات لمعرفة السبب."
+    },
+    {
+      "turn": 4,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 37.799,
+      "end_s": 42.969,
+      "asks": "q3",
+      "text": "حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد."
+    },
+    {
+      "turn": 5,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 43.954,
+      "end_s": 59.904,
+      "asks": null,
+      "text": "مرة طلب ضيف كعكة عيد ميلاد لزوجته في منتصف الليل. اتصلت بمخبز يعمل على مدار الساعة ورتبت التوصيل إلى الغرفة. وفي الصباح ترك الضيف رسالة شكر للإدارة."
+    },
+    {
+      "turn": 6,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 61.101,
+      "end_s": 65.431,
+      "asks": "q4",
+      "text": "كيف تتعامل مع طابور طويل عند تسجيل الدخول؟"
+    },
+    {
+      "turn": 7,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 66.413,
+      "end_s": 75.223,
+      "asks": null,
+      "text": "أطلب من زميل فتح جهاز ثانٍ، وأجهز بطاقات الغرف للحجوزات المؤكدة مسبقًا حتى يكون التسجيل أسرع."
+    },
+    {
+      "turn": 8,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 76.773,
+      "end_s": 79.103,
+      "asks": "q5",
+      "text": "ما اللغات التي تتحدثها؟"
+    },
+    {
+      "turn": 9,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 79.992,
+      "end_s": 86.692,
+      "asks": null,
+      "text": "أتحدث العربية والإنجليزية بطلاقة، ولدي مستوى متوسط في الفرنسية."
+    }
+  ]
+}

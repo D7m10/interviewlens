@@ -1,0 +1,55 @@
+{
+  "job_title": "Retail Store Supervisor",
+  "language": "en",
+  "candidate_label": "Fictional candidate (synthetic)",
+  "criteria": "Team leadership and customer experience.",
+  "consent": true,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Can you introduce yourself and your retail experience?",
+      "type": "personal",
+      "expected_points": [
+        "Mentions retail experience",
+        "Mentions supervising or training others"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How do you motivate your team on a busy day?",
+      "type": "behavioral",
+      "expected_points": [
+        "Mentions clear task assignment",
+        "Mentions recognition or support"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "How do you reduce stock losses in a store?",
+      "type": "technical",
+      "expected_points": [
+        "Mentions regular stock counts",
+        "Mentions staff awareness"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "Tell us about a time you handled a conflict between two employees.",
+      "type": "behavioral",
+      "expected_points": [
+        "Describes a specific situation",
+        "Explains what they did",
+        "States the result"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "What would you improve in a store's customer experience?",
+      "type": "other",
+      "expected_points": [
+        "Mentions a specific improvement",
+        "Explains why it helps customers"
+      ]
+    }
+  ]
+}

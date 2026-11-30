@@ -1,0 +1,108 @@
+{
+  "voices": {
+    "interviewer": "David",
+    "candidate": "Zira"
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 1.0,
+      "end_s": 4.46,
+      "asks": "q1",
+      "text": "Can you tell us about yourself and your call center experience?"
+    },
+    {
+      "turn": 1,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 5.204,
+      "end_s": 12.894,
+      "asks": null,
+      "text": "I worked for one year in an inbound call center for an internet provider. I handled billing questions and basic connection problems."
+    },
+    {
+      "turn": 2,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 14.272,
+      "end_s": 17.402,
+      "asks": "q2",
+      "text": "Tell us about a call you found difficult and how you handled it."
+    },
+    {
+      "turn": 3,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 20.902,
+      "end_s": 37.562,
+      "asks": null,
+      "text": "Umm, well, uh, there was, umm, a customer who, uh, called about, umm, a cancelled order. Uh, I, umm, checked the, uh, order history and, umm, I offered, uh, a new delivery date."
+    },
+    {
+      "turn": 4,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 38.724,
+      "end_s": 42.004,
+      "asks": "q3",
+      "text": "How do you meet call time targets without rushing customers?"
+    },
+    {
+      "turn": 5,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 42.706,
+      "end_s": 50.316,
+      "asks": null,
+      "text": "I keep the knowledge base open so I can find answers fast. Before I end the call, I ask if the problem is fully solved."
+    },
+    {
+      "turn": 6,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 51.462,
+      "end_s": 54.431,
+      "asks": "q4",
+      "text": "What do you do when you do not know the answer to a question?"
+    },
+    {
+      "turn": 7,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.7,
+      "start_s": 55.383,
+      "end_s": 61.033,
+      "asks": null,
+      "text": "I put the customer on a short hold and check the knowledge base or ask my team leader. Then I come back and explain exactly what will happen next and when they will hear from us."
+    },
+    {
+      "turn": 8,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 62.439,
+      "end_s": 64.599,
+      "asks": "q5",
+      "text": "Why do you want to join our support team?"
+    },
+    {
+      "turn": 9,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 65.446,
+      "end_s": 73.046,
+      "asks": null,
+      "text": "I enjoy solving problems on the phone, and I know your team supports customers in both English and Arabic, which fits my skills."
+    }
+  ]
+}

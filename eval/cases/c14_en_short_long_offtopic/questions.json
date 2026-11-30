@@ -1,0 +1,55 @@
+{
+  "job_title": "Junior Accountant",
+  "language": "en",
+  "candidate_label": "Fictional candidate (synthetic)",
+  "criteria": "Accuracy and meeting closing deadlines.",
+  "consent": true,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Please introduce yourself and your accounting background.",
+      "type": "personal",
+      "expected_points": [
+        "Mentions accounting education or experience",
+        "Mentions accounting software"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How do you make sure your work has no errors?",
+      "type": "technical",
+      "expected_points": [
+        "Mentions reviewing or reconciling",
+        "Mentions a checklist or second review"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "Tell us about a time you had to meet a tight deadline.",
+      "type": "behavioral",
+      "expected_points": [
+        "Describes a specific situation",
+        "Explains how they organized the work",
+        "States the result"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "What did you learn during your internship?",
+      "type": "personal",
+      "expected_points": [
+        "Mentions specific tasks or skills learned",
+        "Mentions an example from the internship"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Why do you want to work in our finance team?",
+      "type": "personal",
+      "expected_points": [
+        "Connects motivation to the role",
+        "Mentions something specific about the company"
+      ]
+    }
+  ]
+}

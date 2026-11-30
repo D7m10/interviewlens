@@ -1,0 +1,111 @@
+{
+  "case_id": "c10_en_strong",
+  "lang": "en",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "English, strong complete answers.",
+  "source_file": "interview.mp4",
+  "duration_s": 79.62,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "Welcome. Can you introduce yourself and your experience with data analysis?",
+      "start_s": 1.0,
+      "end_s": 6.09,
+      "answer_start_s": 6.963,
+      "answer_end_s": 16.193,
+      "silence_before_s": 0.873,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "Tell us about a time your analysis changed a business decision.",
+      "start_s": 17.475,
+      "end_s": 20.875,
+      "answer_start_s": 21.572,
+      "answer_end_s": 36.982,
+      "silence_before_s": 0.697,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": true,
+      "points": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "How do you check that your data is correct before you share a report?",
+      "start_s": 38.569,
+      "end_s": 41.979,
+      "answer_start_s": 42.597,
+      "answer_end_s": 51.867,
+      "silence_before_s": 0.617,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "How do you explain a complex result to people who are not technical?",
+      "start_s": 53.418,
+      "end_s": 57.068,
+      "answer_start_s": 57.681,
+      "answer_end_s": 65.201,
+      "silence_before_s": 0.613,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "Why are you interested in this position?",
+      "start_s": 66.469,
+      "end_s": 68.429,
+      "answer_start_s": 69.244,
+      "answer_end_s": 78.624,
+      "silence_before_s": 0.815,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

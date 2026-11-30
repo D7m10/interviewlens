@@ -1,0 +1,112 @@
+{
+  "case_id": "c03_ar_missing_points",
+  "lang": "ar",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "Arabic, a general answer without a specific example (q2) and one expected point never mentioned (q4).",
+  "source_file": "interview.mp4",
+  "duration_s": 106.02,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "عرّفنا بنفسك وبخبرتك في المحاسبة.",
+      "start_s": 1.0,
+      "end_s": 4.46,
+      "answer_start_s": 5.282,
+      "answer_end_s": 21.832,
+      "silence_before_s": 0.822,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "حدثنا عن مرة اكتشفت فيها خطأً في الحسابات، وماذا فعلت؟",
+      "start_s": 23.012,
+      "end_s": 28.932,
+      "answer_start_s": 29.57,
+      "answer_end_s": 46.23,
+      "silence_before_s": 0.638,
+      "answered": "partial",
+      "off_topic": false,
+      "has_example": false,
+      "points": [
+        "no",
+        "no",
+        "no"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "كيف تنظم عملك في فترة الإقفال الشهري؟",
+      "start_s": 47.783,
+      "end_s": 51.353,
+      "answer_start_s": 51.96,
+      "answer_end_s": 69.7,
+      "silence_before_s": 0.607,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "ما خبرتك في إعداد التقارير المالية؟",
+      "start_s": 71.167,
+      "end_s": 74.067,
+      "answer_start_s": 74.869,
+      "answer_end_s": 87.029,
+      "silence_before_s": 0.802,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes",
+        "no"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "لماذا تريد الانتقال إلى شركتنا؟",
+      "start_s": 88.286,
+      "end_s": 91.196,
+      "answer_start_s": 91.826,
+      "answer_end_s": 105.016,
+      "silence_before_s": 0.63,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

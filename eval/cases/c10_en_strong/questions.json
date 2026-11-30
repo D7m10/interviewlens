@@ -1,0 +1,55 @@
+{
+  "job_title": "Data Analyst",
+  "language": "en",
+  "candidate_label": "Fictional candidate (synthetic)",
+  "criteria": "Accurate analysis and clear communication of results.",
+  "consent": true,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Can you introduce yourself and your experience with data analysis?",
+      "type": "personal",
+      "expected_points": [
+        "Mentions relevant analysis experience",
+        "Names tools they use"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "Tell us about a time your analysis changed a business decision.",
+      "type": "behavioral",
+      "expected_points": [
+        "Describes a specific situation",
+        "Explains the analysis they did",
+        "States the result"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "How do you check that your data is correct before you share a report?",
+      "type": "technical",
+      "expected_points": [
+        "Mentions validation checks",
+        "Mentions comparing with a trusted source"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "How do you explain a complex result to people who are not technical?",
+      "type": "behavioral",
+      "expected_points": [
+        "Mentions simple visuals or plain language",
+        "Mentions focusing on the decision or action"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Why are you interested in this position?",
+      "type": "personal",
+      "expected_points": [
+        "Connects motivation to the role",
+        "Mentions something specific about the company"
+      ]
+    }
+  ]
+}

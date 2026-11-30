@@ -1,0 +1,94 @@
+{
+  "case_id": "user_test_demo",
+  "lang": "en",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "User-test demo recording (fictional): Customer Service Specialist, 4 questions; q3 answered only partially.",
+  "source_file": "interview.mp4",
+  "duration_s": 62.89,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "Thanks for joining us. Can you introduce yourself and your customer service experience?",
+      "start_s": 1.0,
+      "end_s": 6.51,
+      "answer_start_s": 7.152,
+      "answer_end_s": 17.972,
+      "silence_before_s": 0.642,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "How do you prioritize when many customers are waiting?",
+      "start_s": 19.203,
+      "end_s": 22.163,
+      "answer_start_s": 23.138,
+      "answer_end_s": 32.508,
+      "silence_before_s": 0.975,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "Tell us about a time you dealt with an angry customer.",
+      "start_s": 34.104,
+      "end_s": 36.944,
+      "answer_start_s": 39.444,
+      "answer_end_s": 49.864,
+      "silence_before_s": 2.5,
+      "answered": "partial",
+      "off_topic": false,
+      "has_example": false,
+      "points": [
+        "no",
+        "partial",
+        "no"
+      ],
+      "changes": [
+        "fillers"
+      ]
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "Why do you want to work in customer service with us?",
+      "start_s": 51.095,
+      "end_s": 53.845,
+      "answer_start_s": 54.643,
+      "answer_end_s": 61.893,
+      "silence_before_s": 0.798,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

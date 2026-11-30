@@ -1,0 +1,689 @@
+{
+ "llm": {
+  "job_id": "22d58a8152014a4eaba437412b8ceb23",
+  "elapsed_s": 48.23,
+  "stages": {
+   "extracting_audio": 0.18,
+   "transcribing": 39.32,
+   "segmenting": 4.74,
+   "audio_analysis": 0.78,
+   "video_analysis": 0.09,
+   "answer_analysis": 3.02,
+   "change_detection": 0.09,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "gemini",
+  "report": {
+   "analysis_source": "gemini",
+   "has_video": false,
+   "duration_s": 74.57,
+   "language": "ar",
+   "warnings": [
+    "audio_only"
+   ],
+   "warning_texts": [
+    {
+     "en": "Audio-only recording: body-language indicators are not available.",
+     "ar": "تسجيل صوتي فقط: مؤشرات لغة الجسد غير متاحة."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في التدريب.",
+     "spoken_text": "عرفنا بنفسك وبخبراتك في التدريب.",
+     "q_start": 0.69,
+     "q_end": 4.19,
+     "a_start": 5.22,
+     "a_end": 15.42,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate stated she has five years of experience in vocational training and trains new employees in the banking sector.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر خبرة تدريبية",
+       "status": "covered",
+       "time_s": 5.22
+      },
+      {
+       "point": "يذكر نوع الفئة التي دربها",
+       "status": "covered",
+       "time_s": 5.22
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 1.01,
+      "speech_rate_wpm": 111.5,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 10.22,
+      "word_count": 19
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تتأكد أن المتدربين استفادوا من الدورة؟",
+     "spoken_text": "كيف تتأكد أن المتدربين استفدوا من الدورة؟",
+     "q_start": 16.7,
+     "q_end": 21.06,
+     "a_start": 21.06,
+     "a_end": 26.88,
+     "answered": "partial",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "The candidate mentioned using pre- and post-tests to measure learning outcomes.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر اختبارًا أو تقييمًا",
+       "status": "covered",
+       "time_s": 21.06
+      },
+      {
+       "point": "يذكر متابعة بعد الدورة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.04,
+      "speech_rate_wpm": 92.8,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 5.82,
+      "word_count": 9
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.",
+     "spoken_text": "وبعد شهر أرسل استبياناً للمتدربين ومديرهم لمعرفة ما طبقه فعلاً حدثنا عن متدرب كان يواجه صعوبة وكيف الساعداته كان عندي متدرب يتردد في المشاركة أمام المجموعة أعطيته دوراً صغيراً في تمرين ثنائي أولاً ثم زدت دوره تدريجياً وفي آخر يوم قدم عرضاً كاملاً أمام المجموعة",
+     "q_start": 26.88,
+     "q_end": 57.73,
+     "a_start": 57.779999999999994,
+     "a_end": 58.690000000000005,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "fragmented",
+     "summary": "The candidate did not provide an answer to the question.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يصف موقفًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يوضح ما فعله",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_mean_db": "lower",
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.96,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "ما الأدوات التي تستخدمها في التدريب عن بعد؟",
+     "spoken_text": "ما الأدوات التي تستخدمها في التدريب عن بعد؟",
+     "q_start": 58.74,
+     "q_end": 63.06,
+     "a_start": 63.19,
+     "a_end": 73.43,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate identified Zoom and Microsoft Teams as tools and mentioned using interactive polling tools to maintain engagement.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر أدوات محددة",
+       "status": "covered",
+       "time_s": 63.19
+      },
+      {
+       "point": "يذكر طريقة لزيادة التفاعل",
+       "status": "covered",
+       "time_s": 63.19
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.13,
+      "speech_rate_wpm": 87.9,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 10.24,
+      "word_count": 15
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 5.2,
+     "content_flags": [],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (112 vs. 93 words/min). Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (112 مقابل 93 كلمة/دقيقة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 21.06,
+     "content_flags": [
+      "answered_partial",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer addressed the question only partially. Expected points not covered: “يذكر متابعة بعد الدورة”. The answer was quite short (9 words).",
+      "ar": "تناولت الإجابة السؤال بشكل جزئي. نقاط متوقعة لم تُغطَّ: “يذكر متابعة بعد الدورة”. كانت الإجابة قصيرة جدًا (9 كلمة)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 57.73,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short",
+      "fragmented"
+     ],
+     "metrics": [
+      "loudness_mean_db",
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level was quieter than in the candidate's other answers (-66.3 vs. -24.4 dB). Voice level varied more than usual (35.0 vs. 10.4 dB spread). The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يصف موقفًا محددًا”, “يوضح ما فعله”, “يذكر النتيجة”. The answer was quite short (0 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with the candidate's other answers.",
+      "ar": "كان مستوى الصوت أخفض من إجابات المرشح الأخرى (-66.3 مقابل -24.4 ديسيبل). تغيّر مستوى الصوت أكثر من المعتاد (35.0 مقابل 10.4 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف موقفًا محددًا”, “يوضح ما فعله”, “يذكر النتيجة”. كانت الإجابة قصيرة جدًا (0 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "pattern",
+     "question_index": 0,
+     "text": {
+      "en": "Review the moment in \"عرّفنا بنفسك وبخبرتك في التدريب.\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"عرّفنا بنفسك وبخبرتك في التدريب.\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      5.2
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"كيف تتأكد أن المتدربين استفادوا من الدورة؟\", the expected points “يذكر متابعة بعد الدورة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"كيف تتأكد أن المتدربين استفادوا من الدورة؟\" لم تُغطَّ النقاط المتوقعة “يذكر متابعة بعد الدورة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      21.06
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.\", the expected points “يصف موقفًا محددًا”, “يوضح ما فعله”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.\" لم تُغطَّ النقاط المتوقعة “يصف موقفًا محددًا”, “يوضح ما فعله”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      57.73
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.\" where the candidate's response pattern changed (voice level, voice level variation).",
+      "ar": "راجع اللحظة في \"حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.\" التي تغيّر فيها نمط استجابة المرشح (مستوى الصوت، تغيّر مستوى الصوت)."
+     },
+     "times": [
+      57.73,
+      57.73
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate: 112 in the first third vs. 88 in the last third.",
+     "ar": "معدل الكلام: 112 في الثلث الأول مقابل 88 في الثلث الأخير."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ },
+ "offline": {
+  "job_id": "22d58a8152014a4eaba437412b8ceb23",
+  "elapsed_s": 3.81,
+  "stages": {},
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": false,
+   "duration_s": 74.57,
+   "language": "ar",
+   "warnings": [
+    "audio_only",
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Audio-only recording: body-language indicators are not available.",
+     "ar": "تسجيل صوتي فقط: مؤشرات لغة الجسد غير متاحة."
+    },
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في التدريب.",
+     "spoken_text": "عرفنا بنفسك وبخبراتك في التدريب.",
+     "q_start": 0.69,
+     "q_end": 4.19,
+     "a_start": 5.22,
+     "a_end": 15.42,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أعمل مدربة منذ خمس سنوات في معهد للتدريب المهني وأدرب الموظفين الجدد في قطاع البنوك على مهارات خدمة العملائي.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خبرة تدريبية",
+       "status": "covered",
+       "time_s": 5.22
+      },
+      {
+       "point": "يذكر نوع الفئة التي دربها",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 1.01,
+      "speech_rate_wpm": 111.5,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 10.22,
+      "word_count": 19
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تتأكد أن المتدربين استفادوا من الدورة؟",
+     "spoken_text": "كيف تتأكد أن المتدربين استفدوا من الدورة؟",
+     "q_start": 16.7,
+     "q_end": 21.06,
+     "a_start": 21.06,
+     "a_end": 26.88,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أعمل اختبارا قصيرا في بداية الدورة ونهايتها وأقارن النتيجةين.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر اختبارًا أو تقييمًا",
+       "status": "covered",
+       "time_s": 21.06
+      },
+      {
+       "point": "يذكر متابعة بعد الدورة",
+       "status": "partial",
+       "time_s": 21.06
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.04,
+      "speech_rate_wpm": 92.8,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 5.82,
+      "word_count": 9
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.",
+     "spoken_text": "وبعد شهر أرسل استبياناً للمتدربين ومديرهم لمعرفة ما طبقه فعلاً حدثنا عن متدرب كان يواجه صعوبة وكيف الساعداته كان عندي متدرب يتردد في المشاركة أمام المجموعة أعطيته دوراً صغيراً في تمرين ثنائي أولاً ثم زدت دوره تدريجياً وفي آخر يوم قدم عرضاً كاملاً أمام المجموعة",
+     "q_start": 26.88,
+     "q_end": 57.73,
+     "a_start": 57.779999999999994,
+     "a_end": 58.690000000000005,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف موقفًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يوضح ما فعله",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_mean_db": "lower",
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.96,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "ما الأدوات التي تستخدمها في التدريب عن بعد؟",
+     "spoken_text": "ما الأدوات التي تستخدمها في التدريب عن بعد؟",
+     "q_start": 58.74,
+     "q_end": 63.06,
+     "a_start": 63.19,
+     "a_end": 73.43,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "استخدم زوم وميكروسوف تدتيمز ومعها أداتاً للأسئلة السريعة والتصويتي حتى يبقى المتدربون مشاركين طوال الوقت",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر أدوات محددة",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر طريقة لزيادة التفاعل",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.13,
+      "speech_rate_wpm": 87.9,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 10.24,
+      "word_count": 15
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 5.2,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (112 vs. 93 words/min). Expected points not covered: “يذكر نوع الفئة التي دربها”. The answer was quite short (19 words). Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (112 مقابل 93 كلمة/دقيقة). نقاط متوقعة لم تُغطَّ: “يذكر نوع الفئة التي دربها”. كانت الإجابة قصيرة جدًا (19 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 21.06,
+     "content_flags": [
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer was quite short (9 words).",
+      "ar": "كانت الإجابة قصيرة جدًا (9 كلمة)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 57.73,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "loudness_mean_db",
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level was quieter than in the candidate's other answers (-66.3 vs. -24.4 dB). Voice level varied more than usual (35.0 vs. 10.4 dB spread). The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يصف موقفًا محددًا”, “يوضح ما فعله”, “يذكر النتيجة”. The answer was quite short (0 words). Compared with the candidate's other answers.",
+      "ar": "كان مستوى الصوت أخفض من إجابات المرشح الأخرى (-66.3 مقابل -24.4 ديسيبل). تغيّر مستوى الصوت أكثر من المعتاد (35.0 مقابل 10.4 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف موقفًا محددًا”, “يوضح ما فعله”, “يذكر النتيجة”. كانت الإجابة قصيرة جدًا (0 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 63.19,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر أدوات محددة”, “يذكر طريقة لزيادة التفاعل”. The answer was quite short (15 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر أدوات محددة”, “يذكر طريقة لزيادة التفاعل”. كانت الإجابة قصيرة جدًا (15 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"عرّفنا بنفسك وبخبرتك في التدريب.\", the expected points “يذكر نوع الفئة التي دربها” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"عرّفنا بنفسك وبخبرتك في التدريب.\" لم تُغطَّ النقاط المتوقعة “يذكر نوع الفئة التي دربها”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      5.2
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 0,
+     "text": {
+      "en": "Review the moment in \"عرّفنا بنفسك وبخبرتك في التدريب.\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"عرّفنا بنفسك وبخبرتك في التدريب.\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      5.2
+     ]
+    },
+    {
+     "key": "too_short",
+     "question_index": 1,
+     "text": {
+      "en": "The answer to \"كيف تتأكد أن المتدربين استفادوا من الدورة؟\" was short; a follow-up could ask for more detail.",
+      "ar": "كانت إجابة \"كيف تتأكد أن المتدربين استفادوا من الدورة؟\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."
+     },
+     "times": [
+      21.06
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.\", the expected points “يصف موقفًا محددًا”, “يوضح ما فعله”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.\" لم تُغطَّ النقاط المتوقعة “يصف موقفًا محددًا”, “يوضح ما فعله”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      57.73
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.\" where the candidate's response pattern changed (voice level, voice level variation).",
+      "ar": "راجع اللحظة في \"حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.\" التي تغيّر فيها نمط استجابة المرشح (مستوى الصوت، تغيّر مستوى الصوت)."
+     },
+     "times": [
+      57.73,
+      57.73
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 3,
+     "text": {
+      "en": "For \"ما الأدوات التي تستخدمها في التدريب عن بعد؟\", the expected points “يذكر أدوات محددة”, “يذكر طريقة لزيادة التفاعل” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"ما الأدوات التي تستخدمها في التدريب عن بعد؟\" لم تُغطَّ النقاط المتوقعة “يذكر أدوات محددة”, “يذكر طريقة لزيادة التفاعل”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      63.19
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate: 112 in the first third vs. 88 in the last third.",
+     "ar": "معدل الكلام: 112 في الثلث الأول مقابل 88 في الثلث الأخير."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ }
+}

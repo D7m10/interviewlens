@@ -1,0 +1,27 @@
+{
+  "case_id": "c15_en_corrupted",
+  "lang": "en",
+  "format": "corrupt",
+  "expect_error": true,
+  "description": "English, the uploaded file is corrupted (random bytes with an .mp4 name). Expected: a clear error, no report.",
+  "source_file": "interview.mp4",
+  "questions": [
+    {
+      "id": "q1",
+      "asked": false
+    },
+    {
+      "id": "q2",
+      "asked": false
+    },
+    {
+      "id": "q3",
+      "asked": false
+    },
+    {
+      "id": "q4",
+      "asked": false
+    }
+  ],
+  "extra_questions": []
+}

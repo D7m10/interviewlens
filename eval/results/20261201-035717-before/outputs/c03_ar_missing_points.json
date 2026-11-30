@@ -1,0 +1,694 @@
+{
+ "llm": {
+  "job_id": "3fa8dae133ae4adcb70590bcba995060",
+  "elapsed_s": 221.96,
+  "stages": {
+   "extracting_audio": 0.34,
+   "transcribing": 74.96,
+   "segmenting": 36.79,
+   "audio_analysis": 2.43,
+   "video_analysis": 51.58,
+   "answer_analysis": 55.71,
+   "change_detection": 0.15,
+   "done": 0.01
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "gemini",
+   "has_video": true,
+   "duration_s": 117.8,
+   "language": "ar",
+   "warnings": [
+    "not_detected"
+   ],
+   "warning_texts": [
+    {
+     "en": "1 entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 1 من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 3
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في المحاسبة.",
+     "spoken_text": "عرفنا بنفسك وبخبرتك في المحاسبة.",
+     "q_start": 0.69,
+     "q_end": 4.31,
+     "a_start": 5.2,
+     "a_end": 21.58,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "ذكر المرشح تخرجه من قسم المحاسبة وعمله في شركة توزيع أغذية، كما أشار إلى استخدامه لبرنامج أودو.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر خبرة في المحاسبة",
+       "status": "covered",
+       "time_s": 5.2
+      },
+      {
+       "point": "يذكر برنامجًا محاسبيًا استخدمه",
+       "status": "covered",
+       "time_s": 13.26
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.99,
+      "speech_rate_wpm": 98.9,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 16.38,
+      "word_count": 27
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "حدثنا عن مرة اكتشفت فيها خطأً في الحسابات، وماذا فعلت؟",
+     "spoken_text": "حدثنا عن مرة اكتشفت فيها خطأا في الحسبات. وماذا فعاله?",
+     "q_start": 22.58,
+     "q_end": 29.02,
+     "a_start": 29.07,
+     "a_end": 29.17,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "fragmented",
+     "summary": "لم يقدم المرشح إجابة على السؤال.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يصف موقفًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يوضح الخطوات التي اتخذها",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.05,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.1,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "كيف تنظم عملك في فترة الإقفال الشهري؟",
+     "spoken_text": "الأخطاء في الحسبات أمر طبيعي في أي شركة والمهم هو الإنتباه والدقة المحاسب يجب أن يراجع عمله دائما وأن يكون منظما في ملفاته وأنا أحب الدقة في العمل بشكل عام من كيف تنظم عملك في فترة الإقفال الشهري أجهز قائمة مهم قبل نهاية الشهر بأسبوع فيها التسويات والمستحقات والمصروفات وأبدأ بالبنود التي تحتاج موافقات من قسام أخرى لأنها تأخذ وقت أطولة وأحدد لكل بند موعداً نهاياً",
+     "q_start": 29.02,
+     "q_end": 69.56,
+     "a_start": 69.61,
+     "a_end": 70.61,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "fragmented",
+     "summary": "لم يقدم المرشح إجابة على السؤال.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر خطة أو قائمة مهام",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر مواعيد أو أولويات",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 1.05,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "لماذا تريد الانتقال إلى شركتنا؟",
+     "spoken_text": "ما خبرتك في عداد تقرير المالية أعد كل شهر قائمة الدخل والميزانية العمومية وتقرير التدفقات النقدية وأستخدم أكسل كثيراً في تجهيز الجداول والرسوم البيانية لماذا تريد الانتقال إلى شركة أه؟",
+     "q_start": 70.66,
+     "q_end": 91.34,
+     "a_start": 91.81,
+     "a_end": 104.7,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "ذكر المرشح رغبته في اكتساب خبرة في شركة أكبر وقطاع مختلف، وأشار إلى توسع الشركة دولياً كسبب لاهتمامه.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر سببًا مهنيًا",
+       "status": "covered",
+       "time_s": 91.81
+      },
+      {
+       "point": "يذكر شيئًا محددًا عن الشركة",
+       "status": "covered",
+       "time_s": 96.5
+      }
+     ],
+     "flags": {
+      "pauses_per_min": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.46,
+      "speech_rate_wpm": 108.2,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 4.65,
+      "answer_duration_s": 12.9,
+      "word_count": 22
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 1,
+     "timestamp_s": 29.07,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short",
+      "fragmented"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يصف موقفًا محددًا”, “يوضح الخطوات التي اتخذها”, “يذكر النتيجة”. The answer was quite short (0 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow).",
+      "ar": "لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف موقفًا محددًا”, “يوضح الخطوات التي اتخذها”, “يذكر النتيجة”. كانت الإجابة قصيرة جدًا (0 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 69.56,
+     "content_flags": [
+      "answered_no",
+      "points_missing",
+      "too_short",
+      "fragmented"
+     ],
+     "metrics": [
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level varied more than usual (30.4 vs. 9.7 dB spread). The answer did not appear to address the question directly. Expected points not covered: “يذكر خطة أو قائمة مهام”, “يذكر مواعيد أو أولويات”. The answer was quite short (0 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with the candidate's other answers.",
+      "ar": "تغيّر مستوى الصوت أكثر من المعتاد (30.4 مقابل 9.7 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. نقاط متوقعة لم تُغطَّ: “يذكر خطة أو قائمة مهام”, “يذكر مواعيد أو أولويات”. كانت الإجابة قصيرة جدًا (0 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 96.2,
+     "content_flags": [],
+     "metrics": [
+      "pauses_per_min"
+     ],
+     "text": {
+      "en": "There were more pauses inside the answer (4.7 vs. 0.0 per minute). Compared with the candidate's other answers.",
+      "ar": "كانت التوقفات داخل الإجابة أكثر (4.7 مقابل 0.0 في الدقيقة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"حدثنا عن مرة اكتشفت فيها خطأً في الحسابات، وماذا فعلت؟\", the expected points “يصف موقفًا محددًا”, “يوضح الخطوات التي اتخذها”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن مرة اكتشفت فيها خطأً في الحسابات، وماذا فعلت؟\" لم تُغطَّ النقاط المتوقعة “يصف موقفًا محددًا”, “يوضح الخطوات التي اتخذها”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      29.07
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"كيف تنظم عملك في فترة الإقفال الشهري؟\", the expected points “يذكر خطة أو قائمة مهام”, “يذكر مواعيد أو أولويات” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"كيف تنظم عملك في فترة الإقفال الشهري؟\" لم تُغطَّ النقاط المتوقعة “يذكر خطة أو قائمة مهام”, “يذكر مواعيد أو أولويات”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      69.56
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"كيف تنظم عملك في فترة الإقفال الشهري؟\" where the candidate's response pattern changed (voice level variation).",
+      "ar": "راجع اللحظة في \"كيف تنظم عملك في فترة الإقفال الشهري؟\" التي تغيّر فيها نمط استجابة المرشح (تغيّر مستوى الصوت)."
+     },
+     "times": [
+      69.56
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 3,
+     "text": {
+      "en": "Review the moment in \"لماذا تريد الانتقال إلى شركتنا؟\" where the candidate's response pattern changed (pauses per minute).",
+      "ar": "راجع اللحظة في \"لماذا تريد الانتقال إلى شركتنا؟\" التي تغيّر فيها نمط استجابة المرشح (التوقفات في الدقيقة)."
+     },
+     "times": [
+      96.2
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"ما خبرتك في إعداد التقارير المالية؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"ما خبرتك في إعداد التقارير المالية؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Pauses per minute tended to increase as the interview progressed (from 0.0 to 4.7, Spearman ρ = 0.77).",
+     "ar": "اتجه التوقفات في الدقيقة إلى الارتفاع مع تقدّم المقابلة (من 0.0 إلى 4.7، ρ = 0.77)."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ },
+ "offline": {
+  "job_id": "3fa8dae133ae4adcb70590bcba995060",
+  "elapsed_s": 3.56,
+  "stages": {},
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 117.8,
+   "language": "ar",
+   "warnings": [
+    "not_detected",
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "1 entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 1 من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    },
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 3
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في المحاسبة.",
+     "spoken_text": "عرفنا بنفسك وبخبرتك في المحاسبة.",
+     "q_start": 0.69,
+     "q_end": 4.31,
+     "a_start": 5.2,
+     "a_end": 21.58,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "تخرجت من قسم المحاسبة قبل أربع سنوات وعملت منذ ذلك الوقت في شركة توزيع أغذية. أتولئ عداد القيود اليومية والتسويات البنكية وأستخدم برنامج أودو المحاسبي بشكل يومي.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خبرة في المحاسبة",
+       "status": "partial",
+       "time_s": 5.2
+      },
+      {
+       "point": "يذكر برنامجًا محاسبيًا استخدمه",
+       "status": "covered",
+       "time_s": 13.26
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.99,
+      "speech_rate_wpm": 98.9,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 16.38,
+      "word_count": 27
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "حدثنا عن مرة اكتشفت فيها خطأً في الحسابات، وماذا فعلت؟",
+     "spoken_text": "حدثنا عن مرة اكتشفت فيها خطأا في الحسبات. وماذا فعاله?",
+     "q_start": 22.58,
+     "q_end": 29.02,
+     "a_start": 29.07,
+     "a_end": 29.17,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف موقفًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يوضح الخطوات التي اتخذها",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.05,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.1,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "كيف تنظم عملك في فترة الإقفال الشهري؟",
+     "spoken_text": "الأخطاء في الحسبات أمر طبيعي في أي شركة والمهم هو الإنتباه والدقة المحاسب يجب أن يراجع عمله دائما وأن يكون منظما في ملفاته وأنا أحب الدقة في العمل بشكل عام من كيف تنظم عملك في فترة الإقفال الشهري أجهز قائمة مهم قبل نهاية الشهر بأسبوع فيها التسويات والمستحقات والمصروفات وأبدأ بالبنود التي تحتاج موافقات من قسام أخرى لأنها تأخذ وقت أطولة وأحدد لكل بند موعداً نهاياً",
+     "q_start": 29.02,
+     "q_end": 69.56,
+     "a_start": 69.61,
+     "a_end": 70.61,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خطة أو قائمة مهام",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر مواعيد أو أولويات",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 1.05,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "لماذا تريد الانتقال إلى شركتنا؟",
+     "spoken_text": "ما خبرتك في عداد تقرير المالية أعد كل شهر قائمة الدخل والميزانية العمومية وتقرير التدفقات النقدية وأستخدم أكسل كثيراً في تجهيز الجداول والرسوم البيانية لماذا تريد الانتقال إلى شركة أه؟",
+     "q_start": 70.66,
+     "q_end": 91.34,
+     "a_start": 91.81,
+     "a_end": 104.7,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أريد خبرة في شركة أكبر وفي قطاع مختلف. وأعرفوا أن شركتكم تعملوا في عدة دول وهذا سيعطيني خبرة في المحاسبة بعملات متعددة.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر سببًا مهنيًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر شيئًا محددًا عن الشركة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "pauses_per_min": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.46,
+      "speech_rate_wpm": 108.2,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 4.65,
+      "answer_duration_s": 12.9,
+      "word_count": 22
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 1,
+     "timestamp_s": 29.07,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يصف موقفًا محددًا”, “يوضح الخطوات التي اتخذها”, “يذكر النتيجة”. The answer was quite short (0 words).",
+      "ar": "لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف موقفًا محددًا”, “يوضح الخطوات التي اتخذها”, “يذكر النتيجة”. كانت الإجابة قصيرة جدًا (0 كلمة)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 69.56,
+     "content_flags": [
+      "answered_no",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level varied more than usual (30.4 vs. 9.7 dB spread). The answer did not appear to address the question directly. Expected points not covered: “يذكر خطة أو قائمة مهام”, “يذكر مواعيد أو أولويات”. The answer was quite short (0 words). Compared with the candidate's other answers.",
+      "ar": "تغيّر مستوى الصوت أكثر من المعتاد (30.4 مقابل 9.7 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. نقاط متوقعة لم تُغطَّ: “يذكر خطة أو قائمة مهام”, “يذكر مواعيد أو أولويات”. كانت الإجابة قصيرة جدًا (0 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 96.2,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "pauses_per_min"
+     ],
+     "text": {
+      "en": "There were more pauses inside the answer (4.7 vs. 0.0 per minute). Expected points not covered: “يذكر سببًا مهنيًا”, “يذكر شيئًا محددًا عن الشركة”. The answer was quite short (22 words). Compared with the candidate's other answers.",
+      "ar": "كانت التوقفات داخل الإجابة أكثر (4.7 مقابل 0.0 في الدقيقة). نقاط متوقعة لم تُغطَّ: “يذكر سببًا مهنيًا”, “يذكر شيئًا محددًا عن الشركة”. كانت الإجابة قصيرة جدًا (22 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"حدثنا عن مرة اكتشفت فيها خطأً في الحسابات، وماذا فعلت؟\", the expected points “يصف موقفًا محددًا”, “يوضح الخطوات التي اتخذها”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن مرة اكتشفت فيها خطأً في الحسابات، وماذا فعلت؟\" لم تُغطَّ النقاط المتوقعة “يصف موقفًا محددًا”, “يوضح الخطوات التي اتخذها”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      29.07
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"كيف تنظم عملك في فترة الإقفال الشهري؟\", the expected points “يذكر خطة أو قائمة مهام”, “يذكر مواعيد أو أولويات” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"كيف تنظم عملك في فترة الإقفال الشهري؟\" لم تُغطَّ النقاط المتوقعة “يذكر خطة أو قائمة مهام”, “يذكر مواعيد أو أولويات”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      69.56
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"كيف تنظم عملك في فترة الإقفال الشهري؟\" where the candidate's response pattern changed (voice level variation).",
+      "ar": "راجع اللحظة في \"كيف تنظم عملك في فترة الإقفال الشهري؟\" التي تغيّر فيها نمط استجابة المرشح (تغيّر مستوى الصوت)."
+     },
+     "times": [
+      69.56
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 3,
+     "text": {
+      "en": "For \"لماذا تريد الانتقال إلى شركتنا؟\", the expected points “يذكر سببًا مهنيًا”, “يذكر شيئًا محددًا عن الشركة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"لماذا تريد الانتقال إلى شركتنا؟\" لم تُغطَّ النقاط المتوقعة “يذكر سببًا مهنيًا”, “يذكر شيئًا محددًا عن الشركة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      91.8
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 3,
+     "text": {
+      "en": "Review the moment in \"لماذا تريد الانتقال إلى شركتنا؟\" where the candidate's response pattern changed (pauses per minute).",
+      "ar": "راجع اللحظة في \"لماذا تريد الانتقال إلى شركتنا؟\" التي تغيّر فيها نمط استجابة المرشح (التوقفات في الدقيقة)."
+     },
+     "times": [
+      96.2
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"ما خبرتك في إعداد التقارير المالية؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"ما خبرتك في إعداد التقارير المالية؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Pauses per minute tended to increase as the interview progressed (from 0.0 to 4.7, Spearman ρ = 0.77).",
+     "ar": "اتجه التوقفات في الدقيقة إلى الارتفاع مع تقدّم المقابلة (من 0.0 إلى 4.7، ρ = 0.77)."
+    },
+    {
+     "en": "Answer organization (0–2) tended to decrease as the interview progressed (from 2.0 to 1.0, Spearman ρ = -0.77).",
+     "ar": "اتجه تنظيم الإجابة (0–2) إلى الانخفاض مع تقدّم المقابلة (من 2.0 إلى 1.0، ρ = -0.77)."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ }
+}

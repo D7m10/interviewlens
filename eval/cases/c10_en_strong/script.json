@@ -1,0 +1,108 @@
+{
+  "voices": {
+    "interviewer": "David",
+    "candidate": "Zira"
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 1.0,
+      "end_s": 6.09,
+      "asks": "q1",
+      "text": "Welcome. Can you introduce yourself and your experience with data analysis?"
+    },
+    {
+      "turn": 1,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 6.963,
+      "end_s": 16.193,
+      "asks": null,
+      "text": "I have worked for three years as a data analyst at a retail chain. I build weekly sales reports in SQL and Power BI, and I clean data in Python."
+    },
+    {
+      "turn": 2,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 17.475,
+      "end_s": 20.875,
+      "asks": "q2",
+      "text": "Tell us about a time your analysis changed a business decision."
+    },
+    {
+      "turn": 3,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 21.572,
+      "end_s": 36.982,
+      "asks": null,
+      "text": "Last year our team planned to close two stores with low sales. I compared sales per square meter and found that both stores were actually profitable once rent was included. As a result, management kept one store open and renegotiated the rent for the other."
+    },
+    {
+      "turn": 4,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 38.569,
+      "end_s": 41.979,
+      "asks": "q3",
+      "text": "How do you check that your data is correct before you share a report?"
+    },
+    {
+      "turn": 5,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 42.597,
+      "end_s": 51.867,
+      "asks": null,
+      "text": "I check row counts and missing values after every load, and I look for duplicates. Then I compare the totals with the finance system, which is our trusted source."
+    },
+    {
+      "turn": 6,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 53.418,
+      "end_s": 57.068,
+      "asks": "q4",
+      "text": "How do you explain a complex result to people who are not technical?"
+    },
+    {
+      "turn": 7,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 57.681,
+      "end_s": 65.201,
+      "asks": null,
+      "text": "I use one simple chart and plain words. I start with the decision they need to make, and then I show only the numbers that support it."
+    },
+    {
+      "turn": 8,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 66.469,
+      "end_s": 68.429,
+      "asks": "q5",
+      "text": "Why are you interested in this position?"
+    },
+    {
+      "turn": 9,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 69.244,
+      "end_s": 78.624,
+      "asks": null,
+      "text": "I want to work on bigger datasets and more advanced forecasting. I also saw that your company is building a new data platform, and I would like to help with that."
+    }
+  ]
+}

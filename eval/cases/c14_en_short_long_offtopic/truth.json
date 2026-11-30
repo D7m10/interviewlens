@@ -1,0 +1,115 @@
+{
+  "case_id": "c14_en_short_long_offtopic",
+  "lang": "en",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "English, a very short answer (q2), an off-topic answer (q3) and a very long answer (q4).",
+  "source_file": "interview.mp4",
+  "duration_s": 132.16,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "Please introduce yourself and your accounting background.",
+      "start_s": 1.0,
+      "end_s": 3.94,
+      "answer_start_s": 4.722,
+      "answer_end_s": 12.022,
+      "silence_before_s": 0.782,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "How do you make sure your work has no errors?",
+      "start_s": 13.611,
+      "end_s": 16.011,
+      "answer_start_s": 16.896,
+      "answer_end_s": 18.036,
+      "silence_before_s": 0.885,
+      "answered": "partial",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "partial",
+        "no"
+      ],
+      "changes": [
+        "very_short"
+      ]
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "Tell us about a time you had to meet a tight deadline.",
+      "start_s": 19.564,
+      "end_s": 22.354,
+      "answer_start_s": 23.002,
+      "answer_end_s": 36.632,
+      "silence_before_s": 0.648,
+      "answered": "no",
+      "off_topic": true,
+      "has_example": false,
+      "points": [
+        "no",
+        "no",
+        "no"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "What did you learn during your internship?",
+      "start_s": 38.186,
+      "end_s": 40.246,
+      "answer_start_s": 40.925,
+      "answer_end_s": 117.265,
+      "silence_before_s": 0.679,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": true,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": [
+        "very_long"
+      ]
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "Why do you want to work in our finance team?",
+      "start_s": 118.433,
+      "end_s": 120.823,
+      "answer_start_s": 121.801,
+      "answer_end_s": 131.161,
+      "silence_before_s": 0.978,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

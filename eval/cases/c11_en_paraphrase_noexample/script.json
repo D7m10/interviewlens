@@ -1,0 +1,108 @@
+{
+  "voices": {
+    "interviewer": "David",
+    "candidate": "Zira"
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 1.0,
+      "end_s": 4.04,
+      "asks": "q1",
+      "text": "Please introduce yourself and your project experience."
+    },
+    {
+      "turn": 1,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 4.716,
+      "end_s": 14.046,
+      "asks": null,
+      "text": "I have been a project coordinator for two years at a construction company. I support three site managers on residential projects of around fifty apartments each."
+    },
+    {
+      "turn": 2,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 15.185,
+      "end_s": 17.365,
+      "asks": "q2",
+      "text": "How do you keep stakeholders up to date?"
+    },
+    {
+      "turn": 3,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 18.196,
+      "end_s": 29.396,
+      "asks": null,
+      "text": "Every Monday I send a short email with what was done, what is next, and any risks. Everybody can also open our shared board in Trello, so nobody has to ask me where things stand."
+    },
+    {
+      "turn": 4,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 30.497,
+      "end_s": 33.667,
+      "asks": "q3",
+      "text": "Tell us about a time a project was delayed and what you did."
+    },
+    {
+      "turn": 5,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 34.455,
+      "end_s": 46.295,
+      "asks": null,
+      "text": "Delays happen in every project, so I think communication is the most important thing. A coordinator should always keep the plan updated and tell people early. I always try to stay organized."
+    },
+    {
+      "turn": 6,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 47.837,
+      "end_s": 50.597,
+      "asks": "q4",
+      "text": "How do you handle several deadlines at the same time?"
+    },
+    {
+      "turn": 7,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 51.243,
+      "end_s": 62.153,
+      "asks": null,
+      "text": "I look at which deadline affects the most people if it slips, and I start there. Big deliverables I split into small pieces with their own dates, so I can see early if something is late."
+    },
+    {
+      "turn": 8,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 63.525,
+      "end_s": 65.965,
+      "asks": "q5",
+      "text": "Which project management tools do you use?"
+    },
+    {
+      "turn": 9,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 66.835,
+      "end_s": 74.455,
+      "asks": null,
+      "text": "Mostly Trello and Microsoft Project. I use Project for the master schedule and Trello for daily tasks with the site teams."
+    }
+  ]
+}

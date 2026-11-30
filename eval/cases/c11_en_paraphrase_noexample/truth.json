@@ -1,0 +1,111 @@
+{
+  "case_id": "c11_en_paraphrase_noexample",
+  "lang": "en",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "English, expected points covered in paraphrased words (q2, q4) and a general answer with no example (q3).",
+  "source_file": "interview.mp4",
+  "duration_s": 75.45,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "Please introduce yourself and your project experience.",
+      "start_s": 1.0,
+      "end_s": 4.04,
+      "answer_start_s": 4.716,
+      "answer_end_s": 14.046,
+      "silence_before_s": 0.676,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "How do you keep stakeholders up to date?",
+      "start_s": 15.185,
+      "end_s": 17.365,
+      "answer_start_s": 18.196,
+      "answer_end_s": 29.396,
+      "silence_before_s": 0.83,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "Tell us about a time a project was delayed and what you did.",
+      "start_s": 30.497,
+      "end_s": 33.667,
+      "answer_start_s": 34.455,
+      "answer_end_s": 46.295,
+      "silence_before_s": 0.788,
+      "answered": "partial",
+      "off_topic": false,
+      "has_example": false,
+      "points": [
+        "no",
+        "no",
+        "no"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "How do you handle several deadlines at the same time?",
+      "start_s": 47.837,
+      "end_s": 50.597,
+      "answer_start_s": 51.243,
+      "answer_end_s": 62.153,
+      "silence_before_s": 0.646,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "Which project management tools do you use?",
+      "start_s": 63.525,
+      "end_s": 65.965,
+      "answer_start_s": 66.835,
+      "answer_end_s": 74.455,
+      "silence_before_s": 0.87,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

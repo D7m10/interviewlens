@@ -1,0 +1,108 @@
+{
+  "voices": {
+    "interviewer": "Naayf",
+    "candidate": "Hoda"
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 1.0,
+      "end_s": 4.21,
+      "asks": "q1",
+      "text": "عرّفنا بنفسك وبخبرتك الإدارية."
+    },
+    {
+      "turn": 1,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 5.086,
+      "end_s": 17.496,
+      "asks": null,
+      "text": "عملت ثلاث سنوات سكرتيرة في مكتب محاماة. كنت أنظم مواعيد المحامين، وأرد على الهاتف، وأرتب الملفات الورقية والإلكترونية."
+    },
+    {
+      "turn": 2,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 18.822,
+      "end_s": 22.082,
+      "asks": "q2",
+      "text": "كيف تنظم جدول مواعيد مدير مشغول؟"
+    },
+    {
+      "turn": 3,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 23.007,
+      "end_s": 35.997,
+      "asks": null,
+      "text": "أستخدم تقويم أوتلوك وأشاركه مع المدير. وأترك ربع ساعة بين كل اجتماعين، وأضع الاجتماعات المهمة في الصباح لأن جدوله يزدحم بعد الظهر."
+    },
+    {
+      "turn": 4,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 37.317,
+      "end_s": 41.307,
+      "asks": null,
+      "text": "هل تستطيع العمل بدوام مسائي عند الحاجة؟"
+    },
+    {
+      "turn": 5,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 42.06,
+      "end_s": 47.03,
+      "asks": null,
+      "text": "نعم، أستطيع العمل مساءً مرتين في الأسبوع دون مشكلة."
+    },
+    {
+      "turn": 6,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 48.515,
+      "end_s": 51.425,
+      "asks": "q3",
+      "text": "ما البرامج المكتبية التي تتقنها؟"
+    },
+    {
+      "turn": 7,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 52.176,
+      "end_s": 62.376,
+      "asks": null,
+      "text": "أتقن وورد وإكسل وباوربوينت. وفي إكسل أعمل جداول متابعة للمصروفات مع معادلات وتنسيق شرطي."
+    },
+    {
+      "turn": 8,
+      "speaker": "interviewer",
+      "voice": "Naayf",
+      "rate": 1.0,
+      "start_s": 63.917,
+      "end_s": 66.287,
+      "asks": "q5",
+      "text": "لماذا تركت عملك السابق؟"
+    },
+    {
+      "turn": 9,
+      "speaker": "candidate",
+      "voice": "Hoda",
+      "rate": 1.0,
+      "start_s": 67.275,
+      "end_s": 78.145,
+      "asks": null,
+      "text": "المكتب انتقل إلى مدينة أخرى، وأنا أفضل البقاء هنا قرب عائلتي. وكانت تجربة جيدة تعلمت فيها الكثير عن التنظيم."
+    }
+  ]
+}

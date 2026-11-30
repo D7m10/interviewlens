@@ -1,0 +1,590 @@
+{
+ "llm": {
+  "job_id": "10a5f275a57c412ba247f1143b95221d",
+  "elapsed_s": 142.49,
+  "stages": {
+   "extracting_audio": 0.3,
+   "transcribing": 59.43,
+   "segmenting": 9.67,
+   "audio_analysis": 2.36,
+   "video_analysis": 52.08,
+   "answer_analysis": 18.53,
+   "change_detection": 0.11,
+   "done": 0.01
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "gemini",
+   "has_video": true,
+   "duration_s": 121.4,
+   "language": "ar",
+   "warnings": [
+    "not_detected"
+   ],
+   "warning_texts": [
+    {
+     "en": "2 entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 2 من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "not_detected",
+     "segment_index": null
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في المبيعات.",
+     "spoken_text": "عرفنا بنفسك وبخبرتك في المبيعات.",
+     "q_start": 0.69,
+     "q_end": 4.43,
+     "a_start": 4.87,
+     "a_end": 20.03,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "ذكرت المرشحة خبرتها السابقة في مجال المستلزمات المكتبية لمدة سنتين، وأشارت إلى تحقيق نسبة 120% من الهدف السنوي.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر خبرة سابقة في المبيعات",
+       "status": "covered",
+       "time_s": 4.87
+      },
+      {
+       "point": "يذكر نتيجة أو إنجازًا رقميًا",
+       "status": "covered",
+       "time_s": 14.55
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.87,
+      "speech_rate_wpm": 95.0,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 15.16,
+      "word_count": 24
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تتعامل مع عميل يقول إن السعر مرتفع؟",
+     "spoken_text": "كيف تتعامل مع عميل يقول إن السعر مرتفع?",
+     "q_start": 21.35,
+     "q_end": 25.29,
+     "a_start": 25.34,
+     "a_end": 25.5,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "fragmented",
+     "summary": "لم تقدم المرشحة إجابة على السؤال.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يسأل عن احتياج العميل أو يفهم اعتراضه",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يوضح القيمة مقابل السعر",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.21,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن صفقة صعبة أغلقتها وكيف أغلقتها.",
+     "spoken_text": "أسأل العميل أولاً بماذا يقارن السعر وما الذي يحتاجه فعلاً بعدها أوضح لهم ما يحصل عليه مقابل السعر مثل الضمان والتوصيل السريع والدعم بعد البيع وأحياناً أقترح باقة أسغرات ناس بميزانية حدثنا عن صفقة صعبة أغلقتها وكيف أغلقتها أنا في الحقيقة أحب السفر كثيرا وزورت أكثر من عشر الدول في السنوات الماضية أكثر مكان أعجبني كان اليابان بسبب النظام والنظافة والأكل وأخطت أن أزور أمريكا الجنوبية في السنة القادمة وأحب أيضا التصوير في رحلاتي كيف تنظم متابعة العملاء المحتملين أسجل كل عميل محتمل في النظام إدارة العملاء مع تاريخ آخر تواصل والخطوة التالية وأتابع كل عميل خلال ثلاثة أيام من أول إجتماع ثم مرت كل أسبوعين حتى يقرر ما هدفك المهنية في السنوات الثلاث القادمة هدفي أن أصبح مشرفة مبيعات لفريق صغير خلال ثلاث سنوات وأنا أساعد الفريق في الوصول إلى أهدافه هنا في الشركة",
+     "q_start": 25.55,
+     "q_end": 109.04,
+     "a_start": 109.09,
+     "a_end": 109.54,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "fragmented",
+     "summary": "لم تقدم المرشحة إجابة على السؤال.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يصف صفقة محددة",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يشرح الخطوات التي قام بها",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.5,
+      "word_count": 0
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 1,
+     "timestamp_s": 25.29,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short",
+      "fragmented"
+     ],
+     "metrics": [
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level varied more than usual (31.0 vs. 9.6 dB spread). The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يسأل عن احتياج العميل أو يفهم اعتراضه”, “يوضح القيمة مقابل السعر”. The answer was quite short (0 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with the candidate's other answers.",
+      "ar": "تغيّر مستوى الصوت أكثر من المعتاد (31.0 مقابل 9.6 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يسأل عن احتياج العميل أو يفهم اعتراضه”, “يوضح القيمة مقابل السعر”. كانت الإجابة قصيرة جدًا (0 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 109.04,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short",
+      "fragmented"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يصف صفقة محددة”, “يشرح الخطوات التي قام بها”, “يذكر النتيجة”. The answer was quite short (0 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow).",
+      "ar": "لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف صفقة محددة”, “يشرح الخطوات التي قام بها”, “يذكر النتيجة”. كانت الإجابة قصيرة جدًا (0 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"كيف تتعامل مع عميل يقول إن السعر مرتفع؟\", the expected points “يسأل عن احتياج العميل أو يفهم اعتراضه”, “يوضح القيمة مقابل السعر” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"كيف تتعامل مع عميل يقول إن السعر مرتفع؟\" لم تُغطَّ النقاط المتوقعة “يسأل عن احتياج العميل أو يفهم اعتراضه”, “يوضح القيمة مقابل السعر”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      25.29
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 1,
+     "text": {
+      "en": "Review the moment in \"كيف تتعامل مع عميل يقول إن السعر مرتفع؟\" where the candidate's response pattern changed (voice level variation).",
+      "ar": "راجع اللحظة في \"كيف تتعامل مع عميل يقول إن السعر مرتفع؟\" التي تغيّر فيها نمط استجابة المرشح (تغيّر مستوى الصوت)."
+     },
+     "times": [
+      25.29
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"حدثنا عن صفقة صعبة أغلقتها وكيف أغلقتها.\", the expected points “يصف صفقة محددة”, “يشرح الخطوات التي قام بها”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن صفقة صعبة أغلقتها وكيف أغلقتها.\" لم تُغطَّ النقاط المتوقعة “يصف صفقة محددة”, “يشرح الخطوات التي قام بها”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      109.04
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف تنظم متابعة العملاء المحتملين؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف تنظم متابعة العملاء المحتملين؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"ما هدفك المهني في السنوات الثلاث القادمة؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"ما هدفك المهني في السنوات الثلاث القادمة؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Answer organization (0–2): 2.0 in the first third vs. 0.0 in the last third.",
+     "ar": "تنظيم الإجابة (0–2): 2.0 في الثلث الأول مقابل 0.0 في الثلث الأخير."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ },
+ "offline": {
+  "job_id": "10a5f275a57c412ba247f1143b95221d",
+  "elapsed_s": 2.03,
+  "stages": {},
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 121.4,
+   "language": "ar",
+   "warnings": [
+    "not_detected",
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "2 entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 2 من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    },
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "not_detected",
+     "segment_index": null
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في المبيعات.",
+     "spoken_text": "عرفنا بنفسك وبخبرتك في المبيعات.",
+     "q_start": 0.69,
+     "q_end": 4.43,
+     "a_start": 4.87,
+     "a_end": 20.03,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "عملت سنتين مندوبة مبيعات في شركة مستلزمات مكتبية وكانت مسؤولة عن عملاء منطقة رياضي. وفي سنة الثانية حققت مئة وعشرين بالمئة من الهدف السنوية.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خبرة سابقة في المبيعات",
+       "status": "partial",
+       "time_s": 4.87
+      },
+      {
+       "point": "يذكر نتيجة أو إنجازًا رقميًا",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.87,
+      "speech_rate_wpm": 95.0,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 15.16,
+      "word_count": 24
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تتعامل مع عميل يقول إن السعر مرتفع؟",
+     "spoken_text": "كيف تتعامل مع عميل يقول إن السعر مرتفع?",
+     "q_start": 21.35,
+     "q_end": 25.29,
+     "a_start": 25.34,
+     "a_end": 25.5,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يسأل عن احتياج العميل أو يفهم اعتراضه",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يوضح القيمة مقابل السعر",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.21,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن صفقة صعبة أغلقتها وكيف أغلقتها.",
+     "spoken_text": "أسأل العميل أولاً بماذا يقارن السعر وما الذي يحتاجه فعلاً بعدها أوضح لهم ما يحصل عليه مقابل السعر مثل الضمان والتوصيل السريع والدعم بعد البيع وأحياناً أقترح باقة أسغرات ناس بميزانية حدثنا عن صفقة صعبة أغلقتها وكيف أغلقتها أنا في الحقيقة أحب السفر كثيرا وزورت أكثر من عشر الدول في السنوات الماضية أكثر مكان أعجبني كان اليابان بسبب النظام والنظافة والأكل وأخطت أن أزور أمريكا الجنوبية في السنة القادمة وأحب أيضا التصوير في رحلاتي كيف تنظم متابعة العملاء المحتملين أسجل كل عميل محتمل في النظام إدارة العملاء مع تاريخ آخر تواصل والخطوة التالية وأتابع كل عميل خلال ثلاثة أيام من أول إجتماع ثم مرت كل أسبوعين حتى يقرر ما هدفك المهنية في السنوات الثلاث القادمة هدفي أن أصبح مشرفة مبيعات لفريق صغير خلال ثلاث سنوات وأنا أساعد الفريق في الوصول إلى أهدافه هنا في الشركة",
+     "q_start": 25.55,
+     "q_end": 109.04,
+     "a_start": 109.09,
+     "a_end": 109.54,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف صفقة محددة",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يشرح الخطوات التي قام بها",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.5,
+      "word_count": 0
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 4.87,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر نتيجة أو إنجازًا رقميًا”. The answer was quite short (24 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر نتيجة أو إنجازًا رقميًا”. كانت الإجابة قصيرة جدًا (24 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 25.29,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level varied more than usual (31.0 vs. 9.6 dB spread). The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يسأل عن احتياج العميل أو يفهم اعتراضه”, “يوضح القيمة مقابل السعر”. The answer was quite short (0 words). Compared with the candidate's other answers.",
+      "ar": "تغيّر مستوى الصوت أكثر من المعتاد (31.0 مقابل 9.6 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يسأل عن احتياج العميل أو يفهم اعتراضه”, “يوضح القيمة مقابل السعر”. كانت الإجابة قصيرة جدًا (0 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 109.04,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يصف صفقة محددة”, “يشرح الخطوات التي قام بها”, “يذكر النتيجة”. The answer was quite short (0 words).",
+      "ar": "لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف صفقة محددة”, “يشرح الخطوات التي قام بها”, “يذكر النتيجة”. كانت الإجابة قصيرة جدًا (0 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"عرّفنا بنفسك وبخبرتك في المبيعات.\", the expected points “يذكر نتيجة أو إنجازًا رقميًا” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"عرّفنا بنفسك وبخبرتك في المبيعات.\" لم تُغطَّ النقاط المتوقعة “يذكر نتيجة أو إنجازًا رقميًا”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      4.87
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"كيف تتعامل مع عميل يقول إن السعر مرتفع؟\", the expected points “يسأل عن احتياج العميل أو يفهم اعتراضه”, “يوضح القيمة مقابل السعر” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"كيف تتعامل مع عميل يقول إن السعر مرتفع؟\" لم تُغطَّ النقاط المتوقعة “يسأل عن احتياج العميل أو يفهم اعتراضه”, “يوضح القيمة مقابل السعر”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      25.29
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 1,
+     "text": {
+      "en": "Review the moment in \"كيف تتعامل مع عميل يقول إن السعر مرتفع؟\" where the candidate's response pattern changed (voice level variation).",
+      "ar": "راجع اللحظة في \"كيف تتعامل مع عميل يقول إن السعر مرتفع؟\" التي تغيّر فيها نمط استجابة المرشح (تغيّر مستوى الصوت)."
+     },
+     "times": [
+      25.29
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"حدثنا عن صفقة صعبة أغلقتها وكيف أغلقتها.\", the expected points “يصف صفقة محددة”, “يشرح الخطوات التي قام بها”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن صفقة صعبة أغلقتها وكيف أغلقتها.\" لم تُغطَّ النقاط المتوقعة “يصف صفقة محددة”, “يشرح الخطوات التي قام بها”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      109.04
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف تنظم متابعة العملاء المحتملين؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف تنظم متابعة العملاء المحتملين؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"ما هدفك المهني في السنوات الثلاث القادمة؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"ما هدفك المهني في السنوات الثلاث القادمة؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "No clear change across the interview.",
+     "ar": "لا يوجد تغيّر واضح على مدار المقابلة."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ }
+}

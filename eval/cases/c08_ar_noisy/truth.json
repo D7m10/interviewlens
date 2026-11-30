@@ -1,0 +1,110 @@
+{
+  "case_id": "c08_ar_noisy",
+  "lang": "ar",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "Arabic, complete answers but strong background noise (SNR about 8 dB).",
+  "source_file": "interview.mp4",
+  "duration_s": 87.69,
+  "noise_snr_db": 8,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "عرّفنا بنفسك وبخبرتك في الضيافة.",
+      "start_s": 1.0,
+      "end_s": 4.27,
+      "answer_start_s": 5.229,
+      "answer_end_s": 15.099,
+      "silence_before_s": 0.959,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟",
+      "start_s": 16.217,
+      "end_s": 21.077,
+      "answer_start_s": 21.988,
+      "answer_end_s": 36.438,
+      "silence_before_s": 0.91,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.",
+      "start_s": 37.799,
+      "end_s": 42.969,
+      "answer_start_s": 43.954,
+      "answer_end_s": 59.904,
+      "silence_before_s": 0.985,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": true,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "كيف تتعامل مع طابور طويل عند تسجيل الدخول؟",
+      "start_s": 61.101,
+      "end_s": 65.431,
+      "answer_start_s": 66.413,
+      "answer_end_s": 75.223,
+      "silence_before_s": 0.982,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "ما اللغات التي تتحدثها؟",
+      "start_s": 76.773,
+      "end_s": 79.103,
+      "answer_start_s": 79.992,
+      "answer_end_s": 86.692,
+      "silence_before_s": 0.889,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

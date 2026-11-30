@@ -1,0 +1,108 @@
+{
+  "voices": {
+    "interviewer": "David",
+    "candidate": "Zira"
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 1.0,
+      "end_s": 3.94,
+      "asks": "q1",
+      "text": "Please introduce yourself and your accounting background."
+    },
+    {
+      "turn": 1,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 4.722,
+      "end_s": 12.022,
+      "asks": null,
+      "text": "I graduated in accounting last year and did a six month internship at an audit firm. I used QuickBooks and Excel every day."
+    },
+    {
+      "turn": 2,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 13.611,
+      "end_s": 16.011,
+      "asks": "q2",
+      "text": "How do you make sure your work has no errors?"
+    },
+    {
+      "turn": 3,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 16.896,
+      "end_s": 18.036,
+      "asks": null,
+      "text": "I check it twice."
+    },
+    {
+      "turn": 4,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 19.564,
+      "end_s": 22.354,
+      "asks": "q3",
+      "text": "Tell us about a time you had to meet a tight deadline."
+    },
+    {
+      "turn": 5,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 23.002,
+      "end_s": 36.632,
+      "asks": null,
+      "text": "My favorite hobby is football, and I play with friends every Friday evening. I also follow the European leagues and I support a team from Spain. Sometimes we travel to watch a match together, which is always a lot of fun."
+    },
+    {
+      "turn": 6,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 38.186,
+      "end_s": 40.246,
+      "asks": "q4",
+      "text": "What did you learn during your internship?"
+    },
+    {
+      "turn": 7,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 40.925,
+      "end_s": 117.265,
+      "asks": null,
+      "text": "During my internship at the audit firm I learned a lot, both technical skills and how a professional team works. In the first month I mostly prepared bank reconciliations for small clients. I learned to match every transaction with the bank statement and to write a short note for each difference. After that, my supervisor asked me to help with the year end audit of a furniture company. I tested a sample of sixty purchase invoices, checking that each one had an approved purchase order and a delivery note. I found four invoices without a delivery note, and I learned how to document these findings in the working papers so the senior auditor could follow up with the client. I also learned to use Excel much better, for example pivot tables and lookup formulas, because we had to compare thousands of lines from the client's system. Another thing I learned was how to plan my day around deadlines, because the audit team had a fixed date to deliver the report. In the last two months I prepared draft notes for the financial statements, such as the fixed assets note and the receivables note, and my supervisor reviewed them with me line by line. Overall, the internship taught me how accounting standards are applied in real companies, not only in textbooks, and how important clear documentation is."
+    },
+    {
+      "turn": 8,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 118.433,
+      "end_s": 120.823,
+      "asks": "q5",
+      "text": "Why do you want to work in our finance team?"
+    },
+    {
+      "turn": 9,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 121.801,
+      "end_s": 131.161,
+      "asks": null,
+      "text": "I want to grow in a team where I can learn financial reporting. I read that your finance team closes the books in five days, and I want to learn how that works."
+    }
+  ]
+}

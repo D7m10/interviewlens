@@ -1,0 +1,116 @@
+{
+  "case_id": "c04_ar_short_long",
+  "lang": "ar",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "Arabic, one very short answer (q2) and one very long answer (q3).",
+  "source_file": "interview.mp4",
+  "duration_s": 178.96,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "عرّفنا بنفسك وبخبرتك في الموارد البشرية.",
+      "start_s": 1.0,
+      "end_s": 4.94,
+      "answer_start_s": 5.724,
+      "answer_end_s": 17.794,
+      "silence_before_s": 0.784,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "كيف تتعامل مع موظف جديد في أسبوعه الأول؟",
+      "start_s": 19.182,
+      "end_s": 23.262,
+      "answer_start_s": 23.961,
+      "answer_end_s": 26.471,
+      "silence_before_s": 0.699,
+      "answered": "partial",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "no",
+        "yes",
+        "no"
+      ],
+      "changes": [
+        "very_short"
+      ]
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.",
+      "start_s": 27.922,
+      "end_s": 32.612,
+      "answer_start_s": 33.434,
+      "answer_end_s": 140.294,
+      "silence_before_s": 0.822,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": true,
+      "points": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "changes": [
+        "very_long"
+      ]
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "كيف تحافظ على سرية بيانات الموظفين؟",
+      "start_s": 141.417,
+      "end_s": 145.227,
+      "answer_start_s": 145.986,
+      "answer_end_s": 161.956,
+      "silence_before_s": 0.759,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "ما الذي تتطلع إليه في هذه الوظيفة؟",
+      "start_s": 163.29,
+      "end_s": 166.5,
+      "answer_start_s": 167.465,
+      "answer_end_s": 177.955,
+      "silence_before_s": 0.966,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

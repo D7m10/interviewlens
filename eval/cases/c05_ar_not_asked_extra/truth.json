@@ -1,0 +1,105 @@
+{
+  "case_id": "c05_ar_not_asked_extra",
+  "lang": "ar",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "Arabic, entered question q4 is never asked; an extra unlisted question is asked after q2.",
+  "source_file": "interview.mp4",
+  "duration_s": 79.14,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "extra",
+    "q3",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "عرّفنا بنفسك وبخبرتك الإدارية.",
+      "start_s": 1.0,
+      "end_s": 4.21,
+      "answer_start_s": 5.086,
+      "answer_end_s": 17.496,
+      "silence_before_s": 0.876,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "كيف تنظم جدول مواعيد مدير مشغول؟",
+      "start_s": 18.822,
+      "end_s": 22.082,
+      "answer_start_s": 23.007,
+      "answer_end_s": 35.997,
+      "silence_before_s": 0.925,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "ما البرامج المكتبية التي تتقنها؟",
+      "start_s": 48.515,
+      "end_s": 51.425,
+      "answer_start_s": 52.176,
+      "answer_end_s": 62.376,
+      "silence_before_s": 0.751,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q4",
+      "asked": false
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "لماذا تركت عملك السابق؟",
+      "start_s": 63.917,
+      "end_s": 66.287,
+      "answer_start_s": 67.275,
+      "answer_end_s": 78.145,
+      "silence_before_s": 0.987,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": [
+    {
+      "text": "هل تستطيع العمل بدوام مسائي عند الحاجة؟",
+      "start_s": 37.317,
+      "end_s": 41.307,
+      "answer_start_s": 42.06,
+      "answer_end_s": 47.03,
+      "silence_before_s": 0.753
+    }
+  ]
+}

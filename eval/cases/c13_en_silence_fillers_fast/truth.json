@@ -1,0 +1,115 @@
+{
+  "case_id": "c13_en_silence_fillers_fast",
+  "lang": "en",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "English, a 3.5 s silence plus many fillers before/in answer 2, and a clearly faster answer 4.",
+  "source_file": "interview.mp4",
+  "duration_s": 74.05,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "Can you tell us about yourself and your call center experience?",
+      "start_s": 1.0,
+      "end_s": 4.46,
+      "answer_start_s": 5.204,
+      "answer_end_s": 12.894,
+      "silence_before_s": 0.744,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "Tell us about a call you found difficult and how you handled it.",
+      "start_s": 14.272,
+      "end_s": 17.402,
+      "answer_start_s": 20.902,
+      "answer_end_s": 37.562,
+      "silence_before_s": 3.5,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": true,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": [
+        "long_silence",
+        "fillers"
+      ]
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "How do you meet call time targets without rushing customers?",
+      "start_s": 38.724,
+      "end_s": 42.004,
+      "answer_start_s": 42.706,
+      "answer_end_s": 50.316,
+      "silence_before_s": 0.702,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "What do you do when you do not know the answer to a question?",
+      "start_s": 51.462,
+      "end_s": 54.431,
+      "answer_start_s": 55.383,
+      "answer_end_s": 61.033,
+      "silence_before_s": 0.952,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": [
+        "fast_speech"
+      ]
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "Why do you want to join our support team?",
+      "start_s": 62.439,
+      "end_s": 64.599,
+      "answer_start_s": 65.446,
+      "answer_end_s": 73.046,
+      "silence_before_s": 0.847,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

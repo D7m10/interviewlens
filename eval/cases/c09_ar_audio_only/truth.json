@@ -1,0 +1,92 @@
+{
+  "case_id": "c09_ar_audio_only",
+  "lang": "ar",
+  "format": "wav",
+  "expect_error": false,
+  "description": "Arabic, audio-only recording (WAV, no video track).",
+  "source_file": "interview.wav",
+  "duration_s": 74.57,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "عرّفنا بنفسك وبخبرتك في التدريب.",
+      "start_s": 1.0,
+      "end_s": 4.29,
+      "answer_start_s": 5.159,
+      "answer_end_s": 15.249,
+      "silence_before_s": 0.869,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "كيف تتأكد أن المتدربين استفادوا من الدورة؟",
+      "start_s": 16.701,
+      "end_s": 20.471,
+      "answer_start_s": 21.097,
+      "answer_end_s": 34.417,
+      "silence_before_s": 0.626,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "حدثنا عن متدرب كان يواجه صعوبة، وكيف ساعدته.",
+      "start_s": 35.735,
+      "end_s": 41.195,
+      "answer_start_s": 41.95,
+      "answer_end_s": 57.9,
+      "silence_before_s": 0.754,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": true,
+      "points": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "ما الأدوات التي تستخدمها في التدريب عن بعد؟",
+      "start_s": 59.155,
+      "end_s": 62.885,
+      "answer_start_s": 63.75,
+      "answer_end_s": 73.57,
+      "silence_before_s": 0.865,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

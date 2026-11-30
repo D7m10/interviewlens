@@ -1,0 +1,584 @@
+{
+ "llm": {
+  "job_id": "58c84c69e57d4f87ad3e4bc039cbf8fb",
+  "elapsed_s": 76.23,
+  "stages": {
+   "extracting_audio": 0.22,
+   "transcribing": 47.49,
+   "segmenting": 4.62,
+   "audio_analysis": 1.03,
+   "video_analysis": 20.83,
+   "answer_analysis": 2.01,
+   "change_detection": 0.04,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "gemini",
+   "has_video": true,
+   "duration_s": 99.4,
+   "language": "ar",
+   "warnings": [
+    "not_detected"
+   ],
+   "warning_texts": [
+    {
+     "en": "2 entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 2 من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 2
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟",
+     "spoken_text": "ماذا تفعل إذا وصل ضيب ولم تجد حجزه في النظام؟",
+     "q_start": 16.06,
+     "q_end": 21.66,
+     "a_start": 21.94,
+     "a_end": 26.98,
+     "answered": "partial",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "ذكر المرشح أنه سيطلب رقم التأكيد ويبحث في النظام باستخدام الاسم ورقم الهاتف.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر التحقق من بيانات الحجز",
+       "status": "covered",
+       "time_s": 21.94
+      },
+      {
+       "point": "يذكر تقديم حل بديل للضيف",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.34,
+      "speech_rate_wpm": 107.1,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 5.04,
+      "word_count": 9
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.",
+     "spoken_text": "وإذا لم أجد الحجر، أعرض عليه غرفة متاحة بنسر السعري، ثم اتبعوا مع قسم تجوزات لمعرفة السبب حدثنا عن موقف الساعدة فيه ضيفاً في طلب غير معتاد مرات طلب ضيف سعفة عيد ميلاد لزوجاته في منصة في الليل اصطلت بمخبز يعمل على مدار السعري ورتبت السوطيل إلى غرفة وفي الصباحة تضيب رسالة شكراً من إضارة كيف تتعامل مع طبور طويل عند تسجيل الدفون أطلب من ذنيل فتش جهاز الفين وأجهز بطاقات الغرفية للتوزات المؤكدة المتبقى حتى يكون تسجيل أفراع",
+     "q_start": 26.98,
+     "q_end": 75.14,
+     "a_start": 75.19,
+     "a_end": 76.58,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "fragmented",
+     "summary": "لم يقدم المرشح إجابة على السؤال.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يصف موقفًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_mean_db": "lower",
+      "loudness_var": "lower"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 1.44,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "ما اللغات التي تتحدثها؟",
+     "spoken_text": "ما لغات التي تتحتها",
+     "q_start": 76.63,
+     "q_end": 78.93,
+     "a_start": 79.94,
+     "a_end": 86.34,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "ذكر المرشح تحدثه العربية والإنجليزية بطلاقة، وأشار إلى امتلاكه مستوى متوسط في الفرنسية.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر اللغات",
+       "status": "covered",
+       "time_s": 79.94
+      },
+      {
+       "point": "يذكر مستوى الإتقان",
+       "status": "covered",
+       "time_s": 79.94
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.07,
+      "speech_rate_wpm": 84.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 6.4,
+      "word_count": 9
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 21.94,
+     "content_flags": [
+      "answered_partial",
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer addressed the question only partially. The answer did not include a specific example of a real situation. Expected points not covered: “يذكر تقديم حل بديل للضيف”. The answer was quite short (9 words).",
+      "ar": "تناولت الإجابة السؤال بشكل جزئي. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يذكر تقديم حل بديل للضيف”. كانت الإجابة قصيرة جدًا (9 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 75.14,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short",
+      "fragmented"
+     ],
+     "metrics": [
+      "loudness_mean_db",
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level was quieter than in the candidate's other answers (-27.0 vs. -21.6 dB). Voice level was more even than usual (0.6 vs. 3.5 dB spread). The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يصف موقفًا محددًا”, “يذكر النتيجة”. The answer was quite short (0 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with the candidate's other answers.",
+      "ar": "كان مستوى الصوت أخفض من إجابات المرشح الأخرى (-27.0 مقابل -21.6 ديسيبل). كان مستوى الصوت أكثر ثباتًا من المعتاد (0.6 مقابل 3.5 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف موقفًا محددًا”, “يذكر النتيجة”. كانت الإجابة قصيرة جدًا (0 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟\", the expected points “يذكر تقديم حل بديل للضيف” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟\" لم تُغطَّ النقاط المتوقعة “يذكر تقديم حل بديل للضيف”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      21.94
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\", the expected points “يصف موقفًا محددًا”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\" لم تُغطَّ النقاط المتوقعة “يصف موقفًا محددًا”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      75.14
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 1,
+     "text": {
+      "en": "Review the moment in \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\" where the candidate's response pattern changed (voice level, voice level variation).",
+      "ar": "راجع اللحظة في \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\" التي تغيّر فيها نمط استجابة المرشح (مستوى الصوت، تغيّر مستوى الصوت)."
+     },
+     "times": [
+      75.14,
+      75.14
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"عرّفنا بنفسك وبخبرتك في الضيافة.\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"عرّفنا بنفسك وبخبرتك في الضيافة.\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف تتعامل مع طابور طويل عند تسجيل الدخول؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف تتعامل مع طابور طويل عند تسجيل الدخول؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate: 107 in the first third vs. 84 in the last third.",
+     "ar": "معدل الكلام: 107 في الثلث الأول مقابل 84 في الثلث الأخير."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ },
+ "offline": {
+  "job_id": "58c84c69e57d4f87ad3e4bc039cbf8fb",
+  "elapsed_s": 5.15,
+  "stages": {},
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 99.4,
+   "language": "ar",
+   "warnings": [
+    "not_detected",
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "2 entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 2 من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    },
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 2
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟",
+     "spoken_text": "ماذا تفعل إذا وصل ضيب ولم تجد حجزه في النظام؟",
+     "q_start": 16.06,
+     "q_end": 21.66,
+     "a_start": 21.94,
+     "a_end": 26.98,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "تطلب منه رقم تأكيد وأبحث بالثمت وثريف ورقم هاتف.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر التحقق من بيانات الحجز",
+       "status": "partial",
+       "time_s": 21.94
+      },
+      {
+       "point": "يذكر تقديم حل بديل للضيف",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.34,
+      "speech_rate_wpm": 107.1,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 5.04,
+      "word_count": 9
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.",
+     "spoken_text": "وإذا لم أجد الحجر، أعرض عليه غرفة متاحة بنسر السعري، ثم اتبعوا مع قسم تجوزات لمعرفة السبب حدثنا عن موقف الساعدة فيه ضيفاً في طلب غير معتاد مرات طلب ضيف سعفة عيد ميلاد لزوجاته في منصة في الليل اصطلت بمخبز يعمل على مدار السعري ورتبت السوطيل إلى غرفة وفي الصباحة تضيب رسالة شكراً من إضارة كيف تتعامل مع طبور طويل عند تسجيل الدفون أطلب من ذنيل فتش جهاز الفين وأجهز بطاقات الغرفية للتوزات المؤكدة المتبقى حتى يكون تسجيل أفراع",
+     "q_start": 26.98,
+     "q_end": 75.14,
+     "a_start": 75.19,
+     "a_end": 76.58,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف موقفًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_mean_db": "lower",
+      "loudness_var": "lower"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 1.44,
+      "word_count": 0
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "ما اللغات التي تتحدثها؟",
+     "spoken_text": "ما لغات التي تتحتها",
+     "q_start": 76.63,
+     "q_end": 78.93,
+     "a_start": 79.94,
+     "a_end": 86.34,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "اتحدثوا العربية والانجليزية لفلاقة ولدي مستوان متوسط في الفرمسي.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر اللغات",
+       "status": "covered",
+       "time_s": 79.94
+      },
+      {
+       "point": "يذكر مستوى الإتقان",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.07,
+      "speech_rate_wpm": 84.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 6.4,
+      "word_count": 9
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 21.94,
+     "content_flags": [
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. Expected points not covered: “يذكر تقديم حل بديل للضيف”. The answer was quite short (9 words).",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يذكر تقديم حل بديل للضيف”. كانت الإجابة قصيرة جدًا (9 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 75.14,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "loudness_mean_db",
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level was quieter than in the candidate's other answers (-27.0 vs. -21.6 dB). Voice level was more even than usual (0.6 vs. 3.5 dB spread). The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يصف موقفًا محددًا”, “يذكر النتيجة”. The answer was quite short (0 words). Compared with the candidate's other answers.",
+      "ar": "كان مستوى الصوت أخفض من إجابات المرشح الأخرى (-27.0 مقابل -21.6 ديسيبل). كان مستوى الصوت أكثر ثباتًا من المعتاد (0.6 مقابل 3.5 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف موقفًا محددًا”, “يذكر النتيجة”. كانت الإجابة قصيرة جدًا (0 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 79.94,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر مستوى الإتقان”. The answer was quite short (9 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر مستوى الإتقان”. كانت الإجابة قصيرة جدًا (9 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟\", the expected points “يذكر تقديم حل بديل للضيف” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟\" لم تُغطَّ النقاط المتوقعة “يذكر تقديم حل بديل للضيف”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      21.94
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\", the expected points “يصف موقفًا محددًا”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\" لم تُغطَّ النقاط المتوقعة “يصف موقفًا محددًا”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      75.14
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 1,
+     "text": {
+      "en": "Review the moment in \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\" where the candidate's response pattern changed (voice level, voice level variation).",
+      "ar": "راجع اللحظة في \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\" التي تغيّر فيها نمط استجابة المرشح (مستوى الصوت، تغيّر مستوى الصوت)."
+     },
+     "times": [
+      75.14,
+      75.14
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"ما اللغات التي تتحدثها؟\", the expected points “يذكر مستوى الإتقان” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"ما اللغات التي تتحدثها؟\" لم تُغطَّ النقاط المتوقعة “يذكر مستوى الإتقان”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      79.94
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"عرّفنا بنفسك وبخبرتك في الضيافة.\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"عرّفنا بنفسك وبخبرتك في الضيافة.\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف تتعامل مع طابور طويل عند تسجيل الدخول؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف تتعامل مع طابور طويل عند تسجيل الدخول؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate: 107 in the first third vs. 84 in the last third.",
+     "ar": "معدل الكلام: 107 في الثلث الأول مقابل 84 في الثلث الأخير."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "job_title": "Office Administrator",
+  "language": "en",
+  "candidate_label": "Fictional candidate (synthetic)",
+  "criteria": "Organization and reliability.",
+  "consent": true,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Can you introduce yourself and your office experience?",
+      "type": "personal",
+      "expected_points": [
+        "Mentions office or administrative experience",
+        "Mentions specific tasks"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How do you organize shared files for a team?",
+      "type": "technical",
+      "expected_points": [
+        "Mentions a folder structure or naming rule",
+        "Mentions access rights"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "Tell us about a time you solved a scheduling problem.",
+      "type": "behavioral",
+      "expected_points": [
+        "Describes a specific situation",
+        "States the result"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "Why do you want this job?",
+      "type": "personal",
+      "expected_points": [
+        "Connects motivation to the role",
+        "Mentions something specific about the company"
+      ]
+    }
+  ]
+}

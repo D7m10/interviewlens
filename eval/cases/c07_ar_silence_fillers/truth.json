@@ -1,0 +1,113 @@
+{
+  "case_id": "c07_ar_silence_fillers",
+  "lang": "ar",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "Arabic, an intentional 3.5 s silence before answer 3 plus many filler words in that answer.",
+  "source_file": "interview.mp4",
+  "duration_s": 103.28,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "عرّفنا بنفسك وبخبرتك في التسويق.",
+      "start_s": 1.0,
+      "end_s": 4.31,
+      "answer_start_s": 5.294,
+      "answer_end_s": 18.174,
+      "silence_before_s": 0.984,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "كيف تقيس نجاح حملة تسويقية؟",
+      "start_s": 19.295,
+      "end_s": 22.665,
+      "answer_start_s": 23.296,
+      "answer_end_s": 35.786,
+      "silence_before_s": 0.632,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "حدثنا عن حملة لم تحقق النتائج المتوقعة، وماذا تعلمت منها.",
+      "start_s": 37.289,
+      "end_s": 43.609,
+      "answer_start_s": 47.109,
+      "answer_end_s": 67.379,
+      "silence_before_s": 3.5,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": true,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": [
+        "long_silence",
+        "fillers"
+      ]
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "كيف تتعاون مع فريق التصميم؟",
+      "start_s": 68.575,
+      "end_s": 71.385,
+      "answer_start_s": 72.233,
+      "answer_end_s": 85.583,
+      "silence_before_s": 0.848,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "لماذا اخترت التسويق مجالًا مهنيًا؟",
+      "start_s": 86.72,
+      "end_s": 89.86,
+      "answer_start_s": 90.708,
+      "answer_end_s": 102.278,
+      "silence_before_s": 0.848,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

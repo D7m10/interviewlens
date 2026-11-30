@@ -1,0 +1,796 @@
+{
+ "llm": {
+  "job_id": "6aca1fbaf999485ba0123e3f74e50744",
+  "elapsed_s": 89.68,
+  "stages": {
+   "extracting_audio": 0.24,
+   "transcribing": 36.12,
+   "segmenting": 7.94,
+   "audio_analysis": 1.69,
+   "video_analysis": 38.09,
+   "answer_analysis": 5.46,
+   "change_detection": 0.12,
+   "done": 0.01
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "gemini",
+  "report": {
+   "analysis_source": "gemini",
+   "has_video": true,
+   "duration_s": 87.0,
+   "language": "en",
+   "warnings": [],
+   "warning_texts": [],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "Please introduce yourself and your project experience.",
+     "spoken_text": "Please introduce yourself and your project experience.",
+     "q_start": 0.69,
+     "q_end": 3.75,
+     "a_start": 4.49,
+     "a_end": 13.81,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate states they have two years of experience as a project coordinator in construction. They specify supporting three site managers on residential projects of approximately fifty apartments.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "Mentions project coordination experience",
+       "status": "covered",
+       "time_s": 4.49
+      },
+      {
+       "point": "Mentions the size or type of projects",
+       "status": "covered",
+       "time_s": 9.15
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.95,
+      "speech_rate_wpm": 167.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 9.32,
+      "word_count": 26
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "How do you keep stakeholders up to date?",
+     "spoken_text": "How do you keep stakeholders up to date?",
+     "q_start": 15.18,
+     "q_end": 17.24,
+     "a_start": 18.17,
+     "a_end": 29.25,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate describes sending weekly email updates and using a shared Trello board for stakeholder communication.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "Mentions regular status updates",
+       "status": "covered",
+       "time_s": 18.17
+      },
+      {
+       "point": "Mentions a shared tracking tool",
+       "status": "covered",
+       "time_s": 23.85
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.96,
+      "speech_rate_wpm": 189.5,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 11.08,
+      "word_count": 35
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "Tell us about a time a project was delayed and what you did.",
+     "spoken_text": "Tell us about a time a project was delayed and what you did.",
+     "q_start": 29.25,
+     "q_end": 33.57,
+     "a_start": 34.42,
+     "a_end": 46.1,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "fragmented",
+     "summary": "The candidate discusses the importance of communication and keeping plans updated in general terms without providing a specific example of a delayed project.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "Describes a specific situation",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Explains the actions taken",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "States the result",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.93,
+      "speech_rate_wpm": 164.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 11.68,
+      "word_count": 32
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "How do you handle several deadlines at the same time?",
+     "spoken_text": "How do you handle several deadlines at the same time?",
+     "q_start": 47.82,
+     "q_end": 50.52,
+     "a_start": 51.12,
+     "a_end": 62.02,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate explains prioritizing tasks based on impact and breaking down large deliverables into smaller, dated tasks.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "Mentions prioritizing by urgency or impact",
+       "status": "covered",
+       "time_s": 51.12
+      },
+      {
+       "point": "Mentions breaking work into smaller tasks",
+       "status": "covered",
+       "time_s": 55.52
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.68,
+      "speech_rate_wpm": 198.2,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 10.9,
+      "word_count": 36
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "Which project management tools do you use?",
+     "spoken_text": "Which project management tools do you use?",
+     "q_start": 63.42,
+     "q_end": 65.84,
+     "a_start": 66.71,
+     "a_end": 74.19,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate identifies Trello and Microsoft Project as their tools, explaining their use for master scheduling and daily task management.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "Names specific tools",
+       "status": "covered",
+       "time_s": 66.71
+      },
+      {
+       "point": "Explains how they use them",
+       "status": "covered",
+       "time_s": 69.69
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.96,
+      "speech_rate_wpm": 168.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 7.48,
+      "word_count": 21
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 1,
+     "timestamp_s": 18.17,
+     "content_flags": [
+      "no_example"
+     ],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (190 vs. 168 words/min). The answer did not include a specific example of a real situation. Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (190 مقابل 168 كلمة/دقيقة). لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 34.42,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short",
+      "fragmented"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “Describes a specific situation”, “Explains the actions taken”, “States the result”. The answer was quite short (32 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow).",
+      "ar": "لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “Describes a specific situation”, “Explains the actions taken”, “States the result”. كانت الإجابة قصيرة جدًا (32 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل)."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 51.12,
+     "content_flags": [
+      "no_example"
+     ],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (198 vs. 168 words/min). The answer did not include a specific example of a real situation. Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (198 مقابل 168 كلمة/دقيقة). لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "no_example",
+     "question_index": 1,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"How do you keep stakeholders up to date?\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"How do you keep stakeholders up to date?\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      18.17
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 1,
+     "text": {
+      "en": "Review the moment in \"How do you keep stakeholders up to date?\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"How do you keep stakeholders up to date?\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      18.17
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"Tell us about a time a project was delayed and what you did.\", the expected points “Describes a specific situation”, “Explains the actions taken”, “States the result” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Tell us about a time a project was delayed and what you did.\" لم تُغطَّ النقاط المتوقعة “Describes a specific situation”, “Explains the actions taken”, “States the result”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      34.42
+     ]
+    },
+    {
+     "key": "no_example",
+     "question_index": 3,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"How do you handle several deadlines at the same time?\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"How do you handle several deadlines at the same time?\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      51.12
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 3,
+     "text": {
+      "en": "Review the moment in \"How do you handle several deadlines at the same time?\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"How do you handle several deadlines at the same time?\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      51.12
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "No clear change across the interview.",
+     "ar": "لا يوجد تغيّر واضح على مدار المقابلة."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ },
+ "offline": {
+  "job_id": "6aca1fbaf999485ba0123e3f74e50744",
+  "elapsed_s": 4.28,
+  "stages": {},
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 87.0,
+   "language": "en",
+   "warnings": [
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "Please introduce yourself and your project experience.",
+     "spoken_text": "Please introduce yourself and your project experience.",
+     "q_start": 0.69,
+     "q_end": 3.75,
+     "a_start": 4.49,
+     "a_end": 13.81,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "I have been a project coordinator for two years at a construction company. I support three site managers on residential projects of around fifty apartments each.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions project coordination experience",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Mentions the size or type of projects",
+       "status": "partial",
+       "time_s": 4.49
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.95,
+      "speech_rate_wpm": 167.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 9.32,
+      "word_count": 26
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "How do you keep stakeholders up to date?",
+     "spoken_text": "How do you keep stakeholders up to date?",
+     "q_start": 15.18,
+     "q_end": 17.24,
+     "a_start": 18.17,
+     "a_end": 29.25,
+     "answered": "partial",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "Every Monday I send a short email with what was done, what is next, and any risks. Everybody can also open our shared board in Trello, so nobody has to ask me where things stand.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions regular status updates",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Mentions a shared tracking tool",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.96,
+      "speech_rate_wpm": 189.5,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 11.08,
+      "word_count": 35
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "Tell us about a time a project was delayed and what you did.",
+     "spoken_text": "Tell us about a time a project was delayed and what you did.",
+     "q_start": 29.25,
+     "q_end": 33.57,
+     "a_start": 34.42,
+     "a_end": 46.1,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "Delays happen in every project, so I think communication is the most important thing. A coordinator should always keep the plan updated and tell people early.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Describes a specific situation",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Explains the actions taken",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "States the result",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.93,
+      "speech_rate_wpm": 164.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 11.68,
+      "word_count": 32
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "How do you handle several deadlines at the same time?",
+     "spoken_text": "How do you handle several deadlines at the same time?",
+     "q_start": 47.82,
+     "q_end": 50.52,
+     "a_start": 51.12,
+     "a_end": 62.02,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "I look at which deadline affects the most people if it slips, and I start there. Big deliverables I split into small pieces with their own dates, so I can see early if something is late.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions prioritizing by urgency or impact",
+       "status": "partial",
+       "time_s": 51.12
+      },
+      {
+       "point": "Mentions breaking work into smaller tasks",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.68,
+      "speech_rate_wpm": 198.2,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 10.9,
+      "word_count": 36
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "Which project management tools do you use?",
+     "spoken_text": "Which project management tools do you use?",
+     "q_start": 63.42,
+     "q_end": 65.84,
+     "a_start": 66.71,
+     "a_end": 74.19,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "Mostly Trello and Microsoft Project. I use Project for the master schedule and Trello for daily tasks with the site teams.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Names specific tools",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Explains how they use them",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.96,
+      "speech_rate_wpm": 168.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 7.48,
+      "word_count": 21
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 4.49,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “Mentions project coordination experience”. The answer was quite short (26 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “Mentions project coordination experience”. كانت الإجابة قصيرة جدًا (26 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 18.17,
+     "content_flags": [
+      "answered_partial",
+      "no_example",
+      "points_missing"
+     ],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (190 vs. 168 words/min). The answer addressed the question only partially. The answer did not include a specific example of a real situation. Expected points not covered: “Mentions regular status updates”, “Mentions a shared tracking tool”. Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (190 مقابل 168 كلمة/دقيقة). تناولت الإجابة السؤال بشكل جزئي. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “Mentions regular status updates”, “Mentions a shared tracking tool”. مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 34.42,
+     "content_flags": [
+      "no_example",
+      "points_missing"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. Expected points not covered: “Describes a specific situation”, “Explains the actions taken”, “States the result”.",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “Describes a specific situation”, “Explains the actions taken”, “States the result”."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 51.12,
+     "content_flags": [
+      "no_example",
+      "points_missing"
+     ],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (198 vs. 168 words/min). The answer did not include a specific example of a real situation. Expected points not covered: “Mentions breaking work into smaller tasks”. Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (198 مقابل 168 كلمة/دقيقة). لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “Mentions breaking work into smaller tasks”. مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 66.71,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “Names specific tools”, “Explains how they use them”. The answer was quite short (21 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “Names specific tools”, “Explains how they use them”. كانت الإجابة قصيرة جدًا (21 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"Please introduce yourself and your project experience.\", the expected points “Mentions project coordination experience” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Please introduce yourself and your project experience.\" لم تُغطَّ النقاط المتوقعة “Mentions project coordination experience”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      4.49
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"How do you keep stakeholders up to date?\", the expected points “Mentions regular status updates”, “Mentions a shared tracking tool” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"How do you keep stakeholders up to date?\" لم تُغطَّ النقاط المتوقعة “Mentions regular status updates”, “Mentions a shared tracking tool”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      18.17
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 1,
+     "text": {
+      "en": "Review the moment in \"How do you keep stakeholders up to date?\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"How do you keep stakeholders up to date?\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      18.17
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"Tell us about a time a project was delayed and what you did.\", the expected points “Describes a specific situation”, “Explains the actions taken”, “States the result” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Tell us about a time a project was delayed and what you did.\" لم تُغطَّ النقاط المتوقعة “Describes a specific situation”, “Explains the actions taken”, “States the result”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      34.42
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 3,
+     "text": {
+      "en": "For \"How do you handle several deadlines at the same time?\", the expected points “Mentions breaking work into smaller tasks” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"How do you handle several deadlines at the same time?\" لم تُغطَّ النقاط المتوقعة “Mentions breaking work into smaller tasks”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      51.12
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 3,
+     "text": {
+      "en": "Review the moment in \"How do you handle several deadlines at the same time?\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"How do you handle several deadlines at the same time?\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      51.12
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 4,
+     "text": {
+      "en": "For \"Which project management tools do you use?\", the expected points “Names specific tools”, “Explains how they use them” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Which project management tools do you use?\" لم تُغطَّ النقاط المتوقعة “Names specific tools”, “Explains how they use them”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      66.71
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Answer organization (0–2) tended to decrease as the interview progressed (from 2.0 to 1.0, Spearman ρ = -0.71).",
+     "ar": "اتجه تنظيم الإجابة (0–2) إلى الانخفاض مع تقدّم المقابلة (من 2.0 إلى 1.0، ρ = -0.71)."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ }
+}

@@ -1,0 +1,592 @@
+{
+ "llm": {
+  "job_id": "a99fdcfa1f57401c8151c18617a1f2b6",
+  "elapsed_s": 209.69,
+  "stages": {
+   "extracting_audio": 0.44,
+   "transcribing": 89.92,
+   "segmenting": 16.45,
+   "audio_analysis": 1.87,
+   "video_analysis": 55.44,
+   "answer_analysis": 45.49,
+   "change_detection": 0.07,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "gemini",
+  "report": {
+   "analysis_source": "gemini",
+   "has_video": true,
+   "duration_s": 190.2,
+   "language": "ar",
+   "warnings": [
+    "not_detected"
+   ],
+   "warning_texts": [
+    {
+     "en": "2 entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 2 من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "not_detected",
+     "segment_index": null
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في الموارد البشرية.",
+     "spoken_text": "عرفنا بنفسك وبخبراتك في الموارد البشرية.",
+     "q_start": 0.69,
+     "q_end": 4.83,
+     "a_start": 5.67,
+     "a_end": 18.01,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "The candidate stated they worked for two years in a private hospital's HR department. They mentioned coordinating interviews, preparing contracts, and tracking leave files.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر خبرة في الموارد البشرية",
+       "status": "covered",
+       "time_s": 5.67
+      },
+      {
+       "point": "يذكر مهام محددة قام بها",
+       "status": "covered",
+       "time_s": 10.75
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.87,
+      "speech_rate_wpm": 92.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 12.34,
+      "word_count": 19
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تتعامل مع موظف جديد في أسبوعه الأول؟",
+     "spoken_text": "كيف تتعامل مع موظف جديد في أسبوعه الأول؟",
+     "q_start": 19.21,
+     "q_end": 23.93,
+     "a_start": 23.93,
+     "a_end": 26.31,
+     "answered": "partial",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "The candidate mentioned welcoming the new employee and introducing them to the team.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يذكر برنامجًا تعريفيًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر تعريفه بالفريق",
+       "status": "covered",
+       "time_s": 23.93
+      },
+      {
+       "point": "يذكر المتابعة معه",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.07,
+      "speech_rate_wpm": 126.1,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 2.38,
+      "word_count": 5
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.",
+     "spoken_text": "حدثنا عن مشروع في الموارد البشرية كنت مسئولا عنه في السنة الماضية كل فت بمشروع لتحويل طلبات الإجزات من الورق إلى نظام الإلكتروني في البداية كانت الطلبات تكتب على نماذجة ورقية وتنتقل بين المدير المباشر وقسم الموارد البشرية وقسم الرواتبي وكانت تضيع أحيانا أو تتأخر أسبوعا كاملا بدأت بجمع النماذج الحالية وجلست مع ثلاثة مديرين ومع قسم الرواتب لأفهم الخطوات التي يمر بها كل طلب بعد ذلك كتبت قائمة بالمتطلبات مثل أن يرى الموظف رصيد إجازاته وأن يصل الطلب إلى المدير برسالة وأن ينتقلت القائيا إلى الرواتب بعد الموافقة عملت مع فريق تقنية المعلومات على إعداد النموذج في النظام الموجود عندنا بدلا من شراء برنامج جديد وهذا وفر على المستشفى تكلفة كبيرة ثم جربنا النظام لمدة شهر في قسم واحد هو قسم الأشعة وجمعت ملاحظات الموظفين وعد لنا بعض الحقول التي كانت غير واضحة بعد تجربة نشرنا النظام في كل الأقسامي وجهزت دليلاً مصوراً قصيراً وقدمت ثلاث ويرش تدريبية للمشرفينة كنت أنا المسؤولة عن متابعة الخطة الزمنية وعن تواصل مع الأقسامي وعن تدريبي وبعد ثلاثة أشهر من التشغيل إن خفض متوسط وقت الموافقة على الإجازة من ستة أيام إلى يوم واحد وتوقفت الشكاوة من ضيع الطلبات تقريبا وأصبح قسم الروات باستلم البيانات جاهزة دون إدخال يدوي كيف تحافظ على سرية بيانات الموظفين أحفظ الملفات في النظام الإلكتروني لا يدخله إلا موظفه القسم بكلمة مرور ولا أرسل أي بيانات لموظف إلا إذا كان مديره المباشر أو قسم الرواتب ويحتاجها فعلا لعمله ما الذي تتطلع إليه في هذه الوضيثة أتطلع إلى أن أتعلم إدارة ملفات التوظيف بالكامل من نشر الإعلان حتى توقيع العقد لأن هذا جزء أساسي من الوظيفة عندكم.",
+     "q_start": 27.11,
+     "q_end": 177.79,
+     "a_start": 177.84,
+     "a_end": 178.29,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "fragmented",
+     "summary": "The candidate did not provide an answer to the question.",
+     "summary_source": "gemini",
+     "points": [
+      {
+       "point": "يصف مشروعًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يوضح دوره في المشروع",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_mean_db": "lower"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.5,
+      "word_count": 0
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 1,
+     "timestamp_s": 23.93,
+     "content_flags": [
+      "answered_partial",
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer addressed the question only partially. The answer did not include a specific example of a real situation. Expected points not covered: “يذكر برنامجًا تعريفيًا”, “يذكر المتابعة معه”. The answer was quite short (5 words).",
+      "ar": "تناولت الإجابة السؤال بشكل جزئي. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يذكر برنامجًا تعريفيًا”, “يذكر المتابعة معه”. كانت الإجابة قصيرة جدًا (5 كلمة)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 177.79,
+     "content_flags": [
+      "answered_no",
+      "no_example",
+      "points_missing",
+      "too_short",
+      "fragmented"
+     ],
+     "metrics": [
+      "loudness_mean_db"
+     ],
+     "text": {
+      "en": "Voice level was quieter than in the candidate's other answers (-48.8 vs. -25.9 dB). The answer did not appear to address the question directly. The answer did not include a specific example of a real situation. Expected points not covered: “يصف مشروعًا محددًا”, “يوضح دوره في المشروع”, “يذكر النتيجة”. The answer was quite short (0 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with the candidate's other answers.",
+      "ar": "كان مستوى الصوت أخفض من إجابات المرشح الأخرى (-48.8 مقابل -25.9 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف مشروعًا محددًا”, “يوضح دوره في المشروع”, “يذكر النتيجة”. كانت الإجابة قصيرة جدًا (0 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"كيف تتعامل مع موظف جديد في أسبوعه الأول؟\", the expected points “يذكر برنامجًا تعريفيًا”, “يذكر المتابعة معه” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"كيف تتعامل مع موظف جديد في أسبوعه الأول؟\" لم تُغطَّ النقاط المتوقعة “يذكر برنامجًا تعريفيًا”, “يذكر المتابعة معه”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      23.93
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\", the expected points “يصف مشروعًا محددًا”, “يوضح دوره في المشروع”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\" لم تُغطَّ النقاط المتوقعة “يصف مشروعًا محددًا”, “يوضح دوره في المشروع”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      177.79
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\" where the candidate's response pattern changed (voice level).",
+      "ar": "راجع اللحظة في \"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\" التي تغيّر فيها نمط استجابة المرشح (مستوى الصوت)."
+     },
+     "times": [
+      177.79
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف تحافظ على سرية بيانات الموظفين؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف تحافظ على سرية بيانات الموظفين؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"ما الذي تتطلع إليه في هذه الوظيفة؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"ما الذي تتطلع إليه في هذه الوظيفة؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Answer organization (0–2): 2.0 in the first third vs. 0.0 in the last third.",
+     "ar": "تنظيم الإجابة (0–2): 2.0 في الثلث الأول مقابل 0.0 في الثلث الأخير."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ },
+ "offline": {
+  "job_id": "a99fdcfa1f57401c8151c18617a1f2b6",
+  "elapsed_s": 4.88,
+  "stages": {},
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 190.2,
+   "language": "ar",
+   "warnings": [
+    "not_detected",
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "2 entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 2 من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    },
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q5",
+     "status": "not_detected",
+     "segment_index": null
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في الموارد البشرية.",
+     "spoken_text": "عرفنا بنفسك وبخبراتك في الموارد البشرية.",
+     "q_start": 0.69,
+     "q_end": 4.83,
+     "a_start": 5.67,
+     "a_end": 18.01,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "عملت سنتين في قسم الموارد البشرية في مستشفى خاص. كنت انسق المقابلات وأجهز عقود الموظفين الجددي وأتابع ملفات الإجزاتي.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خبرة في الموارد البشرية",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر مهام محددة قام بها",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.87,
+      "speech_rate_wpm": 92.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 12.34,
+      "word_count": 19
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تتعامل مع موظف جديد في أسبوعه الأول؟",
+     "spoken_text": "كيف تتعامل مع موظف جديد في أسبوعه الأول؟",
+     "q_start": 19.21,
+     "q_end": 23.93,
+     "a_start": 23.93,
+     "a_end": 26.31,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أرحب به وأعرفه على الفريق.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر برنامجًا تعريفيًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر تعريفه بالفريق",
+       "status": "covered",
+       "time_s": 23.93
+      },
+      {
+       "point": "يذكر المتابعة معه",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.07,
+      "speech_rate_wpm": 126.1,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 2.38,
+      "word_count": 5
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "كيف تحافظ على سرية بيانات الموظفين؟",
+     "spoken_text": "حدثنا عن مشروع في الموارد البشرية كنت مسئولا عنه في السنة الماضية كل فت بمشروع لتحويل طلبات الإجزات من الورق إلى نظام الإلكتروني في البداية كانت الطلبات تكتب على نماذجة ورقية وتنتقل بين المدير المباشر وقسم الموارد البشرية وقسم الرواتبي وكانت تضيع أحيانا أو تتأخر أسبوعا كاملا بدأت بجمع النماذج الحالية وجلست مع ثلاثة مديرين ومع قسم الرواتب لأفهم الخطوات التي يمر بها كل طلب بعد ذلك كتبت قائمة بالمتطلبات مثل أن يرى الموظف رصيد إجازاته وأن يصل الطلب إلى المدير برسالة وأن ينتقلت القائيا إلى الرواتب بعد الموافقة عملت مع فريق تقنية المعلومات على إعداد النموذج في النظام الموجود عندنا بدلا من شراء برنامج جديد وهذا وفر على المستشفى تكلفة كبيرة ثم جربنا النظام لمدة شهر في قسم واحد هو قسم الأشعة وجمعت ملاحظات الموظفين وعد لنا بعض الحقول التي كانت غير واضحة بعد تجربة نشرنا النظام في كل الأقسامي وجهزت دليلاً مصوراً قصيراً وقدمت ثلاث ويرش تدريبية للمشرفينة كنت أنا المسؤولة عن متابعة الخطة الزمنية وعن تواصل مع الأقسامي وعن تدريبي وبعد ثلاثة أشهر من التشغيل إن خفض متوسط وقت الموافقة على الإجازة من ستة أيام إلى يوم واحد وتوقفت الشكاوة من ضيع الطلبات تقريبا وأصبح قسم الروات باستلم البيانات جاهزة دون إدخال يدوي كيف تحافظ على سرية بيانات الموظفين أحفظ الملفات في النظام الإلكتروني لا يدخله إلا موظفه القسم بكلمة مرور ولا أرسل أي بيانات لموظف إلا إذا كان مديره المباشر أو قسم الرواتب ويحتاجها فعلا لعمله ما الذي تتطلع إليه في هذه الوضيثة أتطلع إلى أن أتعلم إدارة ملفات التوظيف بالكامل من نشر الإعلان حتى توقيع العقد لأن هذا جزء أساسي من الوظيفة عندكم.",
+     "q_start": 27.11,
+     "q_end": 177.79,
+     "a_start": 177.84,
+     "a_end": 178.29,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر تقييد الوصول إلى الملفات",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر عدم مشاركة البيانات إلا لمن يحتاجها",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_mean_db": "lower"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": null,
+      "fillers_per_100_words": null,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "answer_duration_s": 0.5,
+      "word_count": 0
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 5.67,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر خبرة في الموارد البشرية”, “يذكر مهام محددة قام بها”. The answer was quite short (19 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر خبرة في الموارد البشرية”, “يذكر مهام محددة قام بها”. كانت الإجابة قصيرة جدًا (19 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 23.93,
+     "content_flags": [
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. Expected points not covered: “يذكر برنامجًا تعريفيًا”, “يذكر المتابعة معه”. The answer was quite short (5 words).",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يذكر برنامجًا تعريفيًا”, “يذكر المتابعة معه”. كانت الإجابة قصيرة جدًا (5 كلمة)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 177.79,
+     "content_flags": [
+      "answered_no",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "loudness_mean_db"
+     ],
+     "text": {
+      "en": "Voice level was quieter than in the candidate's other answers (-48.8 vs. -25.9 dB). The answer did not appear to address the question directly. Expected points not covered: “يذكر تقييد الوصول إلى الملفات”, “يذكر عدم مشاركة البيانات إلا لمن يحتاجها”. The answer was quite short (0 words). Compared with the candidate's other answers.",
+      "ar": "كان مستوى الصوت أخفض من إجابات المرشح الأخرى (-48.8 مقابل -25.9 ديسيبل). لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. نقاط متوقعة لم تُغطَّ: “يذكر تقييد الوصول إلى الملفات”, “يذكر عدم مشاركة البيانات إلا لمن يحتاجها”. كانت الإجابة قصيرة جدًا (0 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"عرّفنا بنفسك وبخبرتك في الموارد البشرية.\", the expected points “يذكر خبرة في الموارد البشرية”, “يذكر مهام محددة قام بها” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"عرّفنا بنفسك وبخبرتك في الموارد البشرية.\" لم تُغطَّ النقاط المتوقعة “يذكر خبرة في الموارد البشرية”, “يذكر مهام محددة قام بها”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      5.67
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"كيف تتعامل مع موظف جديد في أسبوعه الأول؟\", the expected points “يذكر برنامجًا تعريفيًا”, “يذكر المتابعة معه” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"كيف تتعامل مع موظف جديد في أسبوعه الأول؟\" لم تُغطَّ النقاط المتوقعة “يذكر برنامجًا تعريفيًا”, “يذكر المتابعة معه”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      23.93
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"كيف تحافظ على سرية بيانات الموظفين؟\", the expected points “يذكر تقييد الوصول إلى الملفات”, “يذكر عدم مشاركة البيانات إلا لمن يحتاجها” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"كيف تحافظ على سرية بيانات الموظفين؟\" لم تُغطَّ النقاط المتوقعة “يذكر تقييد الوصول إلى الملفات”, “يذكر عدم مشاركة البيانات إلا لمن يحتاجها”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      177.79
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"كيف تحافظ على سرية بيانات الموظفين؟\" where the candidate's response pattern changed (voice level).",
+      "ar": "راجع اللحظة في \"كيف تحافظ على سرية بيانات الموظفين؟\" التي تغيّر فيها نمط استجابة المرشح (مستوى الصوت)."
+     },
+     "times": [
+      177.79
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"ما الذي تتطلع إليه في هذه الوظيفة؟\" was not detected in the recording; check whether it was asked, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"ما الذي تتطلع إليه في هذه الوظيفة؟\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "No clear change across the interview.",
+     "ar": "لا يوجد تغيّر واضح على مدار المقابلة."
+    }
+   ],
+   "forbidden_keys": []
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+  "case_id": "c01_ar_strong",
+  "lang": "ar",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "Arabic, strong complete answers (all expected points covered).",
+  "source_file": "interview.mp4",
+  "duration_s": 130.98,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "أهلًا بك. عرّفنا بنفسك وبخبرتك في خدمة العملاء.",
+      "start_s": 1.0,
+      "end_s": 6.21,
+      "answer_start_s": 6.92,
+      "answer_end_s": 29.55,
+      "silence_before_s": 0.71,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "حدثنا عن موقف تعاملت فيه مع عميل غاضب.",
+      "start_s": 30.968,
+      "end_s": 35.218,
+      "answer_start_s": 36.079,
+      "answer_end_s": 61.749,
+      "silence_before_s": 0.861,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": true,
+      "points": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": true,
+      "asked_text": "كيف ترتب أولوياتك عندما ينتظر عدد كبير من العملاء؟",
+      "start_s": 63.324,
+      "end_s": 68.404,
+      "answer_start_s": 69.139,
+      "answer_end_s": 85.669,
+      "silence_before_s": 0.735,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "ما الأنظمة أو البرامج التي استخدمتها في دعم العملاء؟",
+      "start_s": 86.895,
+      "end_s": 91.555,
+      "answer_start_s": 92.31,
+      "answer_end_s": 111.0,
+      "silence_before_s": 0.755,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "لماذا تريد العمل في خدمة العملاء معنا؟",
+      "start_s": 112.207,
+      "end_s": 115.747,
+      "answer_start_s": 116.531,
+      "answer_end_s": 129.981,
+      "silence_before_s": 0.784,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": []
+}

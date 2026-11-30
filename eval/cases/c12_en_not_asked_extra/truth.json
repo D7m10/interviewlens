@@ -1,0 +1,106 @@
+{
+  "case_id": "c12_en_not_asked_extra",
+  "lang": "en",
+  "format": "mp4",
+  "expect_error": false,
+  "description": "English, entered question q3 is never asked; an extra unlisted question is asked after q4.",
+  "source_file": "interview.mp4",
+  "duration_s": 66.53,
+  "noise_snr_db": null,
+  "asked_order": [
+    "q1",
+    "q2",
+    "q4",
+    "extra",
+    "q5"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "asked": true,
+      "asked_text": "Can you introduce yourself and your retail experience?",
+      "start_s": 1.0,
+      "end_s": 3.99,
+      "answer_start_s": 4.689,
+      "answer_end_s": 14.019,
+      "silence_before_s": 0.699,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q2",
+      "asked": true,
+      "asked_text": "How do you motivate your team on a busy day?",
+      "start_s": 15.292,
+      "end_s": 17.602,
+      "answer_start_s": 18.415,
+      "answer_end_s": 28.415,
+      "silence_before_s": 0.813,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q3",
+      "asked": false
+    },
+    {
+      "id": "q4",
+      "asked": true,
+      "asked_text": "Tell us about a time you handled a conflict between two employees.",
+      "start_s": 29.518,
+      "end_s": 33.188,
+      "answer_start_s": 33.993,
+      "answer_end_s": 46.023,
+      "silence_before_s": 0.806,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": true,
+      "points": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    },
+    {
+      "id": "q5",
+      "asked": true,
+      "asked_text": "What would you improve in a store's customer experience?",
+      "start_s": 54.536,
+      "end_s": 57.446,
+      "answer_start_s": 58.168,
+      "answer_end_s": 65.528,
+      "silence_before_s": 0.722,
+      "answered": "yes",
+      "off_topic": false,
+      "has_example": null,
+      "points": [
+        "yes",
+        "yes"
+      ],
+      "changes": []
+    }
+  ],
+  "extra_questions": [
+    {
+      "text": "Are you able to start next month?",
+      "start_s": 47.437,
+      "end_s": 49.297,
+      "answer_start_s": 50.217,
+      "answer_end_s": 53.077,
+      "silence_before_s": 0.919
+    }
+  ]
+}

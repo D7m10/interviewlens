@@ -1,0 +1,88 @@
+{
+  "voices": {
+    "interviewer": "David",
+    "candidate": "Zira"
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 1.0,
+      "end_s": 6.51,
+      "asks": "q1",
+      "text": "Thanks for joining us. Can you introduce yourself and your customer service experience?"
+    },
+    {
+      "turn": 1,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 7.152,
+      "end_s": 17.972,
+      "asks": null,
+      "text": "I worked for two years at a telecom call center, answering billing questions by phone and chat. I like explaining things in simple words and I always follow up until the issue is closed."
+    },
+    {
+      "turn": 2,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 19.203,
+      "end_s": 22.163,
+      "asks": "q2",
+      "text": "How do you prioritize when many customers are waiting?"
+    },
+    {
+      "turn": 3,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 23.138,
+      "end_s": 32.508,
+      "asks": null,
+      "text": "First I handle customers whose service is completely down. Then I answer the quick questions so the queue moves, and I tell waiting customers how long it will take."
+    },
+    {
+      "turn": 4,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 34.104,
+      "end_s": 36.944,
+      "asks": "q3",
+      "text": "Tell us about a time you dealt with an angry customer."
+    },
+    {
+      "turn": 5,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 39.444,
+      "end_s": 49.864,
+      "asks": null,
+      "text": "Umm, angry customers are normal in this job. I always try to stay calm and polite, and, uh, I listen to them. It is important to be professional."
+    },
+    {
+      "turn": 6,
+      "speaker": "interviewer",
+      "voice": "David",
+      "rate": 1.0,
+      "start_s": 51.095,
+      "end_s": 53.845,
+      "asks": "q4",
+      "text": "Why do you want to work in customer service with us?"
+    },
+    {
+      "turn": 7,
+      "speaker": "candidate",
+      "voice": "Zira",
+      "rate": 1.0,
+      "start_s": 54.643,
+      "end_s": 61.893,
+      "asks": null,
+      "text": "I enjoy solving problems for people, and I read that your team supports customers in Arabic and English, which I both speak."
+    }
+  ]
+}

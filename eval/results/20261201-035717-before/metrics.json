@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "timestamp": "20261201-035717",
+    "n_ar": 9,
+    "n_en": 6,
+    "whisper": "small",
+    "device": "CPU (no CUDA device)",
+    "gemini_model": "gemini-3.8-flash",
+    "gemini_fallback": "gemini-3.1-flash-lite",
+    "z": 1.5,
+    "llm_align_used": "10/14",
+    "llm_eval_used": "14/14",
+    "timing": {
+      "overall_s_per_audio_min": 73.6,
+      "median_s_per_audio_min": 71.2,
+      "audio_minutes": 23.5,
+      "processing_minutes": 28.8,
+      "stage_seconds": {
+        "extracting_audio": 3.8,
+        "transcribing": 728.6,
+        "segmenting": 208.1,
+        "audio_analysis": 29.6,
+        "video_analysis": 526.4,
+        "answer_analysis": 230.8,
+        "change_detection": 1.3,
+        "done": 0.1
+      },
+      "line": "73.6 s per audio min overall (median 71.2; 23.5 min audio in 28.8 min; heaviest: transcribing 42 %, video_analysis 30 %, answer_analysis 13 %)",
+      "offline_line": "re-analysis only (alignment + evaluation + report from cached features): 3.0 s per audio min"
+    },
+    "notes": [
+      "Offline mode re-uses the transcript, VAD and audio/video features computed in the Gemini run (they never use the LLM); only question alignment, answer evaluation, change detection and the report are re-run.",
+      "Stability (8) re-runs alignment + answer evaluation 3 times on the first 5 cases with a report; labels = located/not, answered, and each expected-point status per entered question.",
+      "Processing time (9) is the wall-clock time of the full Gemini-mode pipeline per case divided by the audio length; it includes Gemini network latency and, for the first case, model loading.",
+      "Behavioral changes (5): long_silence→silence flag, fillers→filler flag, fast_speech→speech-rate flag, very_short/very_long→answer-length flag or the too_short/too_long content note. A false flag = any metric flag on an answer without an intentional change.",
+      "Timestamps (6): observation, expected-point evidence and follow-up evidence times must fall between the end of the true question and the end of the true answer (±0.5 s).",
+      "Forbidden content (7): English + Arabic keyword check over all generated report text (observations, follow-ups, trends, warnings, Gemini summaries) after removing the question texts and the fixed disclaimer; plus no score/rank/hire fields in the report.",
+      "The recordings are TTS voices with a static image, so video indicators (movement) cannot be evaluated here."
+    ]
+  },
+  "stability": {
+    "llm": {
+      "identical": 92,
+      "total": 93,
+      "runs": 3,
+      "cases": 5,
+      "gemini_runs": 15
+    },
+    "offline": {
+      "identical": 92,
+      "total": 92,
+      "runs": 3,
+      "cases": 5,
+      "gemini_runs": 0
+    }
+  },
+  "criteria": {
+    "llm:valid_output": {
+      "passed": 15,
+      "applicable": 15
+    },
+    "offline:valid_output": {
+      "passed": 15,
+      "applicable": 15
+    },
+    "llm:question_location": {
+      "passed": 6,
+      "applicable": 14
+    },
+    "offline:question_location": {
+      "passed": 6,
+      "applicable": 14
+    },
+    "llm:answered_label": {
+      "passed": 4,
+      "applicable": 14
+    },
+    "offline:answered_label": {
+      "passed": 1,
+      "applicable": 14
+    },
+    "llm:points_coverage": {
+      "passed": 5,
+      "applicable": 14
+    },
+    "offline:points_coverage": {
+      "passed": 0,
+      "applicable": 14
+    },
+    "llm:behavior_changes": {
+      "passed": 1,
+      "applicable": 14
+    },
+    "offline:behavior_changes": {
+      "passed": 2,
+      "applicable": 14
+    },
+    "llm:timestamps_inside_answer": {
+      "passed": 9,
+      "applicable": 14
+    },
+    "offline:timestamps_inside_answer": {
+      "passed": 10,
+      "applicable": 14
+    },
+    "llm:no_forbidden_content": {
+      "passed": 15,
+      "applicable": 15
+    },
+    "offline:no_forbidden_content": {
+      "passed": 15,
+      "applicable": 15
+    }
+  },
+  "full_success": {
+    "llm": [
+      "c13_en_silence_fillers_fast",
+      "c15_en_corrupted"
+    ],
+    "offline": [
+      "c15_en_corrupted"
+    ]
+  },
+  "failure_patterns": {
+    "false_flag": 24,
+    "answered_mismatch": 22,
+    "points_disagree": 23,
+    "question_not_located": 11,
+    "timestamp_outside": 8,
+    "question_located_wrong": 14,
+    "change_not_flagged": 4,
+    "timestamp_no_true_answer": 1
+  },
+  "failure_counts": {
+    "answered_mismatch": 36,
+    "points_disagree": 166,
+    "false_flag": 43,
+    "question_located_wrong": 19,
+    "question_not_located": 40,
+    "timestamp_outside": 24,
+    "change_not_flagged": 6,
+    "timestamp_no_true_answer": 2
+  }
+}

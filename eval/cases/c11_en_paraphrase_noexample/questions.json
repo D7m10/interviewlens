@@ -1,0 +1,55 @@
+{
+  "job_title": "Project Coordinator",
+  "language": "en",
+  "candidate_label": "Fictional candidate (synthetic)",
+  "criteria": "Keeps plans up to date and informs people early.",
+  "consent": true,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Please introduce yourself and your project experience.",
+      "type": "personal",
+      "expected_points": [
+        "Mentions project coordination experience",
+        "Mentions the size or type of projects"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How do you keep stakeholders up to date?",
+      "type": "behavioral",
+      "expected_points": [
+        "Mentions regular status updates",
+        "Mentions a shared tracking tool"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "Tell us about a time a project was delayed and what you did.",
+      "type": "behavioral",
+      "expected_points": [
+        "Describes a specific situation",
+        "Explains the actions taken",
+        "States the result"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "How do you handle several deadlines at the same time?",
+      "type": "behavioral",
+      "expected_points": [
+        "Mentions prioritizing by urgency or impact",
+        "Mentions breaking work into smaller tasks"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Which project management tools do you use?",
+      "type": "technical",
+      "expected_points": [
+        "Names specific tools",
+        "Explains how they use them"
+      ]
+    }
+  ]
+}
