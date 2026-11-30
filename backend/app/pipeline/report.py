@@ -32,7 +32,6 @@ METRIC_NAMES = {
     "pitch_var": ("Pitch variation", "تنوّع طبقة الصوت"),
     "head_movement": ("Head movement", "حركة الرأس"),
     "posture_shift_per_min": ("Posture shifts per minute", "تغيّرات الجلسة في الدقيقة"),
-    "gaze_away_ratio": ("Head turned away (share)", "نسبة الالتفات بعيدًا"),
     "repetitive_movement_per_min": ("Repeated movement peaks per minute", "قمم الحركة المتكررة في الدقيقة"),
     "organization_score": ("Answer organization (0–2)", "تنظيم الإجابة (0–2)"),
 }
@@ -44,8 +43,6 @@ MATCH_FROM_ANSWERED = {"yes": "answered", "partial": "partial", "no": "not_answe
 def fmt(metric: str, v: float | None) -> str:
     if v is None:
         return "–"
-    if metric == "gaze_away_ratio":
-        return f"{v * 100:.0f}%"
     if metric in ("speech_rate_wpm", "answer_duration_s"):
         return f"{v:.0f}"
     if metric == "head_movement":
@@ -93,10 +90,6 @@ TEMPLATES: dict[tuple[str, str], tuple[str, str]] = {
                                           "لوحظت تغيّرات أكثر في وضعية الجلوس ({v} مقابل {b} في الدقيقة)."),
     ("posture_shift_per_min", "lower"): ("Fewer posture shifts were observed ({v} vs. {b} per minute).",
                                          "لوحظت تغيّرات أقل في وضعية الجلوس ({v} مقابل {b} في الدقيقة)."),
-    ("gaze_away_ratio", "higher"): ("The candidate's head was turned away from their usual direction more often ({v} vs. {b} of the time).",
-                                    "كان رأس المرشح ملتفتًا بعيدًا عن اتجاهه المعتاد أكثر ({v} مقابل {b} من الوقت)."),
-    ("gaze_away_ratio", "lower"): ("The candidate's head was turned away less often than usual ({v} vs. {b} of the time).",
-                                   "كان الالتفات بعيدًا أقل من المعتاد ({v} مقابل {b} من الوقت)."),
     ("repetitive_movement_per_min", "higher"): ("More repeated movement peaks (head/hands) were observed ({v} vs. {b} per minute).",
                                                 "لوحظت قمم حركة متكررة أكثر (الرأس/اليدين) ({v} مقابل {b} في الدقيقة)."),
     ("repetitive_movement_per_min", "lower"): ("Fewer repeated movement peaks were observed ({v} vs. {b} per minute).",

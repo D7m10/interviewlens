@@ -1,14 +1,17 @@
 """Stage 5 — body-language *observable indicators* with OpenCV + MediaPipe Tasks.
 
-Samples the video at 5 fps and runs the Pose Landmarker and Face Landmarker
-(only landmark geometry + head-pose matrix; blendshapes / expressions are
-deliberately disabled — no facial-expression or emotion recognition).
+Samples the video at 5 fps and runs the MediaPipe Pose Landmarker only (body
+landmark geometry: nose, shoulders, wrists). No face model is used — there is
+no facial-expression, emotion or gaze analysis.
 
 Per answer we compute:
     head_movement              mean frame-to-frame nose displacement (% of frame)
     posture_shift_events       shoulder-midpoint shifts > 25% of shoulder width vs. the previous 2 s
-    gaze_away_ratio            share of frames where head yaw/pitch is far from the person's usual direction
     repetitive_movement_count  peaks in head+wrist motion speed (above the person's own typical motion)
+
+Gaze / head direction is deliberately NOT measured: candidates naturally look at the
+interviewer rather than the camera, so a "looking away" metric produces misleading
+observations (see docs/architecture.md, Limitations).
 
 These are reported as observable movement only, never as psychological meaning.
 """
@@ -16,6 +19,7 @@ from __future__ import annotations
 
 import logging
 import urllib.request
+import warnings
 from pathlib import Path
 from typing import Callable
 
@@ -28,11 +32,9 @@ log = logging.getLogger(__name__)
 MODEL_URLS = {
     "pose_landmarker_lite.task":
         "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
-    "face_landmarker.task":
-        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
 }
 
-FIELDS = ["t", "nose_x", "nose_y", "lsh_x", "lsh_y", "rsh_x", "rsh_y", "lw_x", "lw_y", "rw_x", "rw_y", "yaw", "pitch"]
+FIELDS = ["t", "nose_x", "nose_y", "lsh_x", "lsh_y", "rsh_x", "rsh_y", "lw_x", "lw_y", "rw_x", "rw_y"]
 
 
 def ensure_models() -> dict[str, Path]:
@@ -49,13 +51,6 @@ def ensure_models() -> dict[str, Path]:
             tmp.replace(p)
         paths[name] = p
     return paths
-
-
-def _head_angles(matrix: np.ndarray) -> tuple[float, float]:
-    r = np.asarray(matrix)[:3, :3]
-    yaw = float(np.degrees(np.arcsin(np.clip(r[0, 2], -1.0, 1.0))))
-    pitch = float(np.degrees(np.arctan2(-r[1, 2], r[1, 1])))
-    return yaw, pitch
 
 
 def compute_frames(video_path: Path, on_progress: Callable[[float], None] | None = None) -> dict[str, np.ndarray] | None:
@@ -78,10 +73,6 @@ def compute_frames(video_path: Path, on_progress: Callable[[float], None] | None
     pose = vision.PoseLandmarker.create_from_options(vision.PoseLandmarkerOptions(
         base_options=BaseOptions(model_asset_buffer=models["pose_landmarker_lite.task"].read_bytes()),
         running_mode=vision.RunningMode.VIDEO, num_poses=1))
-    face = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
-        base_options=BaseOptions(model_asset_buffer=models["face_landmarker.task"].read_bytes()),
-        running_mode=vision.RunningMode.VIDEO, num_faces=1,
-        output_face_blendshapes=False, output_facial_transformation_matrixes=True))
 
     rows: list[list[float]] = []
     idx, next_t = 0, 0.0
@@ -119,19 +110,12 @@ def compute_frames(video_path: Path, on_progress: Callable[[float], None] | None
                     row[7], row[8] = lm[15].x, lm[15].y
                 if vis(16):
                     row[9], row[10] = lm[16].x, lm[16].y
-            fr = face.detect_for_video(img, ts)
-            if fr.face_landmarks:
-                nose = fr.face_landmarks[0][1]
-                row[1], row[2] = nose.x, nose.y
-                if fr.facial_transformation_matrixes:
-                    row[11], row[12] = _head_angles(fr.facial_transformation_matrixes[0])
             rows.append(row)
             if on_progress and total:
                 on_progress(min(1.0, idx / total))
     finally:
         cap.release()
         pose.close()
-        face.close()
     if len(rows) < 3:
         return None
     arr = np.array(rows, dtype=np.float32)
@@ -153,7 +137,7 @@ def _mad(x: np.ndarray) -> float:
 
 def aggregate(frames: dict[str, np.ndarray] | None, start: float, end: float) -> dict[str, float | None]:
     empty = {"head_movement": None, "posture_shift_events": None, "posture_shift_per_min": None,
-             "gaze_away_ratio": None, "repetitive_movement_count": None, "repetitive_movement_per_min": None}
+             "repetitive_movement_count": None, "repetitive_movement_per_min": None}
     if frames is None:
         return empty
     from scipy.signal import find_peaks
@@ -197,19 +181,11 @@ def aggregate(frames: dict[str, np.ndarray] | None, start: float, end: float) ->
         out["posture_shift_events"] = events
         out["posture_shift_per_min"] = round(events / minutes, 2)
 
-    # Gaze approximation: head direction far from the person's usual (median) direction
-    yaw, pitch = frames["yaw"], frames["pitch"]
-    valid = np.isfinite(yaw) & np.isfinite(pitch)
-    if valid.sum() >= 3 and (valid & mask).sum() >= 3:
-        my_, mp_ = np.median(yaw[valid]), np.median(pitch[valid])
-        sel = valid & mask
-        away = (np.abs(yaw[sel] - my_) > 20) | (np.abs(pitch[sel] - mp_) > 15)
-        out["gaze_away_ratio"] = round(float(away.mean()), 3)
-
     # Repetitive movement: peaks of head+wrist speed above the person's own typical motion
     speeds = [head_speed, _speed(frames["lw_x"], frames["lw_y"]), _speed(frames["rw_x"], frames["rw_y"])]
     stack = np.vstack(speeds)
-    with np.errstate(all="ignore"):
+    with np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)  # all-NaN columns (no person in frame) -> NaN -> 0
         motion = np.nanmean(stack, axis=0)
     motion = np.nan_to_num(motion, nan=0.0)
     thr = max(float(np.median(motion)) + 3 * 1.4826 * _mad(motion), 0.01)

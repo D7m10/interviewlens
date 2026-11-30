@@ -29,12 +29,11 @@ METRIC_SPECS: dict[str, dict] = {
     "pitch_var": {"min_diff": 1.0, "unit": "st"},
     "head_movement": {"min_diff": 0.3, "unit": "%"},
     "posture_shift_per_min": {"min_diff": 1.5, "unit": "/min"},
-    "gaze_away_ratio": {"min_diff": 0.2, "unit": ""},
     "repetitive_movement_per_min": {"min_diff": 3.0, "unit": "/min"},
 }
 # Metrics shown in the per-question table / trend charts
 TREND_METRICS = ["speech_rate_wpm", "silence_before_s", "fillers_per_100_words", "pauses_per_min",
-                 "answer_duration_s", "head_movement", "gaze_away_ratio", "organization_score"]
+                 "answer_duration_s", "head_movement", "organization_score"]
 ORG_SCORE = {"organized": 2, "somewhat": 1, "fragmented": 0}
 EXTRA_SPECS = {"organization_score": {"min_diff": 0.67, "unit": ""}}
 

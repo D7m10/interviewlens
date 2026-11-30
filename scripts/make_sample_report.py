@@ -48,37 +48,37 @@ SCRIPT = [
       "I enjoy explaining things clearly and following up until the issue is closed."],
      140, 1.1, 1, ("yes", True, "ok", "organized",
                    "The candidate described two years at a telecom call center handling billing questions and earlier bookstore work, and said they like explaining clearly and following up."),
-     [("covered", 0), ("covered", 2)], (0.42, 0.6, 0.08, 4.0)),
+     [("covered", 0), ("covered", 2)], (0.42, 0.6, 4.0)),
     ("q2", "Tell us about a time you dealt with an angry customer.",
      ["Umm, I think, uh, angry customers are, you know, normal in this job.",
       "Uh, I always try to be, um, calm and nice to them, and, uh, listen.",
       "Like, it is, um, important to stay professional."],
      114, 4.1, 3, ("partial", False, "too_short", "fragmented",
                    "The candidate spoke in general terms about staying calm and professional with angry customers, without describing a specific case."),
-     [("not_covered", None), ("partial", 1), ("not_covered", None)], (1.0, 2.2, 0.32, 11.0)),
+     [("not_covered", None), ("partial", 1), ("not_covered", None)], (1.0, 2.2, 11.0)),
     ("q3", "How do you prioritize when many customers are waiting?",
      ["First I check which issues block the customer completely, like no service at all.",
       "Then I answer quick questions in between so the queue moves.",
       "I also tell waiting customers the expected time so they are informed."],
      150, 0.8, 1, ("yes", False, "ok", "organized",
                    "The candidate described handling blocking issues first, answering quick questions in between, and telling waiting customers the expected time."),
-     [("covered", 0), ("covered", 2)], (0.5, 0.8, 0.12, 5.0)),
+     [("covered", 0), ("covered", 2)], (0.5, 0.8, 5.0)),
     (None, "Are you comfortable working weekend shifts?",
      ["Yes, I can work two weekends a month."],
      145, 0.7, 0, ("yes", False, "too_short", "organized", "The candidate said they can work two weekends a month."),
-     [], (0.45, 0.6, 0.1, 4.0)),
+     [], (0.45, 0.6, 4.0)),
     ("q4", "Which tools or systems have you used for customer support?",
      ["At the call center we used Zendesk for tickets and Salesforce as our CRM.",
       "I tagged every ticket by topic and used macros for common billing answers, which cut my reply time."],
      158, 0.9, 0, ("yes", True, "ok", "organized",
                    "The candidate named Zendesk and Salesforce and described tagging tickets and using macros for common answers."),
-     [("covered", 0), ("covered", 1)], (0.5, 0.7, 0.1, 5.0)),
+     [("covered", 0), ("covered", 1)], (0.5, 0.7, 5.0)),
     ("q5", "Why do you want to work in customer service with us?",
      ["I like solving problems for people and seeing the issue closed.",
       "I also read that your team answers in Arabic and English, and I speak both."],
      146, 1.0, 1, ("yes", False, "ok", "organized",
                    "The candidate said they like solving problems for people and mentioned the team's Arabic and English support."),
-     [("covered", 0), ("covered", 1)], (0.48, 0.7, 0.1, 5.0)),
+     [("covered", 0), ("covered", 1)], (0.48, 0.7, 5.0)),
 ]
 FILLER_TOKENS = {"umm", "um", "uh"}
 
@@ -116,7 +116,7 @@ def main() -> None:
             n_fill += s.lower().count("you know") + s.lower().count("like,")
         a_end = words[-1]["e"]
         duration = a_end - a_start
-        hm, posture, gaze, rep = video
+        hm, posture, rep = video
         q = qmap.get(qid) if qid else None
         segments.append({"index": i, "question_id": qid, "source": "entered" if q else "additional",
                          "question_text": q["text"] if q else spoken, "question_title": q["text"] if q else spoken,
@@ -132,7 +132,7 @@ def main() -> None:
             "loudness_var": round(5 + random.uniform(-0.5, 0.5), 1),
             "pitch_var": round(2.4 + random.uniform(-0.3, 0.3), 1),
             "head_movement": hm, "posture_shift_events": int(round(posture * duration / 60)),
-            "posture_shift_per_min": posture, "gaze_away_ratio": gaze,
+            "posture_shift_per_min": posture,
             "repetitive_movement_count": int(round(rep * duration / 60)), "repetitive_movement_per_min": rep,
             "answer_onset_s": round(a_start, 2), "mean_word_prob": 0.93,
         })

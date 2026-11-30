@@ -1,7 +1,6 @@
 export function fmtMetric(metric: string, v: unknown): string {
   if (typeof v !== 'number' || !isFinite(v)) return '–'
   switch (metric) {
-    case 'gaze_away_ratio': return `${Math.round(v * 100)}%`
     case 'speech_rate_wpm': return `${Math.round(v)}`
     case 'answer_duration_s': return `${Math.round(v)} s`
     case 'silence_before_s': return `${v.toFixed(1)} s`

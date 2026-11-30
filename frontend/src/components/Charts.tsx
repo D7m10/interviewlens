@@ -5,7 +5,7 @@ import { useI18n } from '../i18n'
 import type { Report } from '../types'
 import type { Playback } from '../usePlayback'
 
-const TREND_CHOICES = ['speech_rate_wpm', 'silence_before_s', 'fillers_per_100_words', 'pauses_per_min', 'head_movement', 'gaze_away_ratio']
+const TREND_CHOICES = ['speech_rate_wpm', 'silence_before_s', 'fillers_per_100_words', 'pauses_per_min', 'head_movement']
 const AXIS = { stroke: '#64748b', fontSize: 11 }
 const TOOLTIP_STYLE = { background: '#0a1730', border: '1px solid #284a80', borderRadius: 8, color: '#e2e8f0', fontSize: 12 }
 

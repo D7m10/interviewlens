@@ -1,7 +1,7 @@
 {
  "version": 2,
  "job_id": "sample",
- "created_at": 1796066039.7793822,
+ "created_at": 1796066931.4050276,
  "language": "en",
  "duration_s": 136.3,
  "has_video": true,
@@ -170,14 +170,6 @@
     "ar": "تغيّرات الجلسة في الدقيقة"
    }
   },
-  "gaze_away_ratio": {
-   "min_diff": 0.2,
-   "unit": "",
-   "name": {
-    "en": "Head turned away (share)",
-    "ar": "نسبة الالتفات بعيدًا"
-   }
-  },
   "repetitive_movement_per_min": {
    "min_diff": 3.0,
    "unit": "/min",
@@ -206,7 +198,6 @@
   "pitch_var": 2.4,
   "head_movement": 0.49,
   "posture_shift_per_min": 0.7,
-  "gaze_away_ratio": 0.1,
   "repetitive_movement_per_min": 5.0
  },
  "questions": [
@@ -239,7 +230,6 @@
     "head_movement": 0.42,
     "posture_shift_events": 0,
     "posture_shift_per_min": 0.6,
-    "gaze_away_ratio": 0.08,
     "repetitive_movement_count": 1,
     "repetitive_movement_per_min": 4.0,
     "answer_onset_s": 9.13,
@@ -285,7 +275,6 @@
     "pitch_var": -2.023,
     "head_movement": -1.889,
     "posture_shift_per_min": -0.674,
-    "gaze_away_ratio": -1.349,
     "repetitive_movement_per_min": -1.349
    },
    "flags": {},
@@ -300,7 +289,6 @@
     "pitch_var": "same",
     "head_movement": "same",
     "posture_shift_per_min": "same",
-    "gaze_away_ratio": "same",
     "repetitive_movement_per_min": "same"
    },
    "labels": {
@@ -345,7 +333,6 @@
     "head_movement": 1.0,
     "posture_shift_events": 1,
     "posture_shift_per_min": 2.2,
-    "gaze_away_ratio": 0.32,
     "repetitive_movement_count": 4,
     "repetitive_movement_per_min": 11.0,
     "answer_onset_s": 38.34,
@@ -397,7 +384,6 @@
     "pitch_var": 0.0,
     "head_movement": 13.76,
     "posture_shift_per_min": 10.117,
-    "gaze_away_ratio": 14.839,
     "repetitive_movement_per_min": 8.094
    },
    "flags": {
@@ -406,7 +392,6 @@
     "fillers_per_100_words": "higher",
     "head_movement": "higher",
     "posture_shift_per_min": "higher",
-    "gaze_away_ratio": "higher",
     "repetitive_movement_per_min": "higher"
    },
    "indicators": {
@@ -420,7 +405,6 @@
     "pitch_var": "same",
     "head_movement": "up",
     "posture_shift_per_min": "up",
-    "gaze_away_ratio": "up",
     "repetitive_movement_per_min": "up"
    },
    "labels": {
@@ -458,7 +442,6 @@
     "head_movement": 0.5,
     "posture_shift_events": 0,
     "posture_shift_per_min": 0.8,
-    "gaze_away_ratio": 0.12,
     "repetitive_movement_count": 1,
     "repetitive_movement_per_min": 5.0,
     "answer_onset_s": 68.08,
@@ -504,7 +487,6 @@
     "pitch_var": -1.349,
     "head_movement": 0.27,
     "posture_shift_per_min": 0.674,
-    "gaze_away_ratio": 1.349,
     "repetitive_movement_per_min": 0.0
    },
    "flags": {},
@@ -519,7 +501,6 @@
     "pitch_var": "same",
     "head_movement": "same",
     "posture_shift_per_min": "same",
-    "gaze_away_ratio": "same",
     "repetitive_movement_per_min": "same"
    },
    "labels": {
@@ -557,7 +538,6 @@
     "head_movement": 0.45,
     "posture_shift_events": 0,
     "posture_shift_per_min": 0.6,
-    "gaze_away_ratio": 0.1,
     "repetitive_movement_count": 0,
     "repetitive_movement_per_min": 4.0,
     "answer_onset_s": 89.65,
@@ -590,7 +570,6 @@
     "pitch_var": 0.0,
     "head_movement": -1.079,
     "posture_shift_per_min": -0.674,
-    "gaze_away_ratio": 0.0,
     "repetitive_movement_per_min": -1.349
    },
    "flags": {},
@@ -605,7 +584,6 @@
     "pitch_var": "same",
     "head_movement": "same",
     "posture_shift_per_min": "same",
-    "gaze_away_ratio": "same",
     "repetitive_movement_per_min": "same"
    },
    "labels": {
@@ -643,7 +621,6 @@
     "head_movement": 0.5,
     "posture_shift_events": 0,
     "posture_shift_per_min": 0.7,
-    "gaze_away_ratio": 0.1,
     "repetitive_movement_count": 1,
     "repetitive_movement_per_min": 5.0,
     "answer_onset_s": 100.05,
@@ -689,7 +666,6 @@
     "pitch_var": 0.0,
     "head_movement": 0.27,
     "posture_shift_per_min": 0.0,
-    "gaze_away_ratio": 0.0,
     "repetitive_movement_per_min": 0.0
    },
    "flags": {},
@@ -704,7 +680,6 @@
     "pitch_var": "same",
     "head_movement": "same",
     "posture_shift_per_min": "same",
-    "gaze_away_ratio": "same",
     "repetitive_movement_per_min": "same"
    },
    "labels": {
@@ -742,7 +717,6 @@
     "head_movement": 0.48,
     "posture_shift_events": 0,
     "posture_shift_per_min": 0.7,
-    "gaze_away_ratio": 0.1,
     "repetitive_movement_count": 1,
     "repetitive_movement_per_min": 5.0,
     "answer_onset_s": 119.77,
@@ -788,7 +762,6 @@
     "pitch_var": 2.023,
     "head_movement": -0.27,
     "posture_shift_per_min": 0.0,
-    "gaze_away_ratio": 0.0,
     "repetitive_movement_per_min": 0.0
    },
    "flags": {},
@@ -803,7 +776,6 @@
     "pitch_var": "same",
     "head_movement": "same",
     "posture_shift_per_min": "same",
-    "gaze_away_ratio": "same",
     "repetitive_movement_per_min": "same"
    },
    "labels": {
@@ -864,14 +836,6 @@
      "diff": 1.5
     },
     {
-     "metric": "gaze_away_ratio",
-     "value": 0.32,
-     "baseline": 0.1,
-     "z": 14.839,
-     "direction": "higher",
-     "diff": 0.22
-    },
-    {
      "metric": "repetitive_movement_per_min",
      "value": 11.0,
      "baseline": 5.0,
@@ -888,8 +852,8 @@
     "fragmented"
    ],
    "text": {
-    "en": "Speech was slower than the candidate's usual pace (114 vs. 146 words/min). Silence before answering was longer (4.1 s vs. the candidate's typical 0.9 s). Filler words were more frequent (22.2 vs. 0.0 per 100 words). Head movement increased (1.00 vs. 0.49). More posture shifts were observed (2.2 vs. 0.7 per minute). The candidate's head was turned away from their usual direction more often (32% vs. 10% of the time). More repeated movement peaks (head/hands) were observed (11.0 vs. 5.0 per minute). The answer addressed the question only partially. The answer did not include a specific example of a real situation. Expected points not covered: “Describes a specific situation”, “States the result”. The answer was quite short (36 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with the candidate's other answers.",
-    "ar": "كان الكلام أبطأ من معدل المرشح المعتاد (114 مقابل 146 كلمة/دقيقة). كان الصمت قبل الإجابة أطول (4.1 ث مقارنةً بمعدل المرشح المعتاد 0.9 ث). كانت كلمات الحشو أكثر تكرارًا (22.2 مقابل 0.0 لكل 100 كلمة). زادت حركة الرأس (1.00 مقابل 0.49). لوحظت تغيّرات أكثر في وضعية الجلوس (2.2 مقابل 0.7 في الدقيقة). كان رأس المرشح ملتفتًا بعيدًا عن اتجاهه المعتاد أكثر (32% مقابل 10% من الوقت). لوحظت قمم حركة متكررة أكثر (الرأس/اليدين) (11.0 مقابل 5.0 في الدقيقة). تناولت الإجابة السؤال بشكل جزئي. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “Describes a specific situation”, “States the result”. كانت الإجابة قصيرة جدًا (36 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجابات المرشح الأخرى."
+    "en": "Speech was slower than the candidate's usual pace (114 vs. 146 words/min). Silence before answering was longer (4.1 s vs. the candidate's typical 0.9 s). Filler words were more frequent (22.2 vs. 0.0 per 100 words). Head movement increased (1.00 vs. 0.49). More posture shifts were observed (2.2 vs. 0.7 per minute). More repeated movement peaks (head/hands) were observed (11.0 vs. 5.0 per minute). The answer addressed the question only partially. The answer did not include a specific example of a real situation. Expected points not covered: “Describes a specific situation”, “States the result”. The answer was quite short (36 words). The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with the candidate's other answers.",
+    "ar": "كان الكلام أبطأ من معدل المرشح المعتاد (114 مقابل 146 كلمة/دقيقة). كان الصمت قبل الإجابة أطول (4.1 ث مقارنةً بمعدل المرشح المعتاد 0.9 ث). كانت كلمات الحشو أكثر تكرارًا (22.2 مقابل 0.0 لكل 100 كلمة). زادت حركة الرأس (1.00 مقابل 0.49). لوحظت تغيّرات أكثر في وضعية الجلوس (2.2 مقابل 0.7 في الدقيقة). لوحظت قمم حركة متكررة أكثر (الرأس/اليدين) (11.0 مقابل 5.0 في الدقيقة). تناولت الإجابة السؤال بشكل جزئي. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “Describes a specific situation”, “States the result”. كانت الإجابة قصيرة جدًا (36 كلمة). كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجابات المرشح الأخرى."
    }
   },
   {
@@ -992,13 +956,6 @@
      "direction": "decrease"
     },
     {
-     "metric": "gaze_away_ratio",
-     "first": 0.2,
-     "last": 0.1,
-     "changed": false,
-     "direction": "decrease"
-    },
-    {
      "metric": "organization_score",
      "first": 1.0,
      "last": 2.0,
@@ -1016,7 +973,6 @@
     "pauses_per_min": 5.76,
     "answer_duration_s": 19.6,
     "head_movement": 0.75,
-    "gaze_away_ratio": 0.22,
     "organization_score": 1.0
    },
    "other": {
@@ -1027,7 +983,6 @@
     "pauses_per_min": 0.0,
     "answer_duration_s": 3.2,
     "head_movement": 0.45,
-    "gaze_away_ratio": 0.1,
     "organization_score": 2.0
    },
    "personal": {
@@ -1038,7 +993,6 @@
     "pauses_per_min": 4.12,
     "answer_duration_s": 15.25,
     "head_movement": 0.45,
-    "gaze_away_ratio": 0.09,
     "organization_score": 2.0
    },
    "technical": {
@@ -1049,7 +1003,6 @@
     "pauses_per_min": 0.0,
     "answer_duration_s": 12.1,
     "head_movement": 0.5,
-    "gaze_away_ratio": 0.1,
     "organization_score": 2.0
    }
   },
@@ -1198,14 +1151,6 @@
      "metric": "posture_shift_per_min",
      "value": 2.2,
      "baseline": 0.7
-    },
-    {
-     "question_index": 1,
-     "timestamp_s": 34.24,
-     "timestamp": "00:34",
-     "metric": "gaze_away_ratio",
-     "value": 0.32,
-     "baseline": 0.1
     },
     {
      "question_index": 1,
