@@ -1,9 +1,10 @@
-"""Report assembly + deterministic, evidence-based observation templates (Arabic / English).
+"""Report assembly for the company evaluator + deterministic, evidence-based templates (Arabic / English).
 
-Observation, trend and tip texts are generated from templates (no LLM) so every
+Observation, trend and follow-up texts are generated from templates (no LLM) so every
 sentence is traceable to measured numbers compared with the candidate's own baseline.
 Wording describes observable patterns only — never honesty, emotion, confidence,
-personality or suitability.
+personality or suitability — and the report never contains a score, a ranking or a
+hire / no-hire recommendation. The final decision belongs to the human evaluator.
 """
 from __future__ import annotations
 
@@ -13,11 +14,11 @@ import time
 from .change_detection import METRIC_SPECS, ORG_SCORE, analyze, spec
 from .text_utils import mmss
 
-REPORT_VERSION = 1
+REPORT_VERSION = 2
 
 DISCLAIMER = {
-    "en": "InterviewLens describes observable patterns to help you review your interview. It does not judge honesty, personality or suitability.",
-    "ar": "يصف InterviewLens أنماطًا ملحوظة لمساعدتك على مراجعة مقابلتك. ولا يحكم على الصدق أو الشخصية أو الملاءمة للوظيفة.",
+    "en": "InterviewLens organizes observable evidence to support the evaluator's review. It does not judge honesty or personality and does not make hiring decisions.",
+    "ar": "ينظّم InterviewLens الأدلة الملحوظة لدعم مراجعة المقيّم. ولا يحكم على الصدق أو الشخصية ولا يتخذ قرارات التوظيف.",
 }
 
 METRIC_NAMES = {
@@ -37,6 +38,7 @@ METRIC_NAMES = {
 }
 QTYPE_NAMES = {"personal": ("personal", "الشخصية"), "technical": ("technical", "التقنية"),
                "behavioral": ("behavioral", "السلوكية"), "other": ("other", "الأخرى")}
+MATCH_FROM_ANSWERED = {"yes": "answered", "partial": "partial", "no": "not_answered"}
 
 
 def fmt(metric: str, v: float | None) -> str:
@@ -51,16 +53,16 @@ def fmt(metric: str, v: float | None) -> str:
     return f"{v:.1f}"
 
 
-# (metric, direction) -> (en, ar). {v} value, {b} baseline (pre-formatted).
+# (metric, direction) -> (en, ar). {v} value, {b} the candidate's baseline (pre-formatted).
 TEMPLATES: dict[tuple[str, str], tuple[str, str]] = {
-    ("silence_before_s", "higher"): ("Silence before answering was longer ({v} s vs. your typical {b} s).",
-                                     "كان الصمت قبل الإجابة أطول ({v} ث مقارنةً بمعدلك المعتاد {b} ث)."),
-    ("silence_before_s", "lower"): ("You started answering sooner than usual ({v} s vs. {b} s).",
-                                    "بدأت الإجابة أسرع من المعتاد ({v} ث مقابل {b} ث)."),
-    ("speech_rate_wpm", "higher"): ("Speech was faster than your usual pace ({v} vs. {b} words/min).",
-                                    "كان الكلام أسرع من معدلك المعتاد ({v} مقابل {b} كلمة/دقيقة)."),
-    ("speech_rate_wpm", "lower"): ("Speech was slower than your usual pace ({v} vs. {b} words/min).",
-                                   "كان الكلام أبطأ من معدلك المعتاد ({v} مقابل {b} كلمة/دقيقة)."),
+    ("silence_before_s", "higher"): ("Silence before answering was longer ({v} s vs. the candidate's typical {b} s).",
+                                     "كان الصمت قبل الإجابة أطول ({v} ث مقارنةً بمعدل المرشح المعتاد {b} ث)."),
+    ("silence_before_s", "lower"): ("The candidate started answering sooner than usual ({v} s vs. {b} s).",
+                                    "بدأ المرشح الإجابة أسرع من المعتاد ({v} ث مقابل {b} ث)."),
+    ("speech_rate_wpm", "higher"): ("Speech was faster than the candidate's usual pace ({v} vs. {b} words/min).",
+                                    "كان الكلام أسرع من معدل المرشح المعتاد ({v} مقابل {b} كلمة/دقيقة)."),
+    ("speech_rate_wpm", "lower"): ("Speech was slower than the candidate's usual pace ({v} vs. {b} words/min).",
+                                   "كان الكلام أبطأ من معدل المرشح المعتاد ({v} مقابل {b} كلمة/دقيقة)."),
     ("fillers_per_100_words", "higher"): ("Filler words were more frequent ({v} vs. {b} per 100 words).",
                                           "كانت كلمات الحشو أكثر تكرارًا ({v} مقابل {b} لكل 100 كلمة)."),
     ("fillers_per_100_words", "lower"): ("Filler words were less frequent than usual ({v} vs. {b} per 100 words).",
@@ -69,14 +71,14 @@ TEMPLATES: dict[tuple[str, str], tuple[str, str]] = {
                                    "كانت التوقفات داخل الإجابة أكثر ({v} مقابل {b} في الدقيقة)."),
     ("pauses_per_min", "lower"): ("There were fewer pauses inside the answer ({v} vs. {b} per minute).",
                                   "كانت التوقفات داخل الإجابة أقل ({v} مقابل {b} في الدقيقة)."),
-    ("answer_duration_s", "higher"): ("This answer was longer than your others ({v} s vs. {b} s).",
-                                      "كانت هذه الإجابة أطول من إجاباتك الأخرى ({v} ث مقابل {b} ث)."),
-    ("answer_duration_s", "lower"): ("This answer was shorter than your others ({v} s vs. {b} s).",
-                                     "كانت هذه الإجابة أقصر من إجاباتك الأخرى ({v} ث مقابل {b} ث)."),
-    ("loudness_mean_db", "higher"): ("Voice level was louder than in your other answers ({v} vs. {b} dB).",
-                                     "كان مستوى الصوت أعلى من إجاباتك الأخرى ({v} مقابل {b} ديسيبل)."),
-    ("loudness_mean_db", "lower"): ("Voice level was quieter than in your other answers ({v} vs. {b} dB).",
-                                    "كان مستوى الصوت أخفض من إجاباتك الأخرى ({v} مقابل {b} ديسيبل)."),
+    ("answer_duration_s", "higher"): ("This answer was longer than the candidate's other answers ({v} s vs. {b} s).",
+                                      "كانت هذه الإجابة أطول من إجابات المرشح الأخرى ({v} ث مقابل {b} ث)."),
+    ("answer_duration_s", "lower"): ("This answer was shorter than the candidate's other answers ({v} s vs. {b} s).",
+                                     "كانت هذه الإجابة أقصر من إجابات المرشح الأخرى ({v} ث مقابل {b} ث)."),
+    ("loudness_mean_db", "higher"): ("Voice level was louder than in the candidate's other answers ({v} vs. {b} dB).",
+                                     "كان مستوى الصوت أعلى من إجابات المرشح الأخرى ({v} مقابل {b} ديسيبل)."),
+    ("loudness_mean_db", "lower"): ("Voice level was quieter than in the candidate's other answers ({v} vs. {b} dB).",
+                                    "كان مستوى الصوت أخفض من إجابات المرشح الأخرى ({v} مقابل {b} ديسيبل)."),
     ("loudness_var", "higher"): ("Voice level varied more than usual ({v} vs. {b} dB spread).",
                                  "تغيّر مستوى الصوت أكثر من المعتاد ({v} مقابل {b} ديسيبل)."),
     ("loudness_var", "lower"): ("Voice level was more even than usual ({v} vs. {b} dB spread).",
@@ -91,9 +93,9 @@ TEMPLATES: dict[tuple[str, str], tuple[str, str]] = {
                                           "لوحظت تغيّرات أكثر في وضعية الجلوس ({v} مقابل {b} في الدقيقة)."),
     ("posture_shift_per_min", "lower"): ("Fewer posture shifts were observed ({v} vs. {b} per minute).",
                                          "لوحظت تغيّرات أقل في وضعية الجلوس ({v} مقابل {b} في الدقيقة)."),
-    ("gaze_away_ratio", "higher"): ("Your head was turned away from your usual direction more often ({v} vs. {b} of the time).",
-                                    "كان رأسك ملتفتًا بعيدًا عن اتجاهك المعتاد أكثر ({v} مقابل {b} من الوقت)."),
-    ("gaze_away_ratio", "lower"): ("Your head was turned away less often than usual ({v} vs. {b} of the time).",
+    ("gaze_away_ratio", "higher"): ("The candidate's head was turned away from their usual direction more often ({v} vs. {b} of the time).",
+                                    "كان رأس المرشح ملتفتًا بعيدًا عن اتجاهه المعتاد أكثر ({v} مقابل {b} من الوقت)."),
+    ("gaze_away_ratio", "lower"): ("The candidate's head was turned away less often than usual ({v} vs. {b} of the time).",
                                    "كان الالتفات بعيدًا أقل من المعتاد ({v} مقابل {b} من الوقت)."),
     ("repetitive_movement_per_min", "higher"): ("More repeated movement peaks (head/hands) were observed ({v} vs. {b} per minute).",
                                                 "لوحظت قمم حركة متكررة أكثر (الرأس/اليدين) ({v} مقابل {b} في الدقيقة)."),
@@ -102,59 +104,44 @@ TEMPLATES: dict[tuple[str, str], tuple[str, str]] = {
 }
 CONTENT_TEMPLATES = {
     "answered_no": ("The answer did not appear to address the question directly.", "لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر."),
-    "answered_partial": ("The answer addressed the question only partially.", "أجابت الإجابة عن السؤال بشكل جزئي."),
+    "answered_partial": ("The answer addressed the question only partially.", "تناولت الإجابة السؤال بشكل جزئي."),
     "off_topic": ("Part of the answer moved away from the question's topic.", "ابتعد جزء من الإجابة عن موضوع السؤال."),
-    "no_example": ("Your answer did not include a specific example of a real situation.", "لم تتضمن إجابتك مثالًا محددًا من موقف حقيقي."),
+    "no_example": ("The answer did not include a specific example of a real situation.", "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي."),
+    "points_missing": ("Expected points not covered: {points}.", "نقاط متوقعة لم تُغطَّ: {points}."),
     "too_short": ("The answer was quite short ({wc} words).", "كانت الإجابة قصيرة جدًا ({wc} كلمة)."),
-    "too_long": ("The answer was long ({dur} s); a shorter structure may be easier to follow.", "كانت الإجابة طويلة ({dur} ث)؛ قد يكون الهيكل الأقصر أسهل للمتابعة."),
+    "too_long": ("The answer was long ({dur} s).", "كانت الإجابة طويلة ({dur} ث)."),
     "fragmented": ("The answer structure was fragmented (restarts, pauses or fillers broke the flow).", "كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل)."),
 }
-COMPARE_SUFFIX = ("Compared with your other answers.", "مقارنةً بإجاباتك الأخرى.")
+COMPARE_SUFFIX = ("Compared with the candidate's other answers.", "مقارنةً بإجابات المرشح الأخرى.")
 
-TIP_TEMPLATES = {
-    ("silence_before_s", "higher"): ("Prepare a short opening line for questions like \"{q}\" (e.g. \"In my experience…\") so you can start while organizing your thoughts.",
-                                     "جهّز جملة افتتاحية قصيرة لأسئلة مثل \"{q}\" (مثل: \"من خلال تجربتي…\") لتبدأ بينما ترتّب أفكارك."),
-    ("speech_rate_wpm", "higher"): ("Slow down slightly in answers like \"{q}\": finish each idea, then take a short breath.",
-                                    "خفّف السرعة قليلًا في إجابات مثل \"{q}\": أكمل كل فكرة ثم خذ نفسًا قصيرًا."),
-    ("speech_rate_wpm", "lower"): ("Rehearse answers like \"{q}\" aloud a few times so the key points come more fluently.",
-                                   "تدرّب على إجابات مثل \"{q}\" بصوت عالٍ عدة مرات لتأتي النقاط الأساسية بسلاسة أكبر."),
-    ("fillers_per_100_words", "higher"): ("Replace filler words with a brief silent pause — they rose in \"{q}\".",
-                                          "استبدل كلمات الحشو بتوقف قصير صامت — فقد زادت في \"{q}\"."),
-    ("pauses_per_min", "higher"): ("Outline 2–3 key points before answering questions like \"{q}\" to reduce mid-answer pauses.",
-                                   "حدّد 2–3 نقاط رئيسية قبل الإجابة عن أسئلة مثل \"{q}\" لتقليل التوقفات أثناء الإجابة."),
-    ("gaze_away_ratio", "higher"): ("Place the camera at eye level and return your view to it after each point (see \"{q}\").",
-                                    "ضع الكاميرا بمستوى العين وأعد نظرك إليها بعد كل نقطة (انظر \"{q}\")."),
-    ("head_movement", "higher"): ("Review the moments where head movement increased (\"{q}\"); a stable framing makes video answers easier to follow.",
-                                  "راجع اللحظات التي زادت فيها حركة الرأس (\"{q}\")؛ الإطار الثابت يجعل متابعة الإجابة أسهل."),
-    ("repetitive_movement_per_min", "higher"): ("Watch \"{q}\" again: repeated hand/head movements were more frequent there; try resting your hands between gestures.",
-                                                "شاهد \"{q}\" مرة أخرى: كانت الحركات المتكررة أكثر هناك؛ جرّب إراحة يديك بين الإيماءات."),
-    ("posture_shift_per_min", "higher"): ("Settle into a comfortable, stable seated position before recording (posture shifts rose in \"{q}\").",
-                                          "اتخذ وضعية جلوس مريحة وثابتة قبل التسجيل (زادت تغيّرات الجلسة في \"{q}\")."),
-    ("answer_duration_s", "higher"): ("Lead with your main point in long answers like \"{q}\" and aim for about 1–2 minutes.",
-                                      "ابدأ بالفكرة الرئيسية في الإجابات الطويلة مثل \"{q}\" واستهدف دقيقة إلى دقيقتين تقريبًا."),
-    "no_example": ("Use the STAR method (Situation, Task, Action, Result) to add one concrete example to answers like \"{q}\".",
-                   "استخدم طريقة STAR (الموقف، المهمة، الإجراء، النتيجة) لإضافة مثال واقعي لإجابات مثل \"{q}\"."),
-    "fragmented": ("Structure answers as point → example → result; \"{q}\" was less organized than others.",
-                   "رتّب إجاباتك: الفكرة ← المثال ← النتيجة؛ كانت \"{q}\" أقل تنظيمًا من غيرها."),
-    "too_short": ("Expand short answers like \"{q}\" with one supporting detail or example.",
-                  "وسّع الإجابات القصيرة مثل \"{q}\" بتفصيل داعم أو مثال واحد."),
-    "answered": ("Start by restating the key word of the question (\"{q}\") to keep your answer on target.",
-                 "ابدأ بإعادة الكلمة المفتاحية في السؤال (\"{q}\") لتبقى إجابتك مركّزة."),
-    "progression": ("Your {m} changed steadily toward the end of the interview; practise full-length mock sessions so later answers keep the same rhythm.",
-                    "تغيّر {m} تدريجيًا نحو نهاية المقابلة؛ تدرّب على جلسات محاكاة كاملة لتحافظ الإجابات الأخيرة على الإيقاع نفسه."),
+# Suggestions for the evaluator (what to review / ask next) — never a verdict.
+FOLLOWUP_TEMPLATES = {
+    "points_missing": ("For \"{q}\", the expected points {points} were not covered; consider asking about them in a follow-up.",
+                       "في سؤال \"{q}\" لم تُغطَّ النقاط المتوقعة {points}؛ يمكنك السؤال عنها في سؤال متابعة."),
+    "no_example": ("Consider a follow-up asking for one specific example for \"{q}\" (situation, action, result).",
+                   "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"{q}\" (الموقف، الإجراء، النتيجة)."),
+    "answered": ("\"{q}\" was addressed only partially; rephrasing the question in a follow-up may help.",
+                 "تمت الإجابة عن \"{q}\" بشكل جزئي؛ قد تفيد إعادة صياغة السؤال في سؤال متابعة."),
+    "too_short": ("The answer to \"{q}\" was short; a follow-up could ask for more detail.",
+                  "كانت إجابة \"{q}\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."),
+    "pattern": ("Review the moment in \"{q}\" where the candidate's response pattern changed ({what}).",
+                "راجع اللحظة في \"{q}\" التي تغيّر فيها نمط استجابة المرشح ({what})."),
+    "not_detected": ("\"{q}\" was not detected in the recording; check whether it was asked, or place it manually.",
+                     "لم يُكتشف سؤال \"{q}\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."),
 }
 
 WARNINGS = {
     "audio_only": ("Audio-only recording: body-language indicators are not available.", "تسجيل صوتي فقط: مؤشرات لغة الجسد غير متاحة."),
     "short_recording": ("Very short recording: analysis accuracy may be lower.", "تسجيل قصير جدًا: قد تكون دقة التحليل أقل."),
     "poor_audio": ("Speech recognition confidence is low (poor audio?): analysis accuracy may be lower.", "ثقة التعرف على الكلام منخفضة (جودة صوت ضعيفة؟): قد تكون دقة التحليل أقل."),
-    "no_questions": ("No questions were detected. Use \"Edit segments\" to mark questions and answers manually.", "لم يتم اكتشاف أسئلة. استخدم \"تعديل المقاطع\" لتحديد الأسئلة والإجابات يدويًا."),
-    "few_answers": ("Fewer than 3 answers: comparison with your own baseline is limited.", "أقل من 3 إجابات: المقارنة مع معدلك الشخصي محدودة."),
-    "offline_mode": ("Offline analysis mode (no Gemini key): question detection and content labels use simpler heuristics.", "وضع التحليل دون اتصال (بدون مفتاح Gemini): اكتشاف الأسئلة وتصنيف المحتوى يعتمد على قواعد أبسط."),
+    "no_questions": ("No questions were located. Use \"Edit segments\" to mark questions and answers manually.", "لم يتم تحديد أي سؤال. استخدم \"تعديل المقاطع\" لتحديد الأسئلة والإجابات يدويًا."),
+    "not_detected": ("{n} entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.", "لم يُكتشف {n} من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."),
+    "few_answers": ("Fewer than 3 answers: comparison with the candidate's own baseline is limited.", "أقل من 3 إجابات: المقارنة مع معدل المرشح الشخصي محدودة."),
+    "offline_mode": ("Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.", "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."),
     "no_video_detected": ("No person could be tracked in the video: body-language indicators are not available.", "تعذّر تتبّع الشخص في الفيديو: مؤشرات لغة الجسد غير متاحة."),
 }
 
-EXAMPLE_HINTS = ["example", "time when", "situation", "tell me about a time", "describe a time", "مثال", "موقف", "مره", "تجربه"]
+EXAMPLE_HINTS = ["example", "time when", "situation", "a time", "describe a time", "مثال", "موقف", "مره", "تجربه"]
 
 
 def _bi(pair: tuple[str, str], **kw) -> dict:
@@ -164,6 +151,10 @@ def _bi(pair: tuple[str, str], **kw) -> dict:
 def _needs_example(question: str, qtype: str) -> bool:
     ql = question.lower()
     return qtype == "behavioral" or any(h in ql for h in EXAMPLE_HINTS)
+
+
+def _missing_points(q: dict) -> list[str]:
+    return [p["point"] for p in (q.get("content") or {}).get("points", []) if p.get("status") == "not_covered"]
 
 
 def content_issues(q: dict) -> list[str]:
@@ -177,6 +168,8 @@ def content_issues(q: dict) -> list[str]:
         issues.append("off_topic")
     if c.get("has_example") is False and _needs_example(q.get("question_text", ""), c.get("question_type", "other")):
         issues.append("no_example")
+    if _missing_points(q):
+        issues.append("points_missing")
     if c.get("length_label") == "too_short":
         issues.append("too_short")
     elif c.get("length_label") == "too_long" and "answer_duration_s" not in (q.get("flags") or {}):
@@ -218,8 +211,14 @@ def table_labels(q: dict) -> dict:
     return {"speech_rate": rate, "answer_pattern": pattern}
 
 
+def _points_text(points: list[str], n: int = 3) -> str:
+    shown = [f"“{p}”" for p in points[:n]]
+    return ", ".join(shown) + (" …" if len(points) > n else "")
+
+
 def build_observations(questions: list[dict], baseline: dict) -> list[dict]:
     obs = []
+    order = list(METRIC_SPECS)
     for q in questions:
         flags = q.get("flags", {})
         issues = content_issues(q)
@@ -227,7 +226,6 @@ def build_observations(questions: list[dict], baseline: dict) -> list[dict]:
             continue
         evidence, sentences_en, sentences_ar = [], [], []
         # Speech/timing first, then voice, then movement (same order as METRIC_SPECS); ties by |z|.
-        order = list(METRIC_SPECS)
         for metric, direction in sorted(flags.items(), key=lambda kv: (order.index(kv[0]) if kv[0] in order else 99,
                                                                       -abs(q["z"].get(kv[0]) or 0))):
             v, b = q["metrics"].get(metric), baseline.get(metric)
@@ -240,7 +238,7 @@ def build_observations(questions: list[dict], baseline: dict) -> list[dict]:
                 sentences_ar.append(txt["ar"])
         for issue in issues:
             txt = _bi(CONTENT_TEMPLATES[issue], wc=q["metrics"].get("word_count", 0),
-                      dur=f"{q['metrics'].get('answer_duration_s', 0):.0f}")
+                      dur=f"{q['metrics'].get('answer_duration_s', 0):.0f}", points=_points_text(_missing_points(q)))
             sentences_en.append(txt["en"])
             sentences_ar.append(txt["ar"])
         if flags:
@@ -252,6 +250,7 @@ def build_observations(questions: list[dict], baseline: dict) -> list[dict]:
         obs.append({
             "id": f"obs-{q['index']}",
             "question_index": q["index"],
+            "question_id": q.get("question_id"),
             "question_title": q.get("question_title") or q.get("question_text", ""),
             "timestamp_s": round(ts, 2),
             "timestamp": mmss(ts),
@@ -263,43 +262,51 @@ def build_observations(questions: list[dict], baseline: dict) -> list[dict]:
     return obs
 
 
-def _short(q: dict, n: int = 60) -> str:
-    t = q.get("question_title") or q.get("question_text", "")
-    return t if len(t) <= n else t[: n - 1] + "…"
+def _short(text: str, n: int = 60) -> str:
+    return text if len(text) <= n else text[: n - 1] + "…"
 
 
-def build_tips(questions: list[dict], baseline: dict, trends: dict) -> list[dict]:
-    tips: dict[str, dict] = {}
+def build_followups(questions: list[dict], baseline: dict, entered: list[dict]) -> list[dict]:
+    """Suggestions for the evaluator, each linked to evidence (question + timestamp). Stored under ``tips``."""
+    items: list[dict] = []
 
-    def add(key, tpl, q, ev):
-        if key not in tips:
-            tips[key] = {"id": f"tip-{len(tips)}", "key": key, "text": _bi(tpl, q=_short(q)), "evidence": []}
-        tips[key]["evidence"].append(ev)
+    def add(key, tpl, q, ev, **kw):
+        items.append({"id": f"fu-{len(items)}", "key": key, "question_index": q.get("index") if q else None,
+                      "question_id": (q or {}).get("question_id"),
+                      "text": _bi(tpl, q=_short((q or {}).get("question_title") or (q or {}).get("question_text", "")), **kw),
+                      "evidence": ev})
 
     for q in questions:
-        ts = _observation_time(q)
-        for metric, direction in (q.get("flags") or {}).items():
-            tpl = TIP_TEMPLATES.get((metric, direction))
-            if tpl:
-                add(f"{metric}:{direction}", tpl, q, {"question_index": q["index"], "timestamp_s": round(ts, 2),
-                                                     "timestamp": mmss(ts), "metric": metric,
-                                                     "value": q["metrics"].get(metric), "baseline": baseline.get(metric)})
-        for issue in content_issues(q):
-            key = "answered" if issue in ("answered_no", "answered_partial", "off_topic") else issue
-            if key in TIP_TEMPLATES:
-                t0 = q["metrics"].get("answer_onset_s") or q["a_start"]
-                add(key, TIP_TEMPLATES[key], q, {"question_index": q["index"], "timestamp_s": round(t0, 2),
-                                                "timestamp": mmss(t0), "metric": issue, "value": None, "baseline": None})
-    for p in trends.get("progression", []):
-        if p["metric"] in ("silence_before_s", "fillers_per_100_words", "pauses_per_min") and p["direction"] == "increase":
-            names = METRIC_NAMES[p["metric"]]
-            key = f"progression:{p['metric']}"
-            tips[key] = {"id": f"tip-{len(tips)}", "key": key,
-                         "text": {"en": TIP_TEMPLATES["progression"][0].format(m=names[0].lower()),
-                                  "ar": TIP_TEMPLATES["progression"][1].format(m=names[1])},
-                         "evidence": [{"question_index": None, "timestamp_s": None, "timestamp": None, "metric": p["metric"],
-                                       "value": p["last"], "baseline": p["first"]}]}
-    return list(tips.values())
+        t0 = q["metrics"].get("answer_onset_s") or q["a_start"]
+        ev0 = [{"question_index": q["index"], "timestamp_s": round(t0, 2), "timestamp": mmss(t0),
+                "metric": "answer", "value": None, "baseline": None}]
+        issues = content_issues(q)
+        missing = _missing_points(q)
+        if missing:
+            add("points_missing", FOLLOWUP_TEMPLATES["points_missing"], q, ev0, points=_points_text(missing))
+        elif "no_example" in issues:
+            add("no_example", FOLLOWUP_TEMPLATES["no_example"], q, ev0)
+        if not missing and ("answered_partial" in issues or "answered_no" in issues or "off_topic" in issues):
+            add("answered", FOLLOWUP_TEMPLATES["answered"], q, ev0)
+        elif "too_short" in issues and not missing:
+            add("too_short", FOLLOWUP_TEMPLATES["too_short"], q, ev0)
+        flags = q.get("flags") or {}
+        if flags:
+            ts = _observation_time(q)
+            names_en = ", ".join(METRIC_NAMES[m][0].lower() for m in list(flags)[:3])
+            names_ar = "، ".join(METRIC_NAMES[m][1] for m in list(flags)[:3])
+            ev = [{"question_index": q["index"], "timestamp_s": round(ts, 2), "timestamp": mmss(ts), "metric": m,
+                   "value": q["metrics"].get(m), "baseline": baseline.get(m)} for m in flags]
+            title = _short(q.get("question_title") or q.get("question_text", ""))
+            items.append({"id": f"fu-{len(items)}", "key": "pattern", "question_index": q["index"],
+                          "question_id": q.get("question_id"),
+                          "text": {"en": FOLLOWUP_TEMPLATES["pattern"][0].format(q=title, what=names_en),
+                                   "ar": FOLLOWUP_TEMPLATES["pattern"][1].format(q=title, what=names_ar)},
+                          "evidence": ev})
+    for e in entered:
+        if e["status"] == "not_detected":
+            add("not_detected", FOLLOWUP_TEMPLATES["not_detected"], {"question_title": e["text"], "question_id": e["id"]}, [])
+    return items
 
 
 def trend_statements(trends: dict) -> list[dict]:
@@ -333,12 +340,20 @@ def trend_statements(trends: dict) -> list[dict]:
 
 def build_report(*, job_id: str, media: dict, transcript: dict, segments: list[dict], metrics: list[dict],
                  content: list[dict], source: str, z_threshold: float = 1.5, video_tracked: bool = True,
-                 llm_configured: bool = False) -> dict:
+                 llm_configured: bool = False, interview: dict | None = None,
+                 not_detected: list[str] | None = None) -> dict:
     questions = []
     for seg, m, c in zip(segments, metrics, content):
         q = dict(seg)
         q["metrics"] = m
         q["content"] = c
+        q.setdefault("question_id", None)
+        q.setdefault("source", "detected")
+        q["match_status"] = MATCH_FROM_ANSWERED.get((c or {}).get("answered", ""), "partial")
+        pts = (c or {}).get("points") or []
+        q["points_covered"] = sum(1 for p in pts if p.get("status") == "covered")
+        q["points_partial"] = sum(1 for p in pts if p.get("status") == "partial")
+        q["points_total"] = len(pts)
         questions.append(q)
     cd = analyze(questions, z_threshold)
     for q, pq in zip(questions, cd["per_question"]):
@@ -347,26 +362,45 @@ def build_report(*, job_id: str, media: dict, transcript: dict, segments: list[d
         q["organization_score"] = ORG_SCORE.get((q["content"] or {}).get("organization", ""))
     baseline = cd["baseline"]
     observations = build_observations(questions, baseline)
-    tips = build_tips(questions, baseline, cd["trends"])
 
-    warnings = []
+    # Entered questions in the company's order, with where (and whether) they were found.
+    by_qid = {q["question_id"]: q for q in questions if q.get("question_id")}
+    entered = []
+    for e in (interview or {}).get("questions", []):
+        q = by_qid.get(e["id"])
+        entered.append({**e, "status": "detected" if q else "not_detected",
+                        "segment_index": q["index"] if q else None,
+                        "match_status": q["match_status"] if q else "not_detected"})
+    missing = not_detected if not_detected is not None else [e["id"] for e in entered if e["status"] == "not_detected"]
+    followups = build_followups(questions, baseline, entered)
+
+    warnings: list[dict] = []
     duration = media.get("duration_s", 0)
+
+    def warn(code: str, **kw):
+        warnings.append({"code": code, "text": _bi(WARNINGS[code], **kw)})
+
     if not media.get("has_video"):
-        warnings.append("audio_only")
+        warn("audio_only")
     elif not video_tracked:
-        warnings.append("no_video_detected")
+        warn("no_video_detected")
     if duration < 60:
-        warnings.append("short_recording")
+        warn("short_recording")
     mp = transcript.get("mean_word_probability")
     if not transcript.get("words") or (mp is not None and mp < 0.6):
-        warnings.append("poor_audio")
+        warn("poor_audio")
     if not segments:
-        warnings.append("no_questions")
+        warn("no_questions")
     elif len(segments) < 3:
-        warnings.append("few_answers")
+        warn("few_answers")
+    if missing and segments:
+        warn("not_detected", n=len(missing))
     if source == "heuristic" and not llm_configured:
-        warnings.append("offline_mode")
+        warn("offline_mode")
 
+    iv = None
+    if interview:
+        iv = {k: interview.get(k) for k in ("id", "job_title", "language", "candidate_label", "criteria", "created_at")}
     return {
         "version": REPORT_VERSION,
         "job_id": job_id,
@@ -377,13 +411,16 @@ def build_report(*, job_id: str, media: dict, transcript: dict, segments: list[d
         "analysis_source": source,
         "z_threshold": z_threshold,
         "disclaimer": DISCLAIMER,
-        "warnings": [{"code": w, "text": _bi(WARNINGS[w])} for w in warnings],
+        "interview": iv,
+        "entered_questions": entered,
+        "not_detected": missing,
+        "warnings": warnings,
         "metric_specs": {k: {**spec(k), "name": {"en": v[0], "ar": v[1]}} for k, v in METRIC_NAMES.items()},
         "baseline": baseline,
         "questions": questions,
         "observations": observations,
         "trends": {**cd["trends"], "statements": trend_statements(cd["trends"])},
-        "tips": tips,
+        "tips": followups,
         "transcript": {"language": transcript.get("language"),
                        "words": [{"w": w["w"], "s": w["s"], "e": w["e"]} for w in transcript.get("words", [])]},
     }
@@ -391,44 +428,90 @@ def build_report(*, job_id: str, media: dict, transcript: dict, segments: list[d
 
 # ---------------------------------------------------------------- HTML export
 
-def render_html(report: dict, lang: str = "en") -> str:
+DECISION_NAMES = {"advance": ("Advance", "تقدّم للمرحلة التالية"), "hold": ("Hold", "تعليق"),
+                  "reject": ("Reject", "رفض"), "undecided": ("Undecided", "لم يُحسم")}
+STATUS_NAMES = {"answered": ("answered", "تمت الإجابة"), "partial": ("partially", "جزئيًا"),
+                "not_answered": ("not answered", "لم تتم الإجابة"), "not_detected": ("not detected", "لم يُكتشف"),
+                "covered": ("covered", "مغطّاة"), "not_covered": ("not covered", "غير مغطّاة")}
+
+
+def render_html(report: dict, lang: str = "en", notes: dict | None = None) -> str:
     lang = "ar" if lang == "ar" else "en"
     rtl = lang == "ar"
     L = (lambda en, ar: ar if rtl else en)
+    S = (lambda key: STATUS_NAMES.get(key, (key, key))[1 if rtl else 0])
     e = html.escape
+    notes = notes or {}
+    per_q_notes = notes.get("per_question") or {}
+    qs = report["questions"]
     rows = []
-    for q in report["questions"]:
+    for q in qs:
         m = q["metrics"]
         lab = q.get("labels", {})
+        pts = f"{q.get('points_covered', 0)}/{q.get('points_total', 0)}" if q.get("points_total") else "–"
         rows.append(
             f"<tr><td>{mmss(q['q_start'])}</td><td>{e(q.get('question_title') or q['question_text'])}</td>"
-            f"<td>{fmt('speech_rate_wpm', m.get('speech_rate_wpm'))} ({e(lab.get('speech_rate', ''))})</td>"
+            f"<td>{S(q.get('match_status', ''))}</td><td>{pts}</td>"
             f"<td>{fmt('silence_before_s', m.get('silence_before_s'))} s</td>"
-            f"<td>{fmt('fillers_per_100_words', m.get('fillers_per_100_words'))}</td>"
+            f"<td>{fmt('speech_rate_wpm', m.get('speech_rate_wpm'))} ({e(lab.get('speech_rate', ''))})</td>"
             f"<td>{e(lab.get('answer_pattern', '').replace('_', ' '))}</td></tr>")
-    obs = "".join(
-        f"<div class='card'><b>{o['timestamp']} — {e(o['question_title'])}</b><p>{e(o['text'][lang])}</p></div>"
-        for o in report["observations"]) or f"<p>{L('No notable deviations.', 'لا توجد انحرافات ملحوظة.')}</p>"
+    cards = []
+    order = report.get("entered_questions") or []
+    seen = set()
+    for eq in order:
+        if eq["status"] == "not_detected":
+            cards.append(f"<div class='card'><b>{e(eq['text'])}</b><p>{S('not_detected')}</p></div>")
+            continue
+        seen.add(eq["segment_index"])
+        cards.append(_card_html(qs[eq["segment_index"]], report, lang, per_q_notes, S))
+    for q in qs:
+        if q["index"] not in seen:
+            cards.append(_card_html(q, report, lang, per_q_notes, S))
     trends = "".join(f"<li>{e(s['text'][lang])}</li>" for s in report["trends"]["statements"])
-    tips = "".join(
+    fus = "".join(
         f"<li>{e(t['text'][lang])} <small>({', '.join(ev['timestamp'] for ev in t['evidence'] if ev.get('timestamp'))})</small></li>"
         for t in report["tips"])
     warns = "".join(f"<li>{e(w['text'][lang])}</li>" for w in report["warnings"])
+    iv = report.get("interview") or {}
+    dec = notes.get("decision")
+    dec_txt = DECISION_NAMES[dec][1 if rtl else 0] if dec in DECISION_NAMES else L("not set", "لم يُحدَّد")
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head><meta charset="utf-8">
 <title>InterviewLens report</title><style>
-body{{font-family:system-ui,Segoe UI,Tahoma,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#0f172a}}
+body{{font-family:system-ui,Segoe UI,Tahoma,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#0f172a}}
 h1{{color:#0b2a5b}}h2{{color:#0e7490;border-bottom:2px solid #22d3ee;padding-bottom:.2rem}}
 table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #cbd5e1;padding:.4rem;text-align:start}}
 th{{background:#0b2a5b;color:#fff}}.card{{border-inline-start:4px solid #06b6d4;background:#f0f9ff;padding:.6rem 1rem;margin:.6rem 0}}
+.note{{background:#fefce8;border:1px dashed #ca8a04;padding:.4rem .6rem}}
 footer{{margin-top:2rem;font-size:.85rem;color:#475569;border-top:1px solid #cbd5e1;padding-top:.6rem}}</style></head><body>
-<h1>InterviewLens — {L('Interview review report', 'تقرير مراجعة المقابلة')}</h1>
-<p>{L('Duration', 'المدة')}: {mmss(report['duration_s'])} · {L('Questions', 'الأسئلة')}: {len(report['questions'])}</p>
+<h1>InterviewLens — {L('Interview review', 'مراجعة المقابلة')}</h1>
+<p>{L('Job', 'الوظيفة')}: <b>{e(iv.get('job_title') or '–')}</b> · {L('Candidate', 'المرشح')}: <b>{e(iv.get('candidate_label') or '–')}</b>
+ · {L('Duration', 'المدة')}: {mmss(report['duration_s'])}</p>
+<p>{L("Evaluator's decision (set by a human)", 'قرار المقيّم (يحدده إنسان)')}: <b>{e(dec_txt)}</b></p>
 {f'<ul>{warns}</ul>' if warns else ''}
 <h2>{L('Per-question overview', 'نظرة عامة لكل سؤال')}</h2>
-<table><tr><th>{L('Time', 'الوقت')}</th><th>{L('Question', 'السؤال')}</th><th>{L('Speech rate (wpm)', 'معدل الكلام')}</th>
-<th>{L('Silence before reply', 'الصمت قبل الرد')}</th><th>{L('Fillers /100 words', 'الحشو/100 كلمة')}</th><th>{L('Answer pattern', 'نمط الإجابة')}</th></tr>
+<table><tr><th>{L('Time', 'الوقت')}</th><th>{L('Question', 'السؤال')}</th><th>{L('Answered?', 'هل أُجيب؟')}</th>
+<th>{L('Points covered', 'النقاط المغطاة')}</th><th>{L('Silence before reply', 'الصمت قبل الرد')}</th>
+<th>{L('Speech rate (wpm)', 'معدل الكلام')}</th><th>{L('Answer pattern', 'نمط الإجابة')}</th></tr>
 {''.join(rows)}</table>
-<h2>{L('Observations', 'الملاحظات')}</h2>{obs}
+<h2>{L('Questions', 'الأسئلة')}</h2>{''.join(cards)}
 <h2>{L('Change across the interview', 'التغيّر على مدار المقابلة')}</h2><ul>{trends}</ul>
-<h2>{L('Improvement tips', 'نصائح للتحسين')}</h2><ul>{tips}</ul>
+<h2>{L('Suggested follow-ups', 'أسئلة متابعة مقترحة')}</h2><ul>{fus}</ul>
+{f"<h2>{L('General notes', 'ملاحظات عامة')}</h2><p class='note'>{e(notes.get('general') or '')}</p>" if notes.get('general') else ''}
 <footer>{e(report['disclaimer'][lang])}</footer></body></html>"""
+
+
+def _card_html(q: dict, report: dict, lang: str, per_q_notes: dict, S) -> str:
+    e = html.escape
+    c = q.get("content") or {}
+    pts = "".join(
+        f"<li>{e(p['point'])} — <b>{S(p['status'])}</b>"
+        f"{' (' + mmss(p['time_s']) + ') “' + e(p.get('quote') or '') + '”' if p.get('time_s') is not None else ''}</li>"
+        for p in c.get("points", []))
+    obs = next((o for o in report["observations"] if o["question_index"] == q["index"]), None)
+    note = per_q_notes.get(q.get("question_id") or f"seg-{q['index']}")
+    return (f"<div class='card'><b>{mmss(q['q_start'])} — {e(q.get('question_title') or q['question_text'])}</b>"
+            f" · {S(q.get('match_status', ''))}"
+            f"{'<p>' + e(c.get('summary')) + '</p>' if c.get('summary') else ''}"
+            f"{'<ul>' + pts + '</ul>' if pts else ''}"
+            f"{'<p>' + e(obs['text'][lang]) + '</p>' if obs else ''}"
+            f"{'<p class=note>' + e(note) + '</p>' if note else ''}</div>")

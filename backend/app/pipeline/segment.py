@@ -127,9 +127,14 @@ def sanitize_user_segments(raw: list[dict], duration_s: float) -> list[dict]:
         if not (0 <= q_start <= q_end <= a_start < a_end <= duration_s + 1):
             raise ValueError(f"invalid boundaries for question '{r.get('question_text', '')[:40]}'")
         qt = str(r.get("question_text") or "").strip()
+        qid = r.get("question_id") or None
         out.append({"index": 0, "question_text": qt, "question_title": str(r.get("question_title") or qt),
+                    "question_id": str(qid) if qid else None,
                     "q_start": q_start, "q_end": q_end, "a_start": a_start, "a_end": a_end})
     out.sort(key=lambda s: s["q_start"])
+    ids = [s["question_id"] for s in out if s["question_id"]]
+    if len(ids) != len(set(ids)):
+        raise ValueError("the same entered question is placed twice")
     for a, b in zip(out, out[1:]):
         if b["q_start"] < a["a_end"] - 0.01:
             raise ValueError("segments overlap")

@@ -11,14 +11,14 @@ from __future__ import annotations
 
 import logging
 import re
-from functools import lru_cache
 
 import numpy as np
 
 from ..config import get_settings
 from ..llm import gemini
 from . import audio_features, video_features
-from .text_utils import count_fillers, tokens
+from . import embeddings
+from .text_utils import build_sentences, count_fillers, tokens
 from .vad import Segment, pauses_from_words, pauses_in_range, silence_before_answer
 
 log = logging.getLogger(__name__)
@@ -110,26 +110,15 @@ def densest_cluster_start(times: list[float], window_s: float = 10.0) -> float |
 
 # ---------------------------------------------------------------- content flags
 
-@lru_cache(maxsize=1)
-def _embedder():
-    from sentence_transformers import SentenceTransformer
-
-    return SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2",
-                               cache_folder=str(get_settings().models_dir / "sentence-transformers"))
-
-
 def relevance(question: str, answer: str) -> float:
     """Cosine similarity between question and answer (embedding model; token overlap fallback)."""
     if not question.strip() or not answer.strip():
         return 0.0
-    try:
-        model = _embedder()
-        q, a = model.encode([question, answer[:2000]], normalize_embeddings=True)
-        return float(np.dot(q, a))
-    except Exception as e:  # offline / model not downloadable
-        log.warning("embedding model unavailable (%s); using token overlap", e)
-        qt, at = set(tokens(question)), set(tokens(answer))
-        return len(qt & at) / max(1, len(qt))
+    vecs = embeddings.embed([question, answer])
+    if vecs is not None:
+        return float(np.dot(vecs[0], vecs[1]))
+    qt, at = set(tokens(question)), set(tokens(answer))
+    return len(qt & at) / max(1, len(qt))
 
 
 def _contains_any(text: str, markers: list[str]) -> bool:
@@ -214,3 +203,135 @@ def content_flags(items: list[dict]) -> tuple[list[dict], str]:
 
 def text_between(words: list[dict], start: float, end: float) -> str:
     return " ".join(w["w"] for w in answer_words(words, start, end))
+
+
+# ---------------------------------------------------------------- expected points (company flow)
+
+POINT_EXAMPLE_HINTS = ["situation", "example", "specific", "a time", "instance", "story", "experience",
+                       "موقف", "مثال", "محدد", "تجربه", "قصه", "مره"]
+POINT_RESULT_HINTS = ["result", "outcome", "impact", "resolved", "lesson", "learned", "ended",
+                      "النتيجه", "نتيجه", "اثر", "تعلم", "انتهي"]
+RESULT_MARKERS = ["as a result", "the result", "in the end", "finally", "eventually", "so the customer", "it worked",
+                  "resolved", "solved", "we fixed", "i learned", "outcome", "afterwards",
+                  "النتيجه", "في النهايه", "بالنهايه", "بالتالي", "انحلت", "حليت", "تعلمت", "نجحت"]
+ACTION_HINTS = ["what they did", "action", "steps", "how they", "handled", "approach", "ما فعله", "الاجراء", "الخطوات", "تصرف"]
+ACTION_RE = re.compile(r"\b(i|we)\s+(\w+ed|made|took|told|gave|went|spoke|wrote|built|led|found|did|kept|chose|set)\b"
+                       r"|(قمت|عملت|اتصلت|شرحت|اعتذرت|حليت|بنيت|قررت|كلمت|تواصلت|سويت)")
+
+
+def _has_hint(text: str, hints: list[str]) -> bool:
+    """Substring match on normalized text, so inflected Arabic forms (موقفًا → موقفا) still match "موقف"."""
+    t = " ".join(tokens(text))
+    return any(" ".join(tokens(h)) in t for h in hints if tokens(h))
+
+
+def answer_sentences(words: list[dict], a_start: float, a_end: float) -> list[dict]:
+    return build_sentences(answer_words(words, a_start, a_end))
+
+
+def _sim_matrix(points: list[str], sents: list[str]) -> np.ndarray:
+    vecs = embeddings.embed(points + sents)
+    if vecs is not None:
+        return vecs[: len(points)] @ vecs[len(points):].T
+    from .align import content_tokens
+
+    out = np.zeros((len(points), len(sents)))
+    for i, p in enumerate(points):
+        pt = content_tokens(p)
+        for j, s in enumerate(sents):
+            out[i, j] = len(pt & content_tokens(s)) / len(pt) if pt else 0.0
+    return out
+
+
+def point_coverage(points: list[str], sents: list[dict], has_example: bool) -> list[dict]:
+    """Offline coverage of expected points: best-matching answer sentence (embeddings or word overlap)
+    plus intent rules for "specific situation" (needs an example marker) and "result" points."""
+    if not points:
+        return []
+    texts = [s["text"] for s in sents]
+    S = _sim_matrix(points, texts) if texts else np.zeros((len(points), 0))
+    emb = embeddings.embed(["x"]) is not None
+    hi, lo = (0.55, 0.38) if emb else (0.6, 0.3)
+    out = []
+    for i, p in enumerate(points):
+        j = int(np.argmax(S[i])) if texts else -1
+        score = float(S[i, j]) if j >= 0 else 0.0
+        status = "covered" if score >= hi else "partial" if score >= lo else "not_covered"
+        if _has_hint(p, POINT_EXAMPLE_HINTS):
+            hit = next((k for k, t in enumerate(texts) if _contains_any(t, EXAMPLE_MARKERS)), None)
+            if has_example and hit is not None:
+                status, j = "covered", hit
+            else:
+                status = "not_covered"
+        elif _has_hint(p, POINT_RESULT_HINTS):
+            hit = next((k for k, t in enumerate(texts) if _contains_any(t, RESULT_MARKERS)), None)
+            if hit is not None:  # an explicit outcome statement ("as a result", "في النهاية") covers a result point
+                status, j = "covered", hit
+            elif status == "covered":
+                status = "partial"
+        elif _has_hint(p, ACTION_HINTS):
+            hits = [k for k, t in enumerate(texts) if ACTION_RE.search(" ".join(tokens(t)))]
+            if hits and status != "covered":
+                # an action sentence that also overlaps the point's topic counts as covered
+                k = max(hits, key=lambda x: S[i, x])
+                status, j = ("covered" if S[i, k] >= lo else "partial"), k
+        has_ev = status != "not_covered" and j >= 0
+        out.append({"point": p, "status": status, "score": round(score, 3),
+                    "quote": _first_sentence(texts[j], 25) if has_ev else "",
+                    "time_s": round(sents[j]["s"], 2) if has_ev else None})
+    return out
+
+
+def _fallback_summary(sents: list[dict], wc: int, dur: float) -> str:
+    if not sents:
+        return ""
+    lead = " ".join(s["text"] for s in sents[:2])
+    w = lead.split()
+    return " ".join(w[:40]) + (" …" if len(w) > 40 else "")
+
+
+def evaluate(items: list[dict], context: dict) -> tuple[list[dict], str]:
+    """Company flow. items: [{index, question, question_type, expected_points, answer, sentences, metrics}].
+
+    Returns content dicts (same keys as ``heuristic_flags`` + summary, points) and the source.
+    """
+    if not items:
+        return [], "heuristic"
+    if gemini.available():
+        try:
+            out = gemini.evaluate_answers([
+                {"index": it["index"], "question": it["question"], "question_type": it.get("question_type") or "other",
+                 "expected_points": it.get("expected_points") or [], "sentences": it["sentences"],
+                 "word_count": it["metrics"].get("word_count", 0), "duration_s": it["metrics"].get("answer_duration_s", 0)}
+                for it in items], context)
+            by_idx = {e.index: e for e in out.items}
+            if all(it["index"] in by_idx for it in items):
+                results = []
+                for it in items:
+                    e = by_idx[it["index"]]
+                    pts_by = {p.point_index: p for p in e.points}
+                    points = []
+                    for k, p in enumerate(it.get("expected_points") or []):
+                        pc = pts_by.get(k)
+                        sent = it["sentences"][pc.evidence_sentence] if pc and 0 <= pc.evidence_sentence < len(it["sentences"]) else None
+                        status = pc.status if pc else "not_covered"
+                        points.append({"point": p, "status": status, "quote": (pc.quote if pc else "") if status != "not_covered" else "",
+                                       "time_s": round(sent["s"], 2) if sent and status != "not_covered" else None})
+                    d = e.model_dump(exclude={"points", "index"})
+                    d.update({"question_type": it.get("question_type") or classify_question(it["question"]),
+                              "points": points, "summary_source": "gemini"})
+                    results.append(d)
+                return results, "gemini"
+            log.warning("gemini evaluation missing items; using heuristic")
+        except gemini.LLMUnavailable as e:
+            log.warning("gemini evaluation unavailable, using heuristic: %s", e)
+    results = []
+    for it in items:
+        c = heuristic_flags(it["question"], it["answer"], it["metrics"])
+        if it.get("question_type") and it["question_type"] != "other":
+            c["question_type"] = it["question_type"]
+        c["points"] = point_coverage(it.get("expected_points") or [], it["sentences"], c["has_example"])
+        c["summary"] = _fallback_summary(it["sentences"], c.get("word_count", 0), 0)
+        c["summary_source"] = "excerpt"
+        results.append(c)
+    return results, "heuristic"

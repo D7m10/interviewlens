@@ -75,6 +75,12 @@ def test_sanitize_user_segments():
     assert [s["index"] for s in segs] == [0, 1] and segs[0]["q_start"] == 0
     with pytest.raises(ValueError):
         sanitize_user_segments([{"q_start": 0, "q_end": 5, "a_start": 4, "a_end": 9}], 60)
+    # an entered question can be placed only once; the id is kept
+    ok = sanitize_user_segments([{"q_start": 0, "q_end": 1, "a_start": 2, "a_end": 5, "question_id": "q3"}], 60)
+    assert ok[0]["question_id"] == "q3"
+    with pytest.raises(ValueError):
+        sanitize_user_segments([{"q_start": 0, "q_end": 1, "a_start": 2, "a_end": 5, "question_id": "q3"},
+                                {"q_start": 6, "q_end": 7, "a_start": 8, "a_end": 9, "question_id": "q3"}], 60)
     with pytest.raises(ValueError):
         sanitize_user_segments([{"q_start": 0, "q_end": 1, "a_start": 2, "a_end": 20},
                                 {"q_start": 10, "q_end": 11, "a_start": 12, "a_end": 25}], 60)

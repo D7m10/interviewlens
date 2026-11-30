@@ -15,7 +15,7 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 # Hard rules shared by the LLM system prompt, docs and UI.
 HARD_RULES = """\
 - NEVER judge lying, honesty, confidence, personality, emotions, stress, or job suitability.
-- NEVER output hire / no-hire or any score of the person.
+- NEVER output hire / no-hire, an overall candidate score, or a ranking of candidates. The human evaluator decides.
 - NO facial-expression or emotion recognition.
 - Describe only observable patterns (what was said, timing, structure), never psychological meaning.
 - Every statement must be grounded in the transcript text you are given."""
@@ -34,7 +34,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=str(BACKEND_DIR / ".env"), env_file_encoding="utf-8", extra="ignore")
 
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.8-flash"
+    gemini_fallback_model: str = "gemini-3.1-flash-lite"  # used when the main model is overloaded / unavailable
     whisper_model: str = "small"
     whisper_device: str = "auto"
     whisper_compute_type: str = "int8"

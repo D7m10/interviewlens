@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
-from . import storage
+from . import interviews, storage
 from .config import get_settings
 from .llm import gemini
 from .pipeline import extract, runner, segment
@@ -58,12 +58,23 @@ def health() -> dict:
 
 @app.post("/api/jobs")
 async def create_job(background: BackgroundTasks, file: UploadFile = File(...)) -> dict:
+    """Legacy flow: upload without entered questions (questions are detected automatically)."""
+    job_id = storage.new_job_id()
+    storage.job_dir(job_id).mkdir(parents=True, exist_ok=True)
+    await _save_upload(job_id, file, delete_on_error=True)
+    background.add_task(_run_serialized, runner.run_job, job_id)
+    return {"job_id": job_id}
+
+
+async def _save_upload(job_id: str, file: UploadFile, delete_on_error: bool) -> None:
     ext = Path(file.filename or "").suffix.lower()
     if ext not in extract.ALLOWED_EXTENSIONS:
+        if delete_on_error:
+            storage.delete_job(job_id)
         raise HTTPException(400, f"Unsupported file type '{ext or '?'}'. Allowed: {', '.join(sorted(extract.ALLOWED_EXTENSIONS))}.")
-    job_id = storage.new_job_id()
     d = storage.job_dir(job_id)
-    d.mkdir(parents=True, exist_ok=True)
+    for old in d.glob("source.*"):
+        old.unlink()
     dst = d / f"source{ext}"
     limit = settings.max_upload_mb * 1024 * 1024
     size = 0
@@ -81,12 +92,104 @@ async def create_job(background: BackgroundTasks, file: UploadFile = File(...)) 
         except extract.MediaError as e:
             raise HTTPException(400, str(e))
     except HTTPException:
-        storage.delete_job(job_id)
+        if delete_on_error:
+            storage.delete_job(job_id)
+        else:
+            dst.unlink(missing_ok=True)
         raise
     storage.set_status(job_id, "queued", filename=file.filename, size_bytes=size, duration_s=round(info.duration_s, 2))
-    background.add_task(_run_serialized, runner.run_job, job_id)
-    log.info("job %s created (%s, %.1f MB)", job_id, file.filename, size / 1e6)
-    return {"job_id": job_id}
+    log.info("job %s: upload saved (%s, %.1f MB)", job_id, file.filename, size / 1e6)
+
+
+# ---------------------------------------------------------------- company flow: interviews
+
+@app.post("/api/interviews")
+def create_interview(body: interviews.InterviewIn) -> dict:
+    iv = interviews.create(body)
+    return {"interview_id": iv["id"], "interview": iv}
+
+
+def _require_interview(iid: str) -> dict:
+    _require_job(iid)
+    iv = interviews.get(iid)
+    if iv is None:
+        raise HTTPException(404, "Interview not found")
+    return iv
+
+
+@app.get("/api/interviews/{iid}")
+def get_interview(iid: str) -> dict:
+    iv = _require_interview(iid)
+    return {**iv, "status": storage.get_status(iid), "notes": interviews.get_notes(iid)}
+
+
+@app.post("/api/interviews/{iid}/recording")
+async def upload_recording(iid: str, background: BackgroundTasks, file: UploadFile = File(...)) -> dict:
+    iv = _require_interview(iid)
+    if not iv.get("consent"):
+        raise HTTPException(400, "Consent is required before uploading a recording.")
+    st = storage.get_status(iid) or {}
+    if st.get("stage") not in (None, "awaiting_upload", "error", "done"):
+        raise HTTPException(409, "This interview is already being processed.")
+    await _save_upload(iid, file, delete_on_error=False)
+    background.add_task(_run_serialized, runner.run_job, iid)
+    return {"job_id": iid, "interview_id": iid}
+
+
+class QuestionsIn(BaseModel):
+    questions: list[interviews.QuestionIn]
+
+
+@app.get("/api/interviews/{iid}/questions")
+def get_questions(iid: str) -> dict:
+    return {"questions": _require_interview(iid)["questions"]}
+
+
+@app.put("/api/interviews/{iid}/questions")
+def put_questions(iid: str, body: QuestionsIn, background: BackgroundTasks) -> dict:
+    _require_interview(iid)
+    if not body.questions:
+        raise HTTPException(400, "At least one question is required.")
+    iv = interviews.set_questions(iid, body.questions)
+    realigning = (storage.job_dir(iid) / "transcript.json").exists()
+    if realigning:  # re-locate questions and re-analyze without re-transcribing
+        storage.set_status(iid, "segmenting")
+        background.add_task(_run_serialized, runner.realign, iid)
+    return {"questions": iv["questions"], "realigning": realigning}
+
+
+@app.get("/api/interviews/{iid}/notes")
+def get_notes(iid: str) -> dict:
+    _require_interview(iid)
+    return interviews.get_notes(iid)
+
+
+@app.put("/api/interviews/{iid}/notes")
+def put_notes(iid: str, body: interviews.NotesIn) -> dict:
+    _require_interview(iid)
+    return interviews.set_notes(iid, body)
+
+
+@app.get("/api/positions")
+def list_positions() -> list[dict]:
+    return interviews.positions()
+
+
+@app.get("/api/question-templates")
+def list_templates() -> list[dict]:
+    return interviews.list_templates()
+
+
+@app.post("/api/question-templates")
+def create_template(body: interviews.TemplateIn) -> dict:
+    return interviews.add_template(body)
+
+
+@app.delete("/api/question-templates/{tid}")
+def delete_template(tid: str) -> dict:
+    if not interviews.delete_template(tid):
+        raise HTTPException(404, "Template not found")
+    return {"deleted": True}
 
 
 @app.get("/api/jobs/{job_id}")
@@ -189,7 +292,8 @@ def job_media(job_id: str, request: Request) -> Response:
 @app.get("/api/jobs/{job_id}/export", response_class=HTMLResponse)
 def job_export(job_id: str, lang: str = "en") -> HTMLResponse:
     rep = job_report(job_id)
-    return HTMLResponse(render_html(rep, lang),
+    notes = interviews.get_notes(job_id) if interviews.get(job_id) else None
+    return HTMLResponse(render_html(rep, lang, notes),
                         headers={"Content-Disposition": f'attachment; filename="interviewlens-report-{lang}.html"'})
 
 

@@ -13,7 +13,7 @@ from pathlib import Path
 from .. import storage
 from ..config import get_settings
 from ..llm import gemini
-from . import answer_analysis, audio_features, extract, segment, transcribe, vad, video_features
+from . import align, answer_analysis, audio_features, extract, segment, transcribe, vad, video_features
 from .report import build_report
 
 log = logging.getLogger(__name__)
@@ -48,16 +48,18 @@ def _run(job_id: str) -> None:
     storage.write_json(d / "media.json", media)
     wav = extract.extract_audio(src, d / "audio.wav")
 
+    interview = storage.read_json(d / "interview.json")
+    lang = (interview or {}).get("language")
     _stage(job_id, "transcribing")
-    tr = transcribe.transcribe(wav, info.duration_s,
+    tr = transcribe.transcribe(wav, info.duration_s, language=lang if lang in ("ar", "en") else None,
                                on_progress=lambda f: storage.set_status(job_id, "transcribing", progress=15 + int(35 * f)))
     storage.write_json(d / "transcript.json", tr)
 
     _stage(job_id, "segmenting")
     speech, method = vad.detect_speech(wav)
     storage.write_json(d / "vad.json", {"method": method, "speech": speech})
-    segs, seg_source = segment.split(tr["words"])
-    storage.write_json(d / "segments.json", {"source": seg_source, "segments": segs})
+    segs, seg_source, not_detected = locate_questions(interview, tr["words"])
+    storage.write_json(d / "segments.json", {"source": seg_source, "segments": segs, "not_detected": not_detected})
 
     _stage(job_id, "audio_analysis")
     frames = audio_features.compute_frames(
@@ -77,6 +79,28 @@ def _run(job_id: str) -> None:
     analyze_and_report(job_id, segs, seg_source)
 
 
+def locate_questions(interview: dict | None, words: list[dict]) -> tuple[list[dict], str, list[str]]:
+    """Company flow: align the entered questions. Legacy flow (no interview): detect questions."""
+    if interview and interview.get("questions"):
+        return align.align(interview["questions"], words)
+    segs, src = segment.split(words)
+    return segs, src, []
+
+
+def realign(job_id: str) -> None:
+    """Re-run question location + analysis after the evaluator edits the question list (no re-transcription)."""
+    try:
+        d = storage.job_dir(job_id)
+        tr = storage.read_json(d / "transcript.json", {"words": []})
+        _stage(job_id, "segmenting")
+        segs, src, missing = locate_questions(storage.read_json(d / "interview.json"), tr["words"])
+        storage.write_json(d / "segments.json", {"source": src, "segments": segs, "not_detected": missing})
+        analyze_and_report(job_id, segs, src)
+    except Exception as e:
+        log.error("[%s] realign failed: %s\n%s", job_id[:8], e, traceback.format_exc())
+        storage.set_status(job_id, "error", error=f"Re-alignment failed: {e}")
+
+
 def analyze_and_report(job_id: str, segs: list[dict], seg_source: str) -> dict:
     """Per-answer metrics + content flags + change detection + report. Uses cached frames."""
     s = get_settings()
@@ -88,24 +112,46 @@ def analyze_and_report(job_id: str, segs: list[dict], seg_source: str) -> dict:
     vframes = video_features.load_frames(d / "video_frames.npz")
     words = tr.get("words", [])
 
+    interview = storage.read_json(d / "interview.json")
+    entered = {q["id"]: q for q in (interview or {}).get("questions", [])}
+
     _stage(job_id, "answer_analysis")
     metrics, items = [], []
     for seg in segs:
-        if not seg.get("question_text"):
-            seg["question_text"] = answer_analysis.text_between(words, seg["q_start"], seg["q_end"])
+        spoken = answer_analysis.text_between(words, seg["q_start"], seg["q_end"])
+        q = entered.get(seg.get("question_id") or "")
+        if q:  # entered question: the company's wording is the reference
+            seg["question_text"] = seg["question_title"] = q["text"]
+            seg["source"] = "entered"
+        else:
+            seg["question_id"] = None
+            seg["source"] = "additional" if interview else "detected"
+            if not seg.get("question_text"):
+                seg["question_text"] = spoken
             seg["question_title"] = seg.get("question_title") or seg["question_text"]
+        seg["spoken_text"] = spoken
         m = answer_analysis.compute_metrics(seg, words, speech, aframes, vframes)
         metrics.append(m)
         items.append({"index": seg["index"], "question": seg["question_text"],
-                      "answer": answer_analysis.text_between(words, seg["a_start"], seg["a_end"]), "metrics": m})
-    content, content_source = answer_analysis.content_flags(items)
+                      "question_type": q["type"] if q else None, "expected_points": q["expected_points"] if q else [],
+                      "answer": answer_analysis.text_between(words, seg["a_start"], seg["a_end"]),
+                      "sentences": [{"text": x["text"], "s": x["s"]} for x in
+                                    answer_analysis.answer_sentences(words, seg["a_start"], seg["a_end"])],
+                      "metrics": m})
+    if interview:
+        content, content_source = answer_analysis.evaluate(items, interview)
+    else:
+        content, content_source = answer_analysis.content_flags(items)
     storage.write_json(d / "content.json", {"source": content_source, "items": content})
 
     _stage(job_id, "change_detection")
     source = "gemini" if "gemini" in (seg_source, content_source) else "heuristic"
+    found = {sg.get("question_id") for sg in segs}
+    not_detected = [qid for qid in entered if qid not in found]
     report = build_report(job_id=job_id, media=media, transcript=tr, segments=segs, metrics=metrics,
                           content=content, source=source, z_threshold=s.z_threshold,
-                          video_tracked=vframes is not None, llm_configured=gemini.available())
+                          video_tracked=vframes is not None, llm_configured=gemini.available(),
+                          interview=interview, not_detected=not_detected)
     report["media_url"] = f"/api/jobs/{job_id}/media"
     status = storage.get_status(job_id) or {}
     report["filename"] = status.get("filename")
@@ -124,11 +170,18 @@ def recompute(job_id: str, segs: list[dict]) -> None:
         storage.set_status(job_id, "error", error=f"Recompute failed: {e}")
 
 
-def run_file(path: Path) -> dict:
-    """Run the full pipeline synchronously on a local file (used by scripts/precompute_demo.py)."""
+def run_file(path: Path, interview_in=None) -> dict:
+    """Run the full pipeline synchronously on a local file (used by scripts/precompute_demo.py).
+
+    ``interview_in``: optional ``interviews.InterviewIn`` (job info + entered questions)."""
     import shutil
 
-    job_id = storage.new_job_id()
+    from .. import interviews
+
+    if interview_in is not None:
+        job_id = interviews.create(interview_in)["id"]
+    else:
+        job_id = storage.new_job_id()
     d = storage.job_dir(job_id)
     d.mkdir(parents=True, exist_ok=True)
     shutil.copy2(path, d / f"source{path.suffix.lower()}")

@@ -33,11 +33,15 @@ def _model():
                             download_root=str(s.models_dir / "whisper"))
 
 
-def transcribe(audio_path: Path, duration_s: float, on_progress: Callable[[float], None] | None = None) -> dict:
-    """Return ``{"language", "language_probability", "words": [{w, s, e, p}], "segments": [...]}``."""
+def transcribe(audio_path: Path, duration_s: float, on_progress: Callable[[float], None] | None = None,
+               language: str | None = None) -> dict:
+    """Return ``{"language", "language_probability", "words": [{w, s, e, p}], "segments": [...]}``.
+
+    ``language``: "ar" / "en" to force, None to auto-detect."""
     model = _model()
     segments, info = model.transcribe(
         str(audio_path),
+        language=language,
         word_timestamps=True,
         initial_prompt=FILLER_PROMPT,
         vad_filter=True,

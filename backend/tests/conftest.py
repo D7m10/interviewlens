@@ -11,6 +11,11 @@ os.environ["SERVE_FRONTEND"] = "0"
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+# Deterministic, offline tests: use text similarity instead of the embedding model.
+from app.pipeline import embeddings  # noqa: E402
+
+embeddings.set_enabled(False)
+
 
 def words_from(spec):
     """Build timed words: spec = [(text, start, end), ...]."""
