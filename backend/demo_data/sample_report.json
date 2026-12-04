@@ -1,7 +1,7 @@
 {
  "version": 2,
  "job_id": "sample",
- "created_at": 1796387828.5389326,
+ "created_at": 1796387844.5371525,
  "language": "en",
  "duration_s": 136.3,
  "has_video": true,
@@ -31,7 +31,13 @@
    "order": 0,
    "status": "detected",
    "match": {
-    "status": "not_detected"
+    "status": "confirmed",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.86,
+    "score": 0.92,
+    "margin": 0.41
    },
    "segment_index": 0,
    "match_status": "answered"
@@ -48,7 +54,13 @@
    "order": 1,
    "status": "detected",
    "match": {
-    "status": "not_detected"
+    "status": "confirmed",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.9,
+    "score": 1.05,
+    "margin": 0.52
    },
    "segment_index": 1,
    "match_status": "partial"
@@ -64,7 +76,13 @@
    "order": 2,
    "status": "detected",
    "match": {
-    "status": "not_detected"
+    "status": "confirmed",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.81,
+    "score": 0.88,
+    "margin": 0.33
    },
    "segment_index": 2,
    "match_status": "answered"
@@ -80,7 +98,13 @@
    "order": 3,
    "status": "detected",
    "match": {
-    "status": "not_detected"
+    "status": "needs_review",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.47,
+    "score": 0.69,
+    "margin": 0.06
    },
    "segment_index": 4,
    "match_status": "answered"
@@ -96,14 +120,20 @@
    "order": 4,
    "status": "detected",
    "match": {
-    "status": "not_detected"
+    "status": "confirmed",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.84,
+    "score": 0.9,
+    "margin": 0.38
    },
    "segment_index": 5,
    "match_status": "answered"
   }
  ],
  "not_detected": [],
- "needs_review_count": 0,
+ "needs_review_count": 1,
  "speaker_roles_verified": false,
  "match_log": [
   {
@@ -114,12 +144,12 @@
    "q_end": 8.03,
    "a_start": 9.13,
    "a_end": 27.61,
-   "answer_detected": null,
-   "score": null,
-   "margin": null,
-   "confidence": null,
-   "source": null,
-   "status": "not_detected",
+   "answer_detected": true,
+   "score": 0.92,
+   "margin": 0.41,
+   "confidence": 0.86,
+   "source": "embedding",
+   "status": "confirmed",
    "out_of_order": false,
    "speaker_verified": false
   },
@@ -131,12 +161,12 @@
    "q_end": 34.24,
    "a_start": 38.34,
    "a_end": 61.41,
-   "answer_detected": null,
-   "score": null,
-   "margin": null,
-   "confidence": null,
-   "source": null,
-   "status": "not_detected",
+   "answer_detected": true,
+   "score": 1.05,
+   "margin": 0.52,
+   "confidence": 0.9,
+   "source": "embedding",
+   "status": "confirmed",
    "out_of_order": false,
    "speaker_verified": false
   },
@@ -148,12 +178,12 @@
    "q_end": 67.28,
    "a_start": 68.08,
    "a_end": 84.22,
-   "answer_detected": null,
-   "score": null,
-   "margin": null,
-   "confidence": null,
-   "source": null,
-   "status": "not_detected",
+   "answer_detected": true,
+   "score": 0.88,
+   "margin": 0.33,
+   "confidence": 0.81,
+   "source": "embedding",
+   "status": "confirmed",
    "out_of_order": false,
    "speaker_verified": false
   },
@@ -165,12 +195,12 @@
    "q_end": 99.15,
    "a_start": 100.05,
    "a_end": 112.14,
-   "answer_detected": null,
-   "score": null,
-   "margin": null,
-   "confidence": null,
-   "source": null,
-   "status": "not_detected",
+   "answer_detected": true,
+   "score": 0.69,
+   "margin": 0.06,
+   "confidence": 0.47,
+   "source": "embedding",
+   "status": "needs_review",
    "out_of_order": false,
    "speaker_verified": false
   },
@@ -182,17 +212,25 @@
    "q_end": 118.77,
    "a_start": 119.77,
    "a_end": 131.79,
-   "answer_detected": null,
-   "score": null,
-   "margin": null,
-   "confidence": null,
-   "source": null,
-   "status": "not_detected",
+   "answer_detected": true,
+   "score": 0.9,
+   "margin": 0.38,
+   "confidence": 0.84,
+   "source": "embedding",
+   "status": "confirmed",
    "out_of_order": false,
    "speaker_verified": false
   }
  ],
- "warnings": [],
+ "warnings": [
+  {
+   "code": "needs_review",
+   "text": {
+    "en": "1 question match(es) are uncertain (weak match, a close alternative, or asked out of order) and need review before relying on them.",
+    "ar": "1 من مطابقات الأسئلة غير مؤكدة (تطابق ضعيف أو بديل قريب أو طُرح بترتيب مختلف) وتحتاج إلى مراجعة قبل الاعتماد عليها."
+   }
+  }
+ ],
  "metric_specs": {
   "speech_rate_wpm": {
    "min_diff": 15.0,
@@ -319,6 +357,16 @@
    "q_end": 8.03,
    "a_start": 9.13,
    "a_end": 27.61,
+   "answer_detected": true,
+   "match": {
+    "status": "confirmed",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.86,
+    "score": 0.92,
+    "margin": 0.41
+   },
    "metrics": {
     "word_count": 40,
     "silence_before_s": 1.1,
@@ -416,6 +464,16 @@
    "q_end": 34.24,
    "a_start": 38.34,
    "a_end": 61.41,
+   "answer_detected": true,
+   "match": {
+    "status": "confirmed",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.9,
+    "score": 1.05,
+    "margin": 0.52
+   },
    "metrics": {
     "word_count": 36,
     "silence_before_s": 4.1,
@@ -533,6 +591,16 @@
    "q_end": 67.28,
    "a_start": 68.08,
    "a_end": 84.22,
+   "answer_detected": true,
+   "match": {
+    "status": "confirmed",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.81,
+    "score": 0.88,
+    "margin": 0.33
+   },
    "metrics": {
     "word_count": 37,
     "silence_before_s": 0.8,
@@ -630,6 +698,11 @@
    "q_end": 88.95,
    "a_start": 89.65,
    "a_end": 92.9,
+   "answer_detected": true,
+   "match": {
+    "status": "additional",
+    "source": "question_like"
+   },
    "metrics": {
     "word_count": 8,
     "silence_before_s": 0.7,
@@ -714,6 +787,16 @@
    "q_end": 99.15,
    "a_start": 100.05,
    "a_end": 112.14,
+   "answer_detected": true,
+   "match": {
+    "status": "needs_review",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.47,
+    "score": 0.69,
+    "margin": 0.06
+   },
    "metrics": {
     "word_count": 32,
     "silence_before_s": 0.9,
@@ -763,7 +846,7 @@
     ]
    },
    "match_status": "answered",
-   "needs_review": false,
+   "needs_review": true,
    "points_covered": 2,
    "points_partial": 0,
    "points_total": 2,
@@ -811,6 +894,16 @@
    "q_end": 118.77,
    "a_start": 119.77,
    "a_end": 131.79,
+   "answer_detected": true,
+   "match": {
+    "status": "confirmed",
+    "source": "embedding",
+    "out_of_order": false,
+    "speaker_verified": false,
+    "confidence": 0.84,
+    "score": 0.9,
+    "margin": 0.38
+   },
    "metrics": {
     "word_count": 26,
     "silence_before_s": 1.0,

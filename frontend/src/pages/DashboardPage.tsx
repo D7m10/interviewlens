@@ -80,7 +80,7 @@ export default function DashboardPage() {
                           </td>
                         )}
                         <td className="px-3 py-2 font-medium" dir="auto">{iv.candidate_label}</td>
-                        <td className="num px-3 py-2 text-slate-400">{fmtDate(iv.created_at)}</td>
+                        <td className="px-3 py-2 text-slate-400"><bdi>{fmtDate(iv.created_at)}</bdi></td>
                         <td className="num px-3 py-2 text-slate-400">{iv.question_count}</td>
                         <td className="px-3 py-2">
                           <span className={`chip ${st === 'done' ? 'bg-cyan-500/15 text-cyan-200' : st === 'error' ? 'bg-rose-500/15 text-rose-200' : 'bg-ink-700 text-slate-300'}`}

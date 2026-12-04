@@ -81,6 +81,15 @@ SCRIPT = [
      [("covered", 0), ("covered", 1)], (0.48, 0.7, 5.0)),
 ]
 FILLER_TOKENS = {"umm", "um", "uh"}
+# Invented match certainty for the sample; q4 is shown as an uncertain match so the review flow can be demonstrated.
+_OK = {"status": "confirmed", "source": "embedding", "out_of_order": False, "speaker_verified": False}
+SAMPLE_MATCH = {
+    "q1": {**_OK, "confidence": 0.86, "score": 0.92, "margin": 0.41},
+    "q2": {**_OK, "confidence": 0.9, "score": 1.05, "margin": 0.52},
+    "q3": {**_OK, "confidence": 0.81, "score": 0.88, "margin": 0.33},
+    "q4": {**_OK, "status": "needs_review", "confidence": 0.47, "score": 0.69, "margin": 0.06},
+    "q5": {**_OK, "confidence": 0.84, "score": 0.9, "margin": 0.38},
+}
 
 
 def main() -> None:
@@ -121,7 +130,8 @@ def main() -> None:
         segments.append({"index": i, "question_id": qid, "source": "entered" if q else "additional",
                          "question_text": q["text"] if q else spoken, "question_title": q["text"] if q else spoken,
                          "spoken_text": spoken, "q_start": round(q_start, 2), "q_end": q_end,
-                         "a_start": round(a_start, 2), "a_end": a_end})
+                         "a_start": round(a_start, 2), "a_end": a_end, "answer_detected": True,
+                         "match": SAMPLE_MATCH.get(qid, {"status": "additional", "source": "question_like"})})
         metrics.append({
             "word_count": len(all_toks), "silence_before_s": sil, "answer_duration_s": round(duration, 1),
             "pause_count": n_pauses, "pause_total_s": round(pause_total, 1),
