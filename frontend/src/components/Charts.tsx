@@ -8,8 +8,8 @@ import type { Playback } from '../usePlayback'
 /** Indicators offered in the main chart, in this order. */
 const METRICS = ['speech_rate_wpm', 'silence_before_s', 'pauses_per_min', 'fillers_per_100_words', 'loudness_mean_db', 'head_movement']
 const MIN_POINTS = 3 // fewer answers with a value than this: no chart, no trend
-const AXIS = { stroke: '#64748b', fontSize: 11 }
-const TOOLTIP_STYLE = { background: '#0a1730', border: '1px solid #284a80', borderRadius: 8, color: '#e2e8f0', fontSize: 12 }
+const AXIS = { stroke: '#83838b', fontSize: 11 }
+const TOOLTIP_STYLE = { background: '#ffffff', border: '1px solid #e7e5e1', borderRadius: 6, boxShadow: '0 4px 12px rgba(0,0,0,.06)', color: '#18181b', fontSize: 12 }
 const UNITS: Record<string, { en: string; ar: string }> = {
   wpm: { en: 'words/min', ar: 'كلمة/دقيقة' }, s: { en: 's', ar: 'ث' }, '/min': { en: 'per min', ar: 'في الدقيقة' },
   '/100w': { en: 'per 100 words', ar: 'لكل 100 كلمة' }, dB: { en: 'dB', ar: 'ديسيبل' }, '%': { en: '% of frame', ar: '٪ من الإطار' },
@@ -35,8 +35,8 @@ export function TrendStatements({ report }: { report: Report }) {
   return (
     <ul className="space-y-2">
       {report.trends.statements.map((s, i) => (
-        <li key={i} className="flex gap-2 rounded-lg bg-ink-800/70 px-3 py-2 text-sm text-slate-200">
-          <span className="text-cyan-400">{s.kind === 'none' ? '•' : s.kind === 'progression' ? '↗' : s.kind === 'question_type' ? '⇄' : '◐'}</span>
+        <li key={i} className="flex gap-2.5 text-[13px] text-slate-200">
+          <span className="dot mt-2 bg-slate-500" />
           {bi(s.text)}
         </li>
       ))}
@@ -67,7 +67,7 @@ export function ChangesTab({ report, pb }: { report: Report; pb: Playback }) {
           const off = counts[m] === 0
           return (
             <button key={m} onClick={() => setMetric(m)} disabled={off} title={off ? t('metricUnavailable') : undefined}
-              className={`rounded-lg px-2.5 py-1 text-xs transition ${m === metric ? 'bg-cyan-500 text-ink-950' : off ? 'cursor-not-allowed bg-ink-800/50 text-slate-600 line-through' : 'bg-ink-800 text-slate-300 hover:text-cyan-200'}`}>
+              className={`rounded-lg px-2.5 py-1 text-xs transition ${m === metric ? 'bg-slate-100 text-white' : off ? 'cursor-not-allowed bg-ink-800/50 text-slate-600 line-through' : 'border border-ink-700 bg-ink-900 text-slate-300 hover:bg-ink-800'}`}>
               {bi(report.metric_specs[m]?.name) || m}
             </button>
           )
@@ -85,14 +85,14 @@ export function ChangesTab({ report, pb }: { report: Report; pb: Playback }) {
             <div className="h-64" dir="ltr">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data} margin={{ top: 16, right: 16, bottom: 18, left: -6 }}>
-                  <CartesianGrid stroke="#1a335f" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="#ecebe7" strokeDasharray="3 3" />
                   <XAxis dataKey="short" {...AXIS} interval={0} height={38}
                     tick={(p: any) => {
                       const d = data[p.index]
                       return (
                         <g transform={`translate(${p.x},${p.y + 10})`}>
-                          <text textAnchor="middle" fill="#cbd5e1" fontSize={11} fontWeight={700}>{d?.short}</text>
-                          <text y={13} textAnchor="middle" fill="#64748b" fontSize={9}>{shortTitle(d?.title ?? '', 14)}</text>
+                          <text textAnchor="middle" fill="#3f3f46" fontSize={11} fontWeight={700}>{d?.short}</text>
+                          <text y={13} textAnchor="middle" fill="#83838b" fontSize={9}>{shortTitle(d?.title ?? '', 14)}</text>
                         </g>
                       )
                     }} />
@@ -100,12 +100,12 @@ export function ChangesTab({ report, pb }: { report: Report; pb: Playback }) {
                   <Tooltip contentStyle={TOOLTIP_STYLE}
                     labelFormatter={(_, p: any) => { const d = p?.[0]?.payload; return d ? `${d.short} — ${shortTitle(d.title, 60)}` : '' }}
                     formatter={(v) => [v == null ? t('noValue') : `${fmtMetric(metric, v)} ${unitTxt}`, name]} />
-                  {base !== null && <ReferenceLine y={base} stroke="#94a3b8" strokeDasharray="5 4"
-                    label={{ value: `${t('candidateMedian')}: ${fmtMetric(metric, base)}`, fill: '#94a3b8', fontSize: 10, position: 'insideTopRight' }} />}
-                  <Line type="linear" dataKey="value" stroke="#22d3ee" strokeWidth={2} isAnimationActive={false} connectNulls={false}
+                  {base !== null && <ReferenceLine y={base} stroke="#83838b" strokeDasharray="5 4"
+                    label={{ value: `${t('candidateMedian')}: ${fmtMetric(metric, base)}`, fill: '#83838b', fontSize: 10, position: 'insideTopRight' }} />}
+                  <Line type="linear" dataKey="value" stroke="#24408f" strokeWidth={2} isAnimationActive={false} connectNulls={false}
                     dot={(p: any) => p.payload.value == null ? <g key={p.index} /> : (
                       <circle key={p.index} cx={p.cx} cy={p.cy} r={p.payload.flagged ? 7 : 5}
-                        fill={p.payload.flagged ? '#fbbf24' : '#22d3ee'} stroke="#050d1f" strokeWidth={2}
+                        fill={p.payload.flagged ? '#c98a1a' : '#24408f'} stroke="#ffffff" strokeWidth={2}
                         style={{ cursor: 'pointer' }} onClick={() => pb.seek(p.payload.start)} />
                     )} />
                 </LineChart>
@@ -148,7 +148,7 @@ export function StartVsEnd({ report, metric, unitTxt, labels }: {
           {[[t('startGroup'), a], [t('endGroup'), b]].map(([label, g]: any) => (
             <div key={label} className="rounded-xl border border-ink-700 bg-ink-800/60 p-3">
               <div className="text-xs text-slate-400">{label} · <span className="num">{g.n}</span> {t('questionsCount')} ({g.names.join('، ')})</div>
-              <div className="num mt-1 text-2xl font-bold text-slate-100">{fmtMetric(metric, g.mean)} <span className="text-xs font-normal text-slate-400">{unitTxt}</span></div>
+              <div className="num mt-1 text-xl font-semibold text-slate-100">{fmtMetric(metric, g.mean)} <span className="text-xs font-normal text-slate-400">{unitTxt}</span></div>
             </div>
           ))}
         </div>

@@ -1,3 +1,4 @@
+import { MapPin, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { mmss, putSegments, waitForDone } from '../api'
 import { useI18n } from '../i18n'
@@ -54,7 +55,7 @@ export default function SegmentEditor({ report, pb, onDone, onCancel }:
             <div key={e.id} className="flex items-center gap-2 py-1 text-sm">
               <span className="text-cyan-300">{lang === 'ar' ? 'س' : 'Q'}{e.order + 1}</span>
               <span className="flex-1 truncate" dir="auto">{e.text}</span>
-              <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => add(e.id)}>📍 {t('placeHere')} ({mmss(pb.time)})</button>
+              <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => add(e.id)}><MapPin size={13} />{t('placeHere')} ({mmss(pb.time)})</button>
             </div>
           ))}
         </div>
@@ -94,7 +95,7 @@ export default function SegmentEditor({ report, pb, onDone, onCancel }:
         </div>
       ))}
       <div className="flex flex-wrap gap-2">
-        <button className="btn-ghost" onClick={() => add()} disabled={busy}>＋ {t('addSegment')} ({mmss(pb.time)})</button>
+        <button className="btn-ghost" onClick={() => add()} disabled={busy}><Plus size={14} />{t('addSegment')} ({mmss(pb.time)})</button>
         <div className="flex-1" />
         <button className="btn-ghost" onClick={onCancel} disabled={busy}>{t('cancel')}</button>
         <button className="btn-primary" onClick={save} disabled={busy || !segs.length}>{busy ? t('recomputing') : t('save')}</button>

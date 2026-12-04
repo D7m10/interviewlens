@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronUp, Plus, X } from 'lucide-react'
 import { tk, useI18n } from '../i18n'
 import type { QType, QuestionDef } from '../types'
 
@@ -7,7 +8,7 @@ export const emptyQuestion = (): QuestionDef => ({ text: '', type: 'behavioral',
 
 /** Ordered list of questions with type and expected points (add / remove / reorder). */
 export default function QuestionsEditor({ value, onChange }: { value: QuestionDef[]; onChange: (q: QuestionDef[]) => void }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const set = (i: number, patch: Partial<QuestionDef>) => onChange(value.map((q, k) => (k === i ? { ...q, ...patch } : q)))
   const move = (i: number, d: -1 | 1) => {
     const j = i + d
@@ -19,9 +20,9 @@ export default function QuestionsEditor({ value, onChange }: { value: QuestionDe
   return (
     <div className="space-y-3">
       {value.map((q, i) => (
-        <div key={i} className="rounded-xl border border-ink-700 bg-ink-800/50 p-3">
+        <div key={i} className="rounded-md border border-ink-700 bg-ink-900 p-3">
           <div className="flex items-start gap-2">
-            <span className="mt-2 w-7 shrink-0 font-semibold text-cyan-300">Q{i + 1}</span>
+            <span className="num mt-2 w-7 shrink-0 text-[12px] font-semibold text-slate-500">{lang === 'ar' ? 'س' : 'Q'}{i + 1}</span>
             <div className="flex-1 space-y-2">
               <input value={q.text} dir="auto" placeholder={t('questionText')} aria-label={t('questionText')}
                 onChange={(e) => set(i, { text: e.target.value })}
@@ -43,16 +44,16 @@ export default function QuestionsEditor({ value, onChange }: { value: QuestionDe
             </div>
             <div className="flex shrink-0 flex-col gap-1">
               <button type="button" className="rounded-md bg-ink-700 px-2 py-1 text-xs hover:bg-ink-600 disabled:opacity-30" disabled={i === 0}
-                onClick={() => move(i, -1)} title={t('moveUp')} aria-label={t('moveUp')}>▲</button>
+                onClick={() => move(i, -1)} title={t('moveUp')} aria-label={t('moveUp')}><ChevronUp size={15} /></button>
               <button type="button" className="rounded-md bg-ink-700 px-2 py-1 text-xs hover:bg-ink-600 disabled:opacity-30" disabled={i === value.length - 1}
-                onClick={() => move(i, 1)} title={t('moveDown')} aria-label={t('moveDown')}>▼</button>
+                onClick={() => move(i, 1)} title={t('moveDown')} aria-label={t('moveDown')}><ChevronDown size={15} /></button>
               <button type="button" className="rounded-md bg-rose-500/15 px-2 py-1 text-xs text-rose-200 hover:bg-rose-500/25 disabled:opacity-30"
-                disabled={value.length === 1} onClick={() => onChange(value.filter((_, k) => k !== i))} title={t('remove')} aria-label={t('remove')}>✕</button>
+                disabled={value.length === 1} onClick={() => onChange(value.filter((_, k) => k !== i))} title={t('remove')} aria-label={t('remove')}><X size={15} /></button>
             </div>
           </div>
         </div>
       ))}
-      <button type="button" className="btn-ghost" onClick={() => onChange([...value, emptyQuestion()])}>＋ {t('addQuestion')}</button>
+      <button type="button" className="btn-ghost" onClick={() => onChange([...value, emptyQuestion()])}><Plus size={14} />{t('addQuestion')}</button>
     </div>
   )
 }

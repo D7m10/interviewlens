@@ -32,7 +32,7 @@ export default function ComparePage({ a, b }: { a: string; b: string }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="text-xs text-slate-400" dir="auto">{ra.interview?.job_title}</div>
-          <h1 className="text-2xl font-bold">{t('compareTitle')}</h1>
+          <h1 className="text-[22px] font-semibold tracking-tight">{t('compareTitle')}</h1>
           <p className="text-sm text-slate-400">{t('compareNote')}</p>
         </div>
         <button className="btn-ghost" onClick={() => navigate('#/')}>{t('back')}</button>

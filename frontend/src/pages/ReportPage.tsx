@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { AlertTriangle, ChevronDown, Download, FlaskConical, Info, ListOrdered, PencilLine, ScanSearch, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { deleteJob, exportUrl, getInterview, getNotes, getPositions, getReport, mmss, putNotes, putQuestions, waitForDone } from '../api'
 import { ChangesTab } from '../components/Charts'
@@ -117,50 +117,53 @@ function ReportView({ report, jobId, onReload }: { report: Report; jobId: string
   return (
     <div className="space-y-4">
       {report.is_sample && (
-        <div className="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-100">🧪 {t('sampleBanner')}</div>
+        <p className="flex items-center gap-2 text-[12px] text-slate-500"><FlaskConical size={13} />{t('sampleBanner')}</p>
       )}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-end gap-3 border-b border-ink-700 pb-4">
         <div className="min-w-0 flex-1">
-          {iv && <div className="text-xs text-slate-400" dir="auto">{iv.job_title}</div>}
-          <h1 className="truncate text-xl font-bold" dir="auto">{iv?.candidate_label || report.filename || 'Interview'}</h1>
-          <div className="mt-1 flex flex-wrap gap-2 text-xs text-slate-400">
-            <span className="chip bg-ink-800 num">{t('duration')}: {mmss(report.duration_s)}</span>
-            <span className="chip bg-ink-800">{report.questions.length} {t('questionsCount')}</span>
-            <span className="chip bg-ink-800">{t(tk('source_', report.analysis_source))}</span>
-            {report.language && <span className="chip bg-ink-800 uppercase">{report.language}</span>}
-            {notes.decision && <span className="chip bg-cyan-500/15 text-cyan-200">{t(tk('dec_', notes.decision))}</span>}
+          {iv && <div className="text-[12px] text-slate-500" dir="auto">{iv.job_title}</div>}
+          <h1 className="truncate text-[20px] font-semibold tracking-tight" dir="auto">{iv?.candidate_label || report.filename || 'Interview'}</h1>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-500">
+            <span>{t('duration')} <span className="num text-slate-300">{mmss(report.duration_s)}</span></span>
+            <span>{report.questions.length} {t('questionsCount')}</span>
+            <span>{t(tk('source_', report.analysis_source))}</span>
+            {report.language && <span className="uppercase">{report.language}</span>}
+            {notes.decision && <span className="font-medium text-cyan-300">{t(tk('dec_', notes.decision))}</span>}
           </div>
         </div>
         {peers.length > 0 && (
           <select defaultValue="" aria-label={t('compareWith')} onChange={(e) => e.target.value && navigate(`#/compare/${jobId}/${e.target.value}`)}
-            className="rounded-xl border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-slate-200">
-            <option value="" disabled>⇄ {t('compareWith')}</option>
+            className="h-8 rounded-md border border-ink-700 bg-ink-900 px-2 text-[13px] text-slate-200">
+            <option value="" disabled>{t('compareWith')}</option>
             {peers.map((p) => <option key={p.id} value={p.id}>{p.candidate_label}</option>)}
           </select>
         )}
-        <a className="btn-ghost" href={exportUrl(jobId, lang)} download>⤓ {t('exportReport')}</a>
-        {!isDemo && <button className="btn-ghost" onClick={() => setMode(mode === 'segments' ? 'view' : 'segments')}>✎ {t('editSegments')}</button>}
-        {!isDemo && iv && <button className="btn-ghost" onClick={() => setMode(mode === 'questions' ? 'view' : 'questions')}>☰ {t('editQuestions')}</button>}
-        {!isDemo && <button className="btn-danger" onClick={() => { setDelError(null); setAskDelete(true) }}><Trash2 size={15} />{t('deleteData')}</button>}
+        <a className="btn-ghost" href={exportUrl(jobId, lang)} download><Download size={14} />{t('exportReport')}</a>
+        {!isDemo && <button className="btn-ghost" onClick={() => setMode(mode === 'segments' ? 'view' : 'segments')}><PencilLine size={14} />{t('editSegments')}</button>}
+        {!isDemo && iv && <button className="btn-ghost" onClick={() => setMode(mode === 'questions' ? 'view' : 'questions')}><ListOrdered size={14} />{t('editQuestions')}</button>}
+        {!isDemo && <button className="btn-danger" onClick={() => { setDelError(null); setAskDelete(true) }}><Trash2 size={14} />{t('deleteData')}</button>}
       </div>
 
       {review.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-400/60 bg-amber-400/15 px-4 py-3 text-sm text-amber-50" data-testid="review-banner">
-          <span className="text-lg">⚠</span>
+        <div className="flex flex-wrap items-center gap-3 rounded-md border border-amber-400/50 bg-amber-400/[0.07] px-3 py-2 text-[13px] text-amber-50" data-testid="review-banner">
+          <AlertTriangle size={15} className="shrink-0 text-amber-300" />
           <span className="min-w-0 flex-1"><b className="num">{review.length}</b> {t('reviewBanner')}</span>
-          <button className="btn-ghost !py-1.5 text-xs" onClick={() => onReview(review[0])}>🔎 {t('reviewFirst')}</button>
+          <button className="btn-ghost !h-7 text-[12px]" onClick={() => onReview(review[0])}><ScanSearch size={13} />{t('reviewFirst')}</button>
         </div>
-      )}
-      {report.speaker_roles_verified === false && report.entered_questions.length > 0 && (
-        <p className="text-xs text-slate-400">ⓘ {t('speakerUnverified')}</p>
       )}
 
-      {report.warnings.length > 0 && (
-        <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
-          <div className="mb-1 font-semibold">{t('warnings')}</div>
-          <ul className="list-disc space-y-0.5 ps-5">{report.warnings.map((w) => <li key={w.code}>{bi(w.text)}</li>)}</ul>
-        </div>
+      {(report.warnings.length > 0 || (report.speaker_roles_verified === false && report.entered_questions.length > 0)) && (
+        <details className="group rounded-md border border-ink-700 bg-ink-900 text-[13px]">
+          <summary className="flex cursor-pointer select-none items-center gap-2 px-3 py-2 text-slate-400">
+            <Info size={14} />{t('warnings')} <span className="num text-slate-500">({report.warnings.length})</span>
+            <ChevronDown size={14} className="ms-auto transition group-open:rotate-180" />
+          </summary>
+          <ul className="space-y-1 border-t border-ink-700 px-3 py-2 text-slate-400">
+            {report.warnings.map((w) => <li key={w.code}>{bi(w.text)}</li>)}
+            {report.speaker_roles_verified === false && report.entered_questions.length > 0 && <li>{t('speakerUnverified')}</li>}
+          </ul>
+        </details>
       )}
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
@@ -173,20 +176,20 @@ function ReportView({ report, jobId, onReload }: { report: Report; jobId: string
         <section className="panel flex min-h-[60vh] flex-col p-0">
           {mode === 'segments' ? (
             <div className="p-4">
-              <h2 className="panel-title mb-3">✎ {t('editSegments')}</h2>
+              <h2 className="panel-title mb-3">{t('editSegments')}</h2>
               <SegmentEditor report={report} pb={pb} onCancel={() => setMode('view')} onDone={() => { setMode('view'); onReload() }} />
             </div>
           ) : mode === 'questions' ? (
             <EditQuestions jobId={jobId} onCancel={() => setMode('view')} onDone={() => { setMode('view'); onReload() }} />
           ) : (
             <>
-              <nav className="flex gap-1 overflow-x-auto border-b border-ink-700 p-2">
+              <nav className="flex gap-4 overflow-x-auto border-b border-ink-700 px-4">
                 {TABS.map((k) => (
                   <button key={k} onClick={() => setTab(k)}
-                    className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition ${
-                      tab === k ? 'bg-cyan-500/15 font-semibold text-cyan-200' : 'text-slate-400 hover:text-slate-200'}`}>
+                    className={`-mb-px flex shrink-0 items-center gap-1.5 border-b-2 py-2.5 text-[13px] transition-colors ${
+                      tab === k ? 'border-cyan-500 font-medium text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-100'}`}>
                     {t(`tab_${k}` as Key)}
-                    {counts[k] != null && <span className="num rounded-full bg-ink-700 px-1.5 text-[10px]">{counts[k]}</span>}
+                    {counts[k] != null && <span className="num text-[11px] text-slate-500">{counts[k]}</span>}
                   </button>
                 ))}
               </nav>
@@ -226,7 +229,7 @@ function EditQuestions({ jobId, onCancel, onDone }: { jobId: string; onCancel: (
   }
   return (
     <div className="space-y-3 p-4">
-      <h2 className="panel-title">☰ {t('editQuestions')}</h2>
+      <h2 className="panel-title">{t('editQuestions')}</h2>
       <p className="text-xs text-slate-400">{t('editQuestionsHint')}</p>
       {qs ? <QuestionsEditor value={qs} onChange={setQs} /> : <p className="text-slate-400">{t('loading')}</p>}
       <div className="flex justify-end gap-2">

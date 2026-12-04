@@ -31,7 +31,7 @@ export default function NotesPanel({ notes, onChange, saveState, isDemo }: {
           className="mt-2 w-full rounded-xl border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-slate-100 outline-none focus:border-cyan-400" />
       </label>
       <p className="text-xs text-slate-500">
-        {saveState === 'saving' ? t('saving') : saveState === 'saved' ? `✓ ${t('saved')}` : saveState === 'error' ? '⚠' : ''}
+        {saveState === 'saving' ? t('saving') : saveState === 'saved' ? t('saved') : saveState === 'error' ? '!' : ''}
         {isDemo && <span className="ms-2">{t('demoNotesLocal')}</span>}
       </p>
     </div>

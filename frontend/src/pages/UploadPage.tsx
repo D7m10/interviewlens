@@ -1,3 +1,4 @@
+import { Check, Lock, UploadCloud } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { getInterview, getStatus, uploadRecording } from '../api'
 import { tk, useI18n } from '../i18n'
@@ -62,13 +63,13 @@ export default function UploadPage({ interviewId }: { interviewId: string }) {
     <div className="mx-auto grid max-w-5xl gap-8 py-2 lg:grid-cols-[1fr_1.1fr]">
       <section className="panel p-5">
         <div className="text-xs text-slate-400">{t('jobTitle')}</div>
-        <h1 className="text-xl font-bold" dir="auto">{interview?.job_title ?? '…'}</h1>
+        <h1 className="text-[18px] font-semibold" dir="auto">{interview?.job_title ?? '…'}</h1>
         <div className="mt-1 text-sm text-slate-300" dir="auto">{t('candidate')}: {interview?.candidate_label}</div>
         <h2 className="panel-title mt-5">{t('questions')}</h2>
         <ol className="mt-2 space-y-2 text-sm">
           {interview?.questions.map((q, i) => (
-            <li key={q.id} className="rounded-lg bg-ink-800/60 px-3 py-2">
-              <div dir="auto"><span className="text-cyan-300">Q{i + 1}.</span> {q.text}</div>
+            <li key={q.id} className="border-b border-ink-700 pb-2 last:border-b-0">
+              <div dir="auto"><span className="num me-1 text-slate-500">{i + 1}.</span> {q.text}</div>
               {q.expected_points.length > 0 && (
                 <ul className="mt-1 list-disc ps-6 text-xs text-slate-400">
                   {q.expected_points.map((p, k) => <li key={k} dir="auto">{p}</li>)}
@@ -77,23 +78,23 @@ export default function UploadPage({ interviewId }: { interviewId: string }) {
             </li>
           ))}
         </ol>
-        <p className="mt-4 flex items-start gap-2 text-xs text-slate-400"><span aria-hidden>🔒</span>{t('privacy')}</p>
+        <p className="mt-4 flex items-start gap-2 text-[12px] text-slate-500"><Lock size={13} className="mt-0.5 shrink-0" />{t('privacy')}</p>
       </section>
 
       <section className="panel p-6">
-        <h2 className="panel-title mb-4 text-lg">{t('uploadTitle')}</h2>
+        <h2 className="panel-title mb-4">{t('uploadTitle')}</h2>
         {!busy ? (
           <div
             onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
             onDragLeave={() => setDrag(false)}
             onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files[0]; if (f) start(f) }}
             onClick={() => inputRef.current?.click()}
-            className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-14 text-center transition ${
-              drag ? 'border-cyan-400 bg-cyan-500/10' : 'border-ink-600 hover:border-cyan-500/60'}`}
+            className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-6 py-12 text-center transition-colors ${
+              drag ? 'border-cyan-400 bg-cyan-50' : 'border-ink-600 hover:border-cyan-400 hover:bg-ink-800/50'}`}
           >
-            <div className="text-5xl">🎥</div>
-            <p className="mt-4 font-semibold">{t('dropHere')}</p>
-            <p className="mt-1 text-sm text-cyan-300">{t('orBrowse')}</p>
+            <UploadCloud size={28} strokeWidth={1.5} className="text-slate-500" />
+            <p className="mt-3 font-medium">{t('dropHere')}</p>
+            <p className="mt-1 text-[13px] text-cyan-300">{t('orBrowse')}</p>
             <p className="mt-4 text-xs text-slate-500">{t('formats')}</p>
             <input ref={inputRef} type="file" accept={ACCEPT} hidden data-testid="file-input"
               onChange={(e) => { const f = e.target.files?.[0]; if (f) start(f); e.target.value = '' }} />
@@ -102,8 +103,8 @@ export default function UploadPage({ interviewId }: { interviewId: string }) {
           <div>
             <h3 className="font-semibold">{uploadPct !== null ? t('uploading') : t('processing')}</h3>
             <p className="mt-1 text-sm text-slate-400">{t('processingHint')}</p>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-ink-700">
-              <div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-sky-400 transition-all"
+            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-ink-700">
+              <div className="h-full rounded-full bg-cyan-500 transition-all"
                 style={{ width: `${uploadPct !== null ? uploadPct * 100 : status?.progress ?? 0}%` }} />
             </div>
             <ol className="mt-5 space-y-2">
@@ -111,10 +112,10 @@ export default function UploadPage({ interviewId }: { interviewId: string }) {
                 const done = stageIdx > i || status?.stage === 'done'
                 const active = stageIdx === i
                 return (
-                  <li key={s} className={`flex items-center gap-3 text-sm ${done ? 'text-cyan-300' : active ? 'text-white' : 'text-slate-500'}`}>
-                    <span className={`flex h-5 w-5 items-center justify-center rounded-full text-xs ${
-                      done ? 'bg-cyan-500 text-ink-950' : active ? 'border-2 border-cyan-400 animate-pulse' : 'border border-ink-600'}`}>
-                      {done ? '✓' : ''}
+                  <li key={s} className={`flex items-center gap-3 text-[13px] ${done ? 'text-slate-400' : active ? 'font-medium text-slate-100' : 'text-slate-500'}`}>
+                    <span className={`flex h-4 w-4 items-center justify-center rounded-full ${
+                      done ? 'bg-emerald-600 text-white' : active ? 'border-2 border-cyan-500 animate-pulse' : 'border border-ink-600'}`}>
+                      {done ? <Check size={10} strokeWidth={3} /> : null}
                     </span>
                     {t(tk('stage_', s))}
                   </li>
@@ -124,7 +125,7 @@ export default function UploadPage({ interviewId }: { interviewId: string }) {
           </div>
         )}
         {error && (
-          <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-200">
+          <div className="mt-4 rounded-md border border-rose-500/30 bg-rose-500/5 p-3 text-[13px] text-rose-200">
             {error}
             <div className="mt-2"><button className="btn-ghost" onClick={() => { setError(null); setStatus(null) }}>{t('tryAgain')}</button></div>
           </div>

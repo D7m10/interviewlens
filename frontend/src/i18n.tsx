@@ -10,6 +10,8 @@ const dict = {
   humanDecides: { en: 'The final decision is always made by the human evaluator.', ar: 'القرار النهائي يتخذه المقيّم البشري دائمًا.' },
   team: { en: 'Built by Adaptech', ar: 'من تطوير فريق Adaptech' },
   navInterviews: { en: 'Interviews', ar: 'المقابلات' },
+  sectionJob: { en: 'Job & candidate', ar: 'الوظيفة والمرشح' },
+  sectionConsent: { en: 'Consent', ar: 'الموافقة' },
   navNew: { en: 'New interview', ar: 'إنشاء مقابلة' },
   navDemo: { en: 'Sample report', ar: 'التقرير التجريبي' },
   // dashboard
