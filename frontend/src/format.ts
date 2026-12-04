@@ -39,17 +39,18 @@ export const ARROW_CLASS: Record<string, string> = {
   up: 'text-amber-300', down: 'text-sky-300', same: 'text-slate-500', na: 'text-slate-600',
 }
 
-/** Timeline / chip colors by question-answer match status (additional questions are neutral). */
+/** Status colors (muted): answered green, partial amber, not answered red, not detected / additional gray. */
 export const MATCH_COLOR: Record<string, string> = {
-  answered: '#22d3ee', partial: '#fbbf24', not_answered: '#fb7185', not_detected: '#64748b', additional: '#94a3b8', no_answer: '#a78bfa',
+  answered: '#2f855a', partial: '#c98a1a', not_answered: '#c53030', not_detected: '#a1a1aa', additional: '#a1a1aa',
+  no_answer: '#6d4bb5',
 }
 export const MATCH_CHIP: Record<string, string> = {
-  answered: 'bg-cyan-500/15 text-cyan-200', partial: 'bg-amber-400/15 text-amber-200',
-  not_answered: 'bg-rose-500/15 text-rose-200', not_detected: 'bg-slate-500/20 text-slate-300',
-  no_answer: 'bg-violet-500/15 text-violet-200',
+  answered: 'bg-emerald-600/10 text-emerald-800', partial: 'bg-amber-400/15 text-amber-200',
+  not_answered: 'bg-rose-500/10 text-rose-200', not_detected: 'bg-ink-800 text-slate-400',
+  no_answer: 'bg-violet-500/10 text-violet-200',
 }
 export const POINT_ICON: Record<string, { icon: string; cls: string }> = {
-  covered: { icon: '✓', cls: 'bg-cyan-500 text-ink-950' },
-  partial: { icon: '◐', cls: 'bg-amber-400 text-ink-950' },
-  not_covered: { icon: '✕', cls: 'bg-rose-500/80 text-white' },
+  covered: { icon: '✓', cls: 'bg-emerald-600 text-white' },
+  partial: { icon: '–', cls: 'bg-amber-400 text-white' },
+  not_covered: { icon: '✕', cls: 'bg-ink-700 text-slate-400' },
 }

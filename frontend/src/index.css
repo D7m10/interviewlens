@@ -1,41 +1,98 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
 
+/*
+ * InterviewLens visual system (see docs/design.md).
+ * Light, neutral canvas · white surfaces · 1px hairline borders · near-black text · ONE ink-blue accent ·
+ * muted status colors · 6–8 px radius · almost no shadow. Components keep their semantic class names
+ * (ink-* = surfaces, slate-* = text, cyan-* = accent), so the whole UI is themed from these tokens.
+ */
 @theme {
-  --color-ink-950: #050d1f;
-  --color-ink-900: #0a1730;
-  --color-ink-850: #0d1d3b;
-  --color-ink-800: #112548;
-  --color-ink-700: #1a335f;
-  --color-ink-600: #284a80;
-  --font-sans: "Segoe UI", "Noto Sans Arabic", Tahoma, system-ui, -apple-system, sans-serif;
+  /* surfaces (ink): page → panel → subtle → borders */
+  --color-ink-950: #fafaf9;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #ffffff;
+  --color-ink-800: #f4f4f2;
+  --color-ink-700: #e7e5e1;
+  --color-ink-600: #d6d3cd;
+
+  /* text (slate): 100 = primary … 600 = faint */
+  --color-slate-50: #0b0b0c;
+  --color-slate-100: #18181b;
+  --color-slate-200: #27272a;
+  --color-slate-300: #3f3f46;
+  --color-slate-400: #5f5f67;
+  --color-slate-500: #83838b;
+  --color-slate-600: #a1a1aa;
+  --color-slate-700: #c8c8cd;
+
+  /* the single accent (cyan-* tokens = ink blue) */
+  --color-cyan-50: #eef2fb;
+  --color-cyan-100: #1b2c5e;
+  --color-cyan-200: #1f3470;
+  --color-cyan-300: #263f86;
+  --color-cyan-400: #3552a5;
+  --color-cyan-500: #24408f;
+  --color-cyan-600: #1c3373;
+
+  /* muted status hues, readable on white */
+  --color-amber-50: #5a3806;
+  --color-amber-100: #6b4407;
+  --color-amber-200: #8a5a0b;
+  --color-amber-300: #b7791f;
+  --color-amber-400: #c98a1a;
+  --color-rose-100: #7f1d1d;
+  --color-rose-200: #9b2121;
+  --color-rose-300: #b42323;
+  --color-rose-500: #c53030;
+  --color-rose-600: #b42323;
+  --color-rose-700: #931d1d;
+  --color-violet-200: #5b3a99;
+  --color-violet-500: #6d4bb5;
+  --color-sky-300: #2c5aa0;
+
+  --radius-md: 6px;
+  --radius-lg: 7px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+
+  --font-sans: "Inter Variable", "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
 }
 
 html, body, #root { min-height: 100%; }
-body {
-  @apply bg-ink-950 text-slate-100 antialiased;
-  background-image: radial-gradient(1200px 600px at 10% -10%, rgba(34, 211, 238, 0.10), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, rgba(59, 130, 246, 0.12), transparent 60%);
-  background-attachment: fixed;
+html { font-size: 14px; }
+body { @apply bg-ink-950 text-slate-100 antialiased; }
+/* Arabic first in RTL so Arabic glyphs come from IBM Plex Sans Arabic; Latin falls back to Inter */
+html[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+
+.panel { @apply rounded-lg border border-ink-700 bg-ink-900; }
+.panel-title { @apply text-[13px] font-semibold text-slate-100 flex items-center gap-2; }
+@utility btn { @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+.btn-primary { @apply btn bg-cyan-500 text-white hover:bg-cyan-600; }
+.btn-ghost { @apply btn border border-ink-700 bg-ink-900 text-slate-200 hover:bg-ink-800; }
+.btn-danger { @apply btn border border-ink-700 bg-ink-900 text-rose-300 hover:border-rose-300/40 hover:bg-rose-500/5; }
+.btn-danger-solid { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+.btn-icon { @apply inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent; }
+.chip { @apply inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] font-medium; }
+.dot { @apply inline-block h-1.5 w-1.5 shrink-0 rounded-full; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.label { @apply text-[12px] font-medium text-slate-400; }
+
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--color-cyan-400); outline-offset: 1px;
 }
 
-.panel { @apply rounded-2xl border border-ink-700/70 bg-ink-900/80 backdrop-blur shadow-lg shadow-black/20; }
-.panel-title { @apply text-base font-semibold text-cyan-200 flex items-center gap-2; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed; }
-.btn-primary { @apply btn bg-cyan-500 text-ink-950 hover:bg-cyan-400; }
-.btn-ghost { @apply btn border border-ink-600 text-slate-200 hover:border-cyan-400 hover:text-cyan-200; }
-.btn-danger { @apply btn border border-rose-500/50 text-rose-300 hover:bg-rose-500/10; }
-.chip { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium; }
-.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
-
-.word { @apply cursor-pointer rounded px-0.5 transition-colors hover:bg-cyan-500/20; }
-.word-active { @apply bg-cyan-400 text-ink-950; }
+.word { @apply cursor-pointer rounded-sm px-0.5 transition-colors hover:bg-cyan-500/10; }
+.word-active { @apply bg-cyan-500 text-white; }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: #284a80; border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: #d6d3cd; border-radius: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 /* review mode: question (solid) and answer (dashed) of the match being reviewed */
-.word-focus-q { background: rgba(251, 191, 36, 0.28); border-radius: 3px; }
-.word-focus-a { background: rgba(34, 211, 238, 0.12); border-bottom: 1px dashed rgba(34, 211, 238, 0.7); }
-.btn-danger-solid { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
-.btn-icon { @apply inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent; }
+.word-focus-q { background: rgba(201, 138, 26, 0.18); border-radius: 2px; }
+.word-focus-a { border-bottom: 1px dashed rgba(36, 64, 143, 0.6); }
