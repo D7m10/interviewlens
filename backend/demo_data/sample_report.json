@@ -1,7 +1,7 @@
 {
  "version": 2,
  "job_id": "sample",
- "created_at": 1796073223.0190935,
+ "created_at": 1796387828.5389326,
  "language": "en",
  "duration_s": 136.3,
  "has_video": true,
@@ -30,6 +30,9 @@
    ],
    "order": 0,
    "status": "detected",
+   "match": {
+    "status": "not_detected"
+   },
    "segment_index": 0,
    "match_status": "answered"
   },
@@ -44,6 +47,9 @@
    ],
    "order": 1,
    "status": "detected",
+   "match": {
+    "status": "not_detected"
+   },
    "segment_index": 1,
    "match_status": "partial"
   },
@@ -57,6 +63,9 @@
    ],
    "order": 2,
    "status": "detected",
+   "match": {
+    "status": "not_detected"
+   },
    "segment_index": 2,
    "match_status": "answered"
   },
@@ -70,6 +79,9 @@
    ],
    "order": 3,
    "status": "detected",
+   "match": {
+    "status": "not_detected"
+   },
    "segment_index": 4,
    "match_status": "answered"
   },
@@ -83,11 +95,103 @@
    ],
    "order": 4,
    "status": "detected",
+   "match": {
+    "status": "not_detected"
+   },
    "segment_index": 5,
    "match_status": "answered"
   }
  ],
  "not_detected": [],
+ "needs_review_count": 0,
+ "speaker_roles_verified": false,
+ "match_log": [
+  {
+   "question_id": "q1",
+   "question_text": "Can you introduce yourself and your customer service experience?",
+   "matched_text": "Thanks for coming in. Can you introduce yourself and tell us about your customer service experience?",
+   "q_start": 2.0,
+   "q_end": 8.03,
+   "a_start": 9.13,
+   "a_end": 27.61,
+   "answer_detected": null,
+   "score": null,
+   "margin": null,
+   "confidence": null,
+   "source": null,
+   "status": "not_detected",
+   "out_of_order": false,
+   "speaker_verified": false
+  },
+  {
+   "question_id": "q2",
+   "question_text": "Tell us about a time you dealt with an angry customer.",
+   "matched_text": "Tell us about a time you dealt with an angry customer.",
+   "q_start": 30.11,
+   "q_end": 34.24,
+   "a_start": 38.34,
+   "a_end": 61.41,
+   "answer_detected": null,
+   "score": null,
+   "margin": null,
+   "confidence": null,
+   "source": null,
+   "status": "not_detected",
+   "out_of_order": false,
+   "speaker_verified": false
+  },
+  {
+   "question_id": "q3",
+   "question_text": "How do you prioritize when many customers are waiting?",
+   "matched_text": "How do you prioritize when many customers are waiting?",
+   "q_start": 63.91,
+   "q_end": 67.28,
+   "a_start": 68.08,
+   "a_end": 84.22,
+   "answer_detected": null,
+   "score": null,
+   "margin": null,
+   "confidence": null,
+   "source": null,
+   "status": "not_detected",
+   "out_of_order": false,
+   "speaker_verified": false
+  },
+  {
+   "question_id": "q4",
+   "question_text": "Which tools or systems have you used for customer support?",
+   "matched_text": "Which tools or systems have you used for customer support?",
+   "q_start": 95.4,
+   "q_end": 99.15,
+   "a_start": 100.05,
+   "a_end": 112.14,
+   "answer_detected": null,
+   "score": null,
+   "margin": null,
+   "confidence": null,
+   "source": null,
+   "status": "not_detected",
+   "out_of_order": false,
+   "speaker_verified": false
+  },
+  {
+   "question_id": "q5",
+   "question_text": "Why do you want to work in customer service with us?",
+   "matched_text": "Why do you want to work in customer service with us?",
+   "q_start": 114.64,
+   "q_end": 118.77,
+   "a_start": 119.77,
+   "a_end": 131.79,
+   "answer_detected": null,
+   "score": null,
+   "margin": null,
+   "confidence": null,
+   "source": null,
+   "status": "not_detected",
+   "out_of_order": false,
+   "speaker_verified": false
+  }
+ ],
  "warnings": [],
  "metric_specs": {
   "speech_rate_wpm": {
@@ -264,6 +368,7 @@
     ]
    },
    "match_status": "answered",
+   "needs_review": false,
    "points_covered": 2,
    "points_partial": 0,
    "points_total": 2,
@@ -373,6 +478,7 @@
     ]
    },
    "match_status": "partial",
+   "needs_review": false,
    "points_covered": 0,
    "points_partial": 1,
    "points_total": 3,
@@ -476,6 +582,7 @@
     ]
    },
    "match_status": "answered",
+   "needs_review": false,
    "points_covered": 2,
    "points_partial": 0,
    "points_total": 2,
@@ -559,6 +666,7 @@
     "points": []
    },
    "match_status": "answered",
+   "needs_review": false,
    "points_covered": 0,
    "points_partial": 0,
    "points_total": 0,
@@ -655,6 +763,7 @@
     ]
    },
    "match_status": "answered",
+   "needs_review": false,
    "points_covered": 2,
    "points_partial": 0,
    "points_total": 2,
@@ -751,6 +860,7 @@
     ]
    },
    "match_status": "answered",
+   "needs_review": false,
    "points_covered": 2,
    "points_partial": 0,
    "points_total": 2,

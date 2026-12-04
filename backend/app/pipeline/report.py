@@ -545,8 +545,14 @@ def _card_html(q: dict, report: dict, lang: str, per_q_notes: dict, S) -> str:
         for p in c.get("points", []))
     obs = next((o for o in report["observations"] if o["question_index"] == q["index"]), None)
     note = per_q_notes.get(q.get("question_id") or f"seg-{q['index']}")
+    m = q.get("match") or {}
+    rtl = lang == "ar"
+    review = ""
+    if m.get("status") == "needs_review":
+        pct = f" ({round(m['confidence'] * 100)}%)" if m.get("confidence") is not None else ""
+        review = f" · <b style='color:#b45309'>⚠ {'بحاجة إلى مراجعة' if rtl else 'needs review'}{pct}</b>"
     return (f"<div class='card'><b>{mmss(q['q_start'])} — {e(q.get('question_title') or q['question_text'])}</b>"
-            f" · {S(q.get('match_status', ''))}"
+            f" · {S(q.get('match_status', ''))}{review}"
             f"{'<p>' + e(c.get('summary')) + '</p>' if c.get('summary') else ''}"
             f"{'<ul>' + pts + '</ul>' if pts else ''}"
             f"{'<p>' + e(obs['text'][lang]) + '</p>' if obs else ''}"
