@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import { ToastHost } from './components/Dialogs'
 import DashboardPage from './pages/DashboardPage'
 import NewInterviewPage from './pages/NewInterviewPage'
 import UploadPage from './pages/UploadPage'
@@ -35,6 +36,7 @@ export default function App() {
       <Header />
       <main className="mx-auto w-full max-w-[1500px] flex-1 px-4 py-6">{page}</main>
       <Footer />
+      <ToastHost />
     </div>
   )
 }

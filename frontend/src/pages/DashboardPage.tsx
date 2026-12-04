@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
-import { getPositions } from '../api'
+import { Trash2 } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { deleteJob, getPositions } from '../api'
+import { ConfirmDialog, toast } from '../components/Dialogs'
 import { tk, useI18n } from '../i18n'
 import { navigate } from '../nav'
 import type { Position, PositionInterview } from '../types'
@@ -15,7 +17,25 @@ export default function DashboardPage() {
   const [error, setError] = useState<string | null>(null)
   const [picked, setPicked] = useState<Record<string, string[]>>({})
 
-  useEffect(() => { getPositions().then(setPositions).catch((e) => setError(e.message)) }, [])
+  const [target, setTarget] = useState<PositionInterview | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [delError, setDelError] = useState<string | null>(null)
+  const load = useCallback(() => { getPositions().then(setPositions).catch((e) => setError(e.message)) }, [])
+  useEffect(load, [load])
+
+  async function confirmDelete() {
+    if (!target) return
+    setBusy(true); setDelError(null)
+    try {
+      await deleteJob(target.id)
+      setPositions((ps) => (ps ?? []).map((p) => ({ ...p, interviews: p.interviews.filter((i) => i.id !== target.id) }))
+        .filter((p) => p.interviews.length > 0))
+      setTarget(null)
+      toast(t('deleted'))
+    } catch (e) {
+      setDelError((e as Error).message)
+    } finally { setBusy(false) }
+  }
 
   const toggle = (job: string, id: string) => setPicked((p) => {
     const cur = p[job] ?? []
@@ -87,10 +107,15 @@ export default function DashboardPage() {
                             title={iv.error ?? ''}>{t(tk('st_', st))}</span>
                         </td>
                         <td className="px-3 py-2 text-slate-300">{iv.decision ? t(tk('dec_', iv.decision)) : <span className="text-slate-500">{t('dec_none')}</span>}</td>
-                        <td className="px-3 py-2 text-end">
+                        <td className="whitespace-nowrap px-3 py-2 text-end">
                           {iv.stage === 'done'
                             ? <button className="btn-ghost !px-3 !py-1" onClick={() => navigate(`#/report/${iv.id}`)}>{t('open')}</button>
                             : <button className="btn-ghost !px-3 !py-1" onClick={() => navigate(`#/upload/${iv.id}`)}>{iv.stage === 'awaiting_upload' || iv.stage === 'error' ? t('upload') : t('open')}</button>}
+                          <button className="btn-icon ms-1" onClick={() => { setDelError(null); setTarget(iv) }}
+                            disabled={st === 'processing'} title={st === 'processing' ? t('deleteProcessing') : t('deleteData')}
+                            aria-label={` — ${iv.candidate_label}`}>
+                            <Trash2 size={15} />
+                          </button>
                         </td>
                       </tr>
                     )
@@ -101,6 +126,9 @@ export default function DashboardPage() {
           </section>
         )
       })}
+      <ConfirmDialog open={target !== null} title={t('deleteTitle')} busy={busy} error={delError}
+        body={<><b className="text-slate-200" dir="auto">{target?.candidate_label}</b><br />{t('deleteBody')}</>}
+        confirmLabel={t('deleteDo')} onConfirm={confirmDelete} onClose={() => setTarget(null)} />
     </div>
   )
 }

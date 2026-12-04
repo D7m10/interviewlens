@@ -116,4 +116,4 @@ def delete_job(job_id: str) -> bool:
     if not d.exists():
         return False
     shutil.rmtree(d, ignore_errors=True)
-    return True
+    return not d.exists()

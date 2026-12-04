@@ -60,7 +60,7 @@ export const getReport = (id: string) =>
   fetch(id === 'demo' ? '/api/demo' : `/api/jobs/${id}/report`).then((r) => json<Report>(r))
 export const putSegments = (id: string, segments: unknown[]) =>
   send('PUT', `/api/jobs/${id}/segments`, { segments }).then((r) => json<{ job_id: string }>(r))
-export const deleteJob = (id: string) => fetch(`/api/jobs/${id}`, { method: 'DELETE' }).then((r) => json<{ deleted: boolean }>(r))
+export const deleteJob = (id: string) => fetch(`/api/interviews/${id}`, { method: 'DELETE' }).then((r) => json<{ deleted: boolean }>(r))
 export const exportUrl = (id: string, lang: string) =>
   id === 'demo' ? `/api/demo/export?lang=${lang}` : `/api/jobs/${id}/export?lang=${lang}`
 

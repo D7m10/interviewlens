@@ -1,6 +1,8 @@
+import { Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { deleteJob, exportUrl, getInterview, getNotes, getPositions, getReport, mmss, putNotes, putQuestions, waitForDone } from '../api'
 import { ChangesTab } from '../components/Charts'
+import { ConfirmDialog, toast } from '../components/Dialogs'
 import NotesPanel from '../components/NotesPanel'
 import Player from '../components/Player'
 import QuestionCards from '../components/QuestionCards'
@@ -96,10 +98,16 @@ function ReportView({ report, jobId, onReload }: { report: Report; jobId: string
     }).catch(() => {})
   }, [isDemo, report.interview, jobId])
 
+  const [askDelete, setAskDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [delError, setDelError] = useState<string | null>(null)
   async function onDelete() {
-    if (!confirm(t('deleteConfirm'))) return
-    await deleteJob(jobId)
-    navigate('#/')
+    setDeleting(true); setDelError(null)
+    try {
+      await deleteJob(jobId)
+      toast(t('deleted'))
+      navigate('#/')
+    } catch (e) { setDelError((e as Error).message) } finally { setDeleting(false) }
   }
 
   const setNote = (key: string, value: string) => update({ ...notes, per_question: { ...notes.per_question, [key]: value } })
@@ -134,7 +142,7 @@ function ReportView({ report, jobId, onReload }: { report: Report; jobId: string
         <a className="btn-ghost" href={exportUrl(jobId, lang)} download>⤓ {t('exportReport')}</a>
         {!isDemo && <button className="btn-ghost" onClick={() => setMode(mode === 'segments' ? 'view' : 'segments')}>✎ {t('editSegments')}</button>}
         {!isDemo && iv && <button className="btn-ghost" onClick={() => setMode(mode === 'questions' ? 'view' : 'questions')}>☰ {t('editQuestions')}</button>}
-        {!isDemo && <button className="btn-danger" onClick={onDelete}>🗑 {t('deleteData')}</button>}
+        {!isDemo && <button className="btn-danger" onClick={() => { setDelError(null); setAskDelete(true) }}><Trash2 size={15} />{t('deleteData')}</button>}
       </div>
 
       {review.length > 0 && (
@@ -194,6 +202,8 @@ function ReportView({ report, jobId, onReload }: { report: Report; jobId: string
           )}
         </section>
       </div>
+      <ConfirmDialog open={askDelete} title={t('deleteTitle')} body={t('deleteBody')} confirmLabel={t('deleteDo')}
+        busy={deleting} error={delError} onConfirm={onDelete} onClose={() => setAskDelete(false)} />
     </div>
   )
 }

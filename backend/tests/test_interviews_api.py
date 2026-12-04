@@ -80,3 +80,22 @@ def test_positions_and_templates():
     assert any(x["id"] == t["id"] for x in client.get("/api/question-templates").json())
     assert client.delete(f"/api/question-templates/{t['id']}").status_code == 200
     assert client.delete(f"/api/question-templates/{t['id']}").status_code == 404
+
+
+def test_delete_interview_removes_everything():
+    from app import storage
+
+    iid = _create().json()["interview_id"]
+    d = storage.job_dir(iid)
+    (d / "source.mp4").write_bytes(b"\x00" * 2048)  # a stand-in recording
+    (d / "report.json").write_text("{}", encoding="utf-8")
+    assert client.delete(f"/api/interviews/{iid}").json() == {"deleted": True}
+    assert not d.exists()
+    assert client.get(f"/api/interviews/{iid}").status_code == 404
+    assert client.delete(f"/api/interviews/{iid}").status_code == 404
+    assert all(iv["id"] != iid for p in client.get("/api/positions").json() for iv in p["interviews"])
+
+
+def test_delete_unknown_interview_is_404():
+    assert client.delete("/api/interviews/" + "0" * 32).status_code == 404
+    assert client.delete("/api/interviews/not-a-valid-id").status_code == 404

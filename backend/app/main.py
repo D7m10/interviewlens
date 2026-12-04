@@ -231,9 +231,17 @@ def update_segments(job_id: str, body: SegmentsIn, background: BackgroundTasks) 
 
 @app.delete("/api/jobs/{job_id}")
 def delete_job(job_id: str) -> dict:
+    """Delete an interview / job completely: entered questions, notes, the recording, transcript, features, report."""
     _require_job(job_id)
-    storage.delete_job(job_id)
+    if not storage.delete_job(job_id) or storage.job_dir(job_id).exists():
+        # e.g. Windows keeps the video locked while it is still being read by the analysis
+        raise HTTPException(409, "Some files are still in use (the recording may still be processing). Try again in a moment.")
     return {"deleted": True}
+
+
+@app.delete("/api/interviews/{iid}")
+def delete_interview(iid: str) -> dict:
+    return delete_job(iid)
 
 
 _RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)")

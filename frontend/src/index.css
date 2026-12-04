@@ -37,3 +37,5 @@ body {
 /* review mode: question (solid) and answer (dashed) of the match being reviewed */
 .word-focus-q { background: rgba(251, 191, 36, 0.28); border-radius: 3px; }
 .word-focus-a { background: rgba(34, 211, 238, 0.12); border-bottom: 1px dashed rgba(34, 211, 238, 0.7); }
+.btn-danger-solid { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+.btn-icon { @apply inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent; }
