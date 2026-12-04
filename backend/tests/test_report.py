@@ -70,3 +70,39 @@ def test_render_html_both_languages():
     ar = render_html(rep, "ar")
     assert "dir=\"rtl\"" in ar and "What is your biggest weakness?" in en
     assert "does not judge honesty" in en
+
+
+def test_no_answer_needs_review_and_match_log():
+    from app.pipeline.answer_analysis import no_answer_content
+
+    iv = {"id": "x", "job_title": "Job", "questions": [
+        {"id": "q1", "order": 0, "text": "Introduce yourself", "type": "personal", "expected_points": ["experience"]},
+        {"id": "q2", "order": 1, "text": "Why this job?", "type": "personal", "expected_points": []},
+        {"id": "q3", "order": 2, "text": "Never matched", "type": "other", "expected_points": []}]}
+    segments = [
+        {"index": 0, "question_id": "q1", "question_text": "Introduce yourself", "spoken_text": "Introduce yourself",
+         "q_start": 0, "q_end": 2, "a_start": 2, "a_end": 2, "answer_detected": False,
+         "match": {"status": "confirmed", "confidence": 0.9, "score": 0.9, "margin": 0.3, "source": "fuzzy"}},
+        {"index": 1, "question_id": "q2", "question_text": "Why this job?", "spoken_text": "Why this job",
+         "q_start": 3, "q_end": 5, "a_start": 6, "a_end": 30, "answer_detected": True,
+         "match": {"status": "needs_review", "confidence": 0.4, "score": 0.6, "margin": 0.02, "source": "fuzzy"}}]
+    metrics = [{"word_count": 0, "answer_onset_s": 2}, {"word_count": 40, "answer_onset_s": 6, "answer_duration_s": 24}]
+    content = [no_answer_content(iv["questions"][0]),
+               {"answered": "yes", "off_topic": False, "has_example": True, "length_label": "ok",
+                "organization": "organized", "question_type": "personal", "points": []}]
+    rep = build_report(job_id="x" * 32, media={"duration_s": 40, "has_video": False},
+                       transcript={"language": "en", "words": [{"w": "hi", "s": 0, "e": 0.2}]},
+                       segments=segments, metrics=metrics, content=content, source="heuristic", interview=iv)
+    q1, q2 = rep["questions"]
+    assert q1["match_status"] == "no_answer" and q2["needs_review"] and not q1["needs_review"]
+    assert rep["needs_review_count"] == 1
+    codes = {w["code"] for w in rep["warnings"]}
+    assert {"no_answer", "needs_review", "not_detected"} <= codes
+    obs = next(o for o in rep["observations"] if o["question_index"] == 0)
+    assert obs["content_flags"] == ["no_answer"]
+    log = {r["question_id"]: r for r in rep["match_log"]}
+    assert log["q1"]["answer_detected"] is False and log["q2"]["status"] == "needs_review"
+    assert log["q3"]["status"] == "not_detected" and log["q3"]["matched_text"] == ""
+    # wording never claims a question was not asked
+    nd = next(w for w in rep["warnings"] if w["code"] == "not_detected")["text"]["en"]
+    assert "does not mean they were not asked" in nd

@@ -292,6 +292,16 @@ def _fallback_summary(sents: list[dict], wc: int, dur: float) -> str:
     return " ".join(w[:40]) + (" …" if len(w) > 40 else "")
 
 
+def no_answer_content(question: dict | None) -> dict:
+    """Content for a question followed directly by the next one: explicitly 'no answer detected', nothing analyzed."""
+    return {"answered": None, "no_answer_detected": True, "off_topic": False, "has_example": None,
+            "length_label": None, "organization": None,
+            "question_type": (question or {}).get("type") or "other", "summary": "", "summary_source": "none",
+            "evidence_quote": "",
+            "points": [{"point": p, "status": "not_covered", "quote": "", "time_s": None}
+                       for p in (question or {}).get("expected_points", [])]}
+
+
 def evaluate(items: list[dict], context: dict) -> tuple[list[dict], str]:
     """Company flow. items: [{index, question, question_type, expected_points, answer, sentences, metrics}].
 

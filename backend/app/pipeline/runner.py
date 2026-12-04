@@ -14,6 +14,7 @@ from .. import storage
 from ..config import get_settings
 from ..llm import gemini
 from . import align, answer_analysis, audio_features, extract, segment, transcribe, vad, video_features
+from .change_detection import METRIC_SPECS
 from .report import build_report
 from .text_utils import mark_segment_breaks
 
@@ -135,6 +136,13 @@ def analyze_and_report(job_id: str, segs: list[dict], seg_source: str) -> dict:
             seg["question_title"] = seg.get("question_title") or seg["question_text"]
         seg["spoken_text"] = spoken
         m = answer_analysis.compute_metrics(seg, words, speech, aframes, vframes)
+        has_answer = seg.get("answer_detected", True) and seg["a_end"] - seg["a_start"] >= 0.2 and m["word_count"] > 0
+        seg["answer_detected"] = bool(has_answer)
+        if not has_answer:  # nothing was said before the next question: no metrics, no content analysis
+            m = {**{k: None for k in METRIC_SPECS}, **{k: v for k, v in m.items() if k not in METRIC_SPECS},
+                 "word_count": 0}
+            metrics.append(m)
+            continue
         metrics.append(m)
         items.append({"index": seg["index"], "question": seg["question_text"],
                       "question_type": q["type"] if q else None, "expected_points": q["expected_points"] if q else [],
@@ -143,9 +151,12 @@ def analyze_and_report(job_id: str, segs: list[dict], seg_source: str) -> dict:
                                     answer_analysis.answer_sentences(words, seg["a_start"], seg["a_end"])],
                       "metrics": m})
     if interview:
-        content, content_source = answer_analysis.evaluate(items, interview)
+        analyzed, content_source = answer_analysis.evaluate(items, interview)
     else:
-        content, content_source = answer_analysis.content_flags(items)
+        analyzed, content_source = answer_analysis.content_flags(items)
+    by_index = {it["index"]: c for it, c in zip(items, analyzed)}
+    content = [by_index.get(seg["index"]) or answer_analysis.no_answer_content(entered.get(seg.get("question_id") or ""))
+               for seg in segs]
     storage.write_json(d / "content.json", {"source": content_source, "items": content})
 
     _stage(job_id, "change_detection")
@@ -167,6 +178,10 @@ def analyze_and_report(job_id: str, segs: list[dict], seg_source: str) -> dict:
 def recompute(job_id: str, segs: list[dict]) -> None:
     """Re-run analysis with user-edited (already sanitized) segments, without re-transcribing."""
     try:
+        for sg in segs:  # the evaluator placed these: they are reviewed by definition
+            sg["match"] = {"status": "manual", "source": "manual", "confidence": 1.0} if sg.get("question_id") \
+                else {"status": "additional", "source": "manual"}
+            sg["answer_detected"] = sg["a_end"] - sg["a_start"] >= 0.2
         storage.write_json(storage.job_dir(job_id) / "segments.json", {"source": "user", "segments": segs})
         analyze_and_report(job_id, segs, "user")
     except Exception as e:

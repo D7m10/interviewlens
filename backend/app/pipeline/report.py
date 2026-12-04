@@ -96,6 +96,7 @@ TEMPLATES: dict[tuple[str, str], tuple[str, str]] = {
                                                "لوحظت قمم حركة متكررة أقل ({v} مقابل {b} في الدقيقة)."),
 }
 CONTENT_TEMPLATES = {
+    "no_answer": ("No answer was detected: the next question followed directly.", "لم تُكتشف إجابة: تلاه السؤال التالي مباشرة."),
     "answered_no": ("The answer did not appear to address the question directly.", "لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر."),
     "answered_partial": ("The answer addressed the question only partially.", "تناولت الإجابة السؤال بشكل جزئي."),
     "off_topic": ("Part of the answer moved away from the question's topic.", "ابتعد جزء من الإجابة عن موضوع السؤال."),
@@ -119,8 +120,10 @@ FOLLOWUP_TEMPLATES = {
                   "كانت إجابة \"{q}\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."),
     "pattern": ("Review the moment in \"{q}\" where the candidate's response pattern changed ({what}).",
                 "راجع اللحظة في \"{q}\" التي تغيّر فيها نمط استجابة المرشح ({what})."),
-    "not_detected": ("\"{q}\" was not detected in the recording; check whether it was asked, or place it manually.",
-                     "لم يُكتشف سؤال \"{q}\" في التسجيل؛ تحقّق مما إذا كان قد طُرح، أو حدّده يدويًا."),
+    "no_answer": ("No answer was detected after \"{q}\"; check the recording or ask it again.",
+                  "لم تُكتشف إجابة بعد سؤال \"{q}\"؛ راجع التسجيل أو أعد طرح السؤال."),
+    "not_detected": ("\"{q}\" was not detected in the recording (it may still have been asked); check the recording, or place it manually.",
+                     "لم يُكتشف سؤال \"{q}\" في التسجيل (قد يكون طُرح رغم ذلك)؛ راجع التسجيل، أو حدّده يدويًا."),
 }
 
 WARNINGS = {
@@ -128,7 +131,9 @@ WARNINGS = {
     "short_recording": ("Very short recording: analysis accuracy may be lower.", "تسجيل قصير جدًا: قد تكون دقة التحليل أقل."),
     "poor_audio": ("Speech recognition confidence is low (poor audio?): analysis accuracy may be lower.", "ثقة التعرف على الكلام منخفضة (جودة صوت ضعيفة؟): قد تكون دقة التحليل أقل."),
     "no_questions": ("No questions were located. Use \"Edit segments\" to mark questions and answers manually.", "لم يتم تحديد أي سؤال. استخدم \"تعديل المقاطع\" لتحديد الأسئلة والإجابات يدويًا."),
-    "not_detected": ("{n} entered question(s) were not detected in the recording. Place them manually in \"Edit segments\" if they were asked.", "لم يُكتشف {n} من الأسئلة المُدخلة في التسجيل. حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."),
+    "not_detected": ("{n} entered question(s) were not detected in the recording. This does not mean they were not asked (the transcript or the matching may have missed them); place them manually in \"Edit segments\" if they were asked.", "لم يُكتشف {n} من الأسئلة المُدخلة في التسجيل. هذا لا يعني أنها لم تُطرح (قد يكون التفريغ أو المطابقة أخطأ)؛ حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."),
+    "needs_review": ("{n} question match(es) are uncertain (weak match, a close alternative, or asked out of order) and need review before relying on them.", "{n} من مطابقات الأسئلة غير مؤكدة (تطابق ضعيف أو بديل قريب أو طُرح بترتيب مختلف) وتحتاج إلى مراجعة قبل الاعتماد عليها."),
+    "no_answer": ("No answer was detected after {n} question(s): the next question followed directly. Nothing was analyzed for them.", "لم تُكتشف إجابة بعد {n} من الأسئلة: تلاه السؤال التالي مباشرة، ولم يُحلَّل شيء لها."),
     "few_answers": ("Fewer than 3 answers: comparison with the candidate's own baseline is limited.", "أقل من 3 إجابات: المقارنة مع معدل المرشح الشخصي محدودة."),
     "offline_mode": ("Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.", "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."),
     "no_video_detected": ("No person could be tracked in the video: body-language indicators are not available.", "تعذّر تتبّع الشخص في الفيديو: مؤشرات لغة الجسد غير متاحة."),
@@ -147,11 +152,15 @@ def _needs_example(question: str, qtype: str) -> bool:
 
 
 def _missing_points(q: dict) -> list[str]:
+    if (q.get("content") or {}).get("no_answer_detected"):
+        return []
     return [p["point"] for p in (q.get("content") or {}).get("points", []) if p.get("status") == "not_covered"]
 
 
 def content_issues(q: dict) -> list[str]:
     c = q.get("content") or {}
+    if c.get("no_answer_detected"):
+        return ["no_answer"]
     issues = []
     if c.get("answered") == "no":
         issues.append("answered_no")
@@ -230,8 +239,8 @@ def build_observations(questions: list[dict], baseline: dict) -> list[dict]:
                 sentences_en.append(txt["en"])
                 sentences_ar.append(txt["ar"])
         for issue in issues:
-            txt = _bi(CONTENT_TEMPLATES[issue], wc=q["metrics"].get("word_count", 0),
-                      dur=f"{q['metrics'].get('answer_duration_s', 0):.0f}", points=_points_text(_missing_points(q)))
+            txt = _bi(CONTENT_TEMPLATES[issue], wc=q["metrics"].get("word_count") or 0,
+                      dur=f"{q['metrics'].get('answer_duration_s') or 0:.0f}", points=_points_text(_missing_points(q)))
             sentences_en.append(txt["en"])
             sentences_ar.append(txt["ar"])
         if flags:
@@ -275,6 +284,9 @@ def build_followups(questions: list[dict], baseline: dict, entered: list[dict]) 
                 "metric": "answer", "value": None, "baseline": None}]
         issues = content_issues(q)
         missing = _missing_points(q)
+        if "no_answer" in issues:
+            add("no_answer", FOLLOWUP_TEMPLATES["no_answer"], q, ev0)
+            continue
         if missing:
             add("points_missing", FOLLOWUP_TEMPLATES["points_missing"], q, ev0, points=_points_text(missing))
         elif "no_example" in issues:
@@ -331,6 +343,24 @@ def trend_statements(trends: dict) -> list[dict]:
     return out
 
 
+def match_log(entered: list[dict], questions: list[dict]) -> list[dict]:
+    """One row per entered question: what it was matched to, how sure, and by which method (for diagnosis)."""
+    by_index = {q["index"]: q for q in questions}
+    rows = []
+    for e in entered:
+        q = by_index.get(e.get("segment_index")) if e.get("segment_index") is not None else None
+        m = (q or {}).get("match") or {}
+        rows.append({"question_id": e["id"], "question_text": e["text"],
+                     "matched_text": (q or {}).get("spoken_text", ""),
+                     "q_start": (q or {}).get("q_start"), "q_end": (q or {}).get("q_end"),
+                     "a_start": (q or {}).get("a_start"), "a_end": (q or {}).get("a_end"),
+                     "answer_detected": (q or {}).get("answer_detected"),
+                     "score": m.get("score"), "margin": m.get("margin"), "confidence": m.get("confidence"),
+                     "source": m.get("source"), "status": m.get("status", "not_detected"),
+                     "out_of_order": m.get("out_of_order", False), "speaker_verified": m.get("speaker_verified", False)})
+    return rows
+
+
 def build_report(*, job_id: str, media: dict, transcript: dict, segments: list[dict], metrics: list[dict],
                  content: list[dict], source: str, z_threshold: float = 1.5, video_tracked: bool = True,
                  llm_configured: bool = False, interview: dict | None = None,
@@ -342,7 +372,9 @@ def build_report(*, job_id: str, media: dict, transcript: dict, segments: list[d
         q["content"] = c
         q.setdefault("question_id", None)
         q.setdefault("source", "detected")
-        q["match_status"] = MATCH_FROM_ANSWERED.get((c or {}).get("answered", ""), "partial")
+        q["match_status"] = ("no_answer" if (c or {}).get("no_answer_detected")
+                             else MATCH_FROM_ANSWERED.get((c or {}).get("answered", ""), "partial"))
+        q["needs_review"] = (q.get("match") or {}).get("status") == "needs_review"
         pts = (c or {}).get("points") or []
         q["points_covered"] = sum(1 for p in pts if p.get("status") == "covered")
         q["points_partial"] = sum(1 for p in pts if p.get("status") == "partial")
@@ -362,6 +394,7 @@ def build_report(*, job_id: str, media: dict, transcript: dict, segments: list[d
     for e in (interview or {}).get("questions", []):
         q = by_qid.get(e["id"])
         entered.append({**e, "status": "detected" if q else "not_detected",
+                        "match": (q or {}).get("match") or {"status": "not_detected"},
                         "segment_index": q["index"] if q else None,
                         "match_status": q["match_status"] if q else "not_detected"})
     missing = not_detected if not_detected is not None else [e["id"] for e in entered if e["status"] == "not_detected"]
@@ -388,6 +421,12 @@ def build_report(*, job_id: str, media: dict, transcript: dict, segments: list[d
         warn("few_answers")
     if missing and segments:
         warn("not_detected", n=len(missing))
+    review = [q for q in questions if q.get("needs_review")]
+    if review:
+        warn("needs_review", n=len(review))
+    no_answer = [q for q in questions if q["match_status"] == "no_answer"]
+    if no_answer:
+        warn("no_answer", n=len(no_answer))
     if source == "heuristic" and not llm_configured:
         warn("offline_mode")
 
@@ -407,6 +446,9 @@ def build_report(*, job_id: str, media: dict, transcript: dict, segments: list[d
         "interview": iv,
         "entered_questions": entered,
         "not_detected": missing,
+        "needs_review_count": len(review),
+        "speaker_roles_verified": any((q.get("match") or {}).get("speaker_verified") for q in questions),
+        "match_log": match_log(entered, questions),
         "warnings": warnings,
         "metric_specs": {k: {**spec(k), "name": {"en": v[0], "ar": v[1]}} for k, v in METRIC_NAMES.items()},
         "baseline": baseline,
@@ -425,6 +467,7 @@ DECISION_NAMES = {"advance": ("Advance", "تقدّم للمرحلة التالي
                   "reject": ("Reject", "رفض"), "undecided": ("Undecided", "لم يُحسم")}
 STATUS_NAMES = {"answered": ("answered", "تمت الإجابة"), "partial": ("partially", "جزئيًا"),
                 "not_answered": ("not answered", "لم تتم الإجابة"), "not_detected": ("not detected", "لم يُكتشف"),
+                "no_answer": ("no answer detected", "لم تُكتشف إجابة"),
                 "covered": ("covered", "مغطّاة"), "not_covered": ("not covered", "غير مغطّاة")}
 
 

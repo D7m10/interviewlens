@@ -124,7 +124,7 @@ def sanitize_user_segments(raw: list[dict], duration_s: float) -> list[dict]:
     for r in raw:
         q_start, q_end = float(r["q_start"]), float(r["q_end"])
         a_start, a_end = float(r["a_start"]), float(r["a_end"])
-        if not (0 <= q_start <= q_end <= a_start < a_end <= duration_s + 1):
+        if not (0 <= q_start <= q_end <= a_start <= a_end <= duration_s + 1):  # a_start == a_end: no answer
             raise ValueError(f"invalid boundaries for question '{r.get('question_text', '')[:40]}'")
         qt = str(r.get("question_text") or "").strip()
         qid = r.get("question_id") or None
