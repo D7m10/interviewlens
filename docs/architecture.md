@@ -43,18 +43,31 @@ One folder per interview (`backend/data/jobs/<id>/`, the interview id is also th
 
 1. Transcript words → sentences (split on end punctuation, ≥ 1 s gaps, or the start of a Whisper segment — Whisper
    often drops punctuation in Arabic, but its segments usually end at a change of speaker).
-2. Score matrix *S[question, sentence]* = max(word-level fuzzy ratio, share of the question's content words found,
-   near-verbatim character ratio) blended with multilingual MiniLM cosine similarity, **+0.12** if the sentence looks like a
-   question ("?"/"؟", question word after a pause), **−0.1** otherwise (so answer sentences on the same topic don't win).
-3. **Order-constrained alignment** (dynamic programming, like sequence alignment): at most one start sentence per entered
-   question, strictly increasing, maximizing Σ(score − 0.45). Questions below the threshold → `not_detected`.
-4. A matched block extends over directly following question-like sentences (multi-sentence questions).
-5. Unmatched question-like sentences after a pause → **additional questions** (kept, shown neutrally).
-6. Answers run from the end of a question block to the start of the next block.
-7. With a Gemini key: Gemini receives the entered questions, numbered sentences and the local proposal and returns a
-   repaired alignment; it is validated (ranges in bounds, non-overlapping) or discarded.
-
-The evaluator can always fix it: **Edit segments** (assign a segment to an entered question, place an undetected one at the
+2. **Dialogue windows**: every run of 1–3 consecutive sentences (not crossing a ≥ 2 s silence) is a candidate. A window
+   that mixes an answer tail with a question, or a question with the start of its answer, is not allowed (a question
+   ends the interviewer's turn). With speaker labels (`spk` on words, e.g. from diarization) only interviewer windows
+   are used; without them the confidence is multiplied by 0.9 and the UI says roles were not verified.
+3. Score *W[question, window]* = max(word-level fuzzy ratio, share of the question's content words found, near-verbatim
+   character ratio) blended with multilingual MiniLM cosine similarity, **+0.12** if the window has a question-like
+   sentence, **−0.1** if none, **−0.03** per extra sentence.
+4. Two assignments: **order-constrained** (dynamic programming, Σ(score − 0.45), 0.45 is only a floor) and
+   **unconstrained** (best non-overlapping windows in any order). The unconstrained one is used only if its total gain is
+   ≥ 0.15 higher; questions still missing after the ordered pass are searched in the free parts (score ≥ 0.55).
+   Questions placed against the entered order are flagged `out_of_order`.
+5. **Confidence** = 0.6·clip((score − 0.45)/0.4) + 0.4·clip(margin/0.2), where *margin* = score − best alternative (the
+   same question elsewhere, or another entered question on the same words). `confirmed` needs confidence ≥ 0.55,
+   margin ≥ 0.08, in order, not disputed; everything else is `needs_review`.
+6. A short "…?" right after a matched question is added to it; unmatched question-like sentences after a pause →
+   **additional questions**.
+7. Answers run from the end of a question block to the start of the next block. If nothing is said in between, the answer
+   is **"no answer detected"** (`answer_detected: false`): no placeholder window, no metrics, no content analysis.
+8. With a Gemini key: Gemini confirms/repairs the alignment (validated or discarded). Agreement raises confidence by 0.2;
+   a place only Gemini proposed is scored locally and marked; a strong local match Gemini dropped is kept as `needs_review`.
+9. Every entered question gets a row in `report.match_log` (question, matched text, times, score, margin, confidence,
+   source embedding / fuzzy / gemini / manual, status confirmed / needs_review / not_detected / manual).
+   "Not detected" never means "not asked": the transcript or matching may have missed it.
+Uncertain matches show a **Needs review** badge (and a banner with the count); **Review this match** seeks the video and
+highlights the question and answer in the transcript. The evaluator can always fix it: **Edit segments** (assign a segment to an entered question, place an undetected one at the
 current video time) and **Edit questions** (re-aligns from the cached transcript).
 
 ## Answer vs. question (`answer_analysis.evaluate`)
