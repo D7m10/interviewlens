@@ -13,7 +13,7 @@ function activeIndex(words: Word[], t: number): number {
   return ans >= 0 && t <= words[ans].e + 0.6 ? ans : -1
 }
 
-const Words = memo(function Words({ words, questions, onSeek }: { words: Word[]; questions: Question[]; onSeek: (t: number) => void }) {
+const Words = memo(function Words({ words, questions, labels, onSeek }: { words: Word[]; questions: Question[]; labels: Map<number, { short: string }>; onSeek: (t: number) => void }) {
   const blocks = useMemo(() => {
     // Split words into blocks: [question i heading][question words][answer words]
     const out: { key: string; label?: string; time?: number; items: { w: Word; i: number; role: 'q' | 'a' | 'o' }[] }[] = []
@@ -22,7 +22,7 @@ const Words = memo(function Words({ words, questions, onSeek }: { words: Word[];
     words.forEach((w, i) => {
       while (qi < questions.length && w.s >= questions[qi].q_start - 0.05) {
         if (cur.items.length) out.push(cur)
-        cur = { key: `q${qi}`, label: `Q${qi + 1}`, time: questions[qi].q_start, items: [] }
+        cur = { key: `q${qi}`, label: labels.get(questions[qi].index)?.short ?? `${qi + 1}`, time: questions[qi].q_start, items: [] }
         qi++
       }
       const q = questions[qi - 1]
@@ -31,7 +31,7 @@ const Words = memo(function Words({ words, questions, onSeek }: { words: Word[];
     })
     if (cur.items.length) out.push(cur)
     return out
-  }, [words, questions])
+  }, [words, questions, labels])
 
   return (
     <>
@@ -57,7 +57,11 @@ const Words = memo(function Words({ words, questions, onSeek }: { words: Word[];
   )
 })
 
-export default function Transcript({ words, questions, pb }: { words: Word[]; questions: Question[]; pb: Playback }) {
+export type Focus = { q_start: number; q_end: number; a_start: number; a_end: number } | null
+
+export default function Transcript({ words, questions, labels, pb, focus = null }: {
+  words: Word[]; questions: Question[]; labels: Map<number, { short: string }>; pb: Playback; focus?: Focus
+}) {
   const { t } = useI18n()
   const box = useRef<HTMLDivElement>(null)
   const prev = useRef<HTMLElement | null>(null)
@@ -76,6 +80,24 @@ export default function Transcript({ words, questions, pb }: { words: Word[]; qu
     prev.current = el ?? null
   }, [idx])
 
+  // Review mode: outline the question + answer window being reviewed and bring it into view.
+  useEffect(() => {
+    const c = box.current
+    if (!c) return
+    c.querySelectorAll('.word-focus-q, .word-focus-a').forEach((el) => el.classList.remove('word-focus-q', 'word-focus-a'))
+    if (!focus) return
+    let first: HTMLElement | null = null
+    words.forEach((w, i) => {
+      const mid = (w.s + w.e) / 2
+      const cls = mid >= focus.q_start - 0.05 && mid <= focus.q_end + 0.05 ? 'word-focus-q'
+        : mid >= focus.a_start - 0.05 && mid <= focus.a_end + 0.05 ? 'word-focus-a' : null
+      if (!cls) return
+      const el = c.querySelector<HTMLElement>(`[data-i="${i}"]`)
+      if (el) { el.classList.add(cls); first = first ?? el }
+    })
+    if (first) c.scrollTo({ top: (first as HTMLElement).offsetTop - 20, behavior: 'smooth' })
+  }, [focus, words])
+
   return (
     <div className="panel p-4">
       <div className="mb-2 flex items-center justify-between">
@@ -83,7 +105,7 @@ export default function Transcript({ words, questions, pb }: { words: Word[]; qu
         <span className="text-xs text-slate-500">{t('transcriptHint')}</span>
       </div>
       <div ref={box} className="relative max-h-80 overflow-y-auto pe-2 text-sm">
-        <Words words={words} questions={questions} onSeek={pb.seek} />
+        <Words words={words} questions={questions} labels={labels} onSeek={pb.seek} />
       </div>
     </div>
   )

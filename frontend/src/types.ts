@@ -5,13 +5,26 @@ export interface Word { w: string; s: number; e: number }
 
 export type QType = 'personal' | 'technical' | 'behavioral' | 'other'
 export type PointStatus = 'covered' | 'partial' | 'not_covered'
-export type MatchStatus = 'answered' | 'partial' | 'not_answered' | 'not_detected'
+export type MatchStatus = 'answered' | 'partial' | 'not_answered' | 'not_detected' | 'no_answer'
+
+/** How a question was located: certainty 0-1 from score + margin over the best alternative. */
+export interface MatchInfo {
+  status: 'confirmed' | 'needs_review' | 'not_detected' | 'manual' | 'additional'
+  confidence?: number | null
+  score?: number | null
+  margin?: number | null
+  source?: string
+  out_of_order?: boolean
+  speaker_verified?: boolean
+  disputed?: boolean
+}
 export type Decision = 'advance' | 'hold' | 'reject' | 'undecided'
 
 export interface PointCoverage { point: string; status: PointStatus; quote: string; time_s: number | null }
 
 export interface Content {
-  answered?: 'yes' | 'partial' | 'no'
+  answered?: 'yes' | 'partial' | 'no' | null
+  no_answer_detected?: boolean
   off_topic?: boolean
   has_example?: boolean
   length_label?: 'too_short' | 'ok' | 'too_long'
@@ -39,6 +52,9 @@ export interface Question {
   metrics: Metrics
   content: Content
   match_status: MatchStatus
+  match?: MatchInfo
+  needs_review?: boolean
+  answer_detected?: boolean
   points_covered: number
   points_partial: number
   points_total: number
@@ -99,6 +115,7 @@ export interface EnteredQuestion extends QuestionDef {
   status: 'detected' | 'not_detected'
   segment_index: number | null
   match_status: MatchStatus
+  match?: MatchInfo
 }
 
 export interface InterviewInfo {
@@ -123,6 +140,9 @@ export interface Report {
   interview: InterviewInfo | null
   entered_questions: EnteredQuestion[]
   not_detected: string[]
+  needs_review_count?: number
+  speaker_roles_verified?: boolean
+  match_log?: Record<string, unknown>[]
   warnings: { code: string; text: Bi }[]
   metric_specs: Record<string, { min_diff: number; unit: string; name: Bi }>
   baseline: Record<string, number | null>

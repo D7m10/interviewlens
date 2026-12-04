@@ -10,7 +10,7 @@ const LABEL = { q_start: 'qStart', q_end: 'qEnd', a_start: 'aStart', a_end: 'aEn
 
 export default function SegmentEditor({ report, pb, onDone, onCancel }:
   { report: Report; pb: Playback; onDone: () => void; onCancel: () => void }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const [segs, setSegs] = useState<Seg[]>(() => report.questions.map((q) => ({
     question_id: q.question_id, question_text: q.question_id ? '' : (q.question_title || q.question_text),
     q_start: q.q_start, q_end: q.q_end, a_start: q.a_start, a_end: q.a_end,
@@ -52,7 +52,7 @@ export default function SegmentEditor({ report, pb, onDone, onCancel }:
           <div className="mb-2 text-xs text-slate-400">{t('match_not_detected')}</div>
           {missing.map((e) => (
             <div key={e.id} className="flex items-center gap-2 py-1 text-sm">
-              <span className="text-cyan-300">Q{e.order + 1}</span>
+              <span className="text-cyan-300">{lang === 'ar' ? 'س' : 'Q'}{e.order + 1}</span>
               <span className="flex-1 truncate" dir="auto">{e.text}</span>
               <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => add(e.id)}>📍 {t('placeHere')} ({mmss(pb.time)})</button>
             </div>
@@ -67,7 +67,7 @@ export default function SegmentEditor({ report, pb, onDone, onCancel }:
               className="max-w-full flex-1 rounded-lg border border-ink-600 bg-ink-900 px-2 py-1 text-sm text-slate-100">
               <option value="">{t('asAdditional')}</option>
               {entered.map((e) => (
-                <option key={e.id} value={e.id} disabled={used.has(e.id) && s.question_id !== e.id}>Q{e.order + 1} · {e.text}</option>
+                <option key={e.id} value={e.id} disabled={used.has(e.id) && s.question_id !== e.id}>{lang === 'ar' ? 'س' : 'Q'}{e.order + 1} · {e.text}</option>
               ))}
             </select>
             <button className="btn-danger !px-2 !py-1 text-xs" onClick={() => setSegs((x) => x.filter((_, k) => k !== i))}>{t('remove')}</button>

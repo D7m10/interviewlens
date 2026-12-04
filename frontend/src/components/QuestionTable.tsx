@@ -16,7 +16,7 @@ function Cell({ q, metric }: { q: Question; metric: string }) {
 }
 
 export default function QuestionTable({ report, pb }: { report: Report; pb: Playback }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   return (
     <div>
       <p className="mb-3 text-xs text-slate-400">{t('perQuestionHint')}</p>
@@ -31,7 +31,7 @@ export default function QuestionTable({ report, pb }: { report: Report; pb: Play
           <tbody>
             {orderedItems(report).map((it) => {
               const q = it.q
-              const label = it.kind === 'entered' ? `Q${it.order + 1}` : '+'
+              const label = it.kind === 'entered' ? `${lang === 'ar' ? 'س' : 'Q'}${it.order + 1}` : '+'
               const title = it.kind === 'entered' ? it.text : q!.question_title || q!.question_text
               const status = q ? q.match_status : 'not_detected'
               const active = q && pb.time >= q.q_start && pb.time <= q.a_end

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { deleteJob, exportUrl, getInterview, getNotes, getPositions, getReport, mmss, putNotes, putQuestions, waitForDone } from '../api'
-import { PerQuestionTrend, StartVsEnd, TrendStatements, TypeBreakdown } from '../components/Charts'
+import { ChangesTab } from '../components/Charts'
 import NotesPanel from '../components/NotesPanel'
 import Player from '../components/Player'
 import QuestionCards from '../components/QuestionCards'
@@ -9,10 +9,11 @@ import QuestionTable from '../components/QuestionTable'
 import SegmentEditor from '../components/SegmentEditor'
 import Timeline from '../components/Timeline'
 import Tips from '../components/Tips'
-import Transcript from '../components/Transcript'
+import Transcript, { type Focus } from '../components/Transcript'
+import { questionLabels } from '../format'
 import { tk, useI18n, type Key } from '../i18n'
 import { navigate } from '../nav'
-import type { Notes, PositionInterview, QuestionDef, Report } from '../types'
+import type { Notes, PositionInterview, Question, QuestionDef, Report } from '../types'
 import { usePlayback } from '../usePlayback'
 
 const TABS = ['questions', 'overview', 'changes', 'followups', 'notes'] as const
@@ -76,6 +77,15 @@ function ReportView({ report, jobId, onReload }: { report: Report; jobId: string
   const [mode, setMode] = useState<'view' | 'segments' | 'questions'>('view')
   const { notes, update, saveState } = useNotes(jobId, isDemo, Boolean(report.interview))
   const [peers, setPeers] = useState<PositionInterview[]>([])
+  const [focus, setFocus] = useState<Focus>(null)
+  const labels = useMemo(() => questionLabels(report, lang), [report, lang])
+  const review = report.questions.filter((q) => q.needs_review)
+  const onReview = (q: Question) => {
+    setFocus({ q_start: q.q_start, q_end: q.q_end, a_start: q.a_start, a_end: q.a_end })
+    pb.seek(q.q_start)
+    setTab('questions')
+    window.setTimeout(() => document.getElementById(`qcard-${q.index}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
+  }
 
   useEffect(() => { if (!report.questions.length && !isDemo) setMode('segments') }, [report.questions.length, isDemo])
   useEffect(() => {
@@ -127,6 +137,17 @@ function ReportView({ report, jobId, onReload }: { report: Report; jobId: string
         {!isDemo && <button className="btn-danger" onClick={onDelete}>🗑 {t('deleteData')}</button>}
       </div>
 
+      {review.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-400/60 bg-amber-400/15 px-4 py-3 text-sm text-amber-50" data-testid="review-banner">
+          <span className="text-lg">⚠</span>
+          <span className="min-w-0 flex-1"><b className="num">{review.length}</b> {t('reviewBanner')}</span>
+          <button className="btn-ghost !py-1.5 text-xs" onClick={() => onReview(review[0])}>🔎 {t('reviewFirst')}</button>
+        </div>
+      )}
+      {report.speaker_roles_verified === false && report.entered_questions.length > 0 && (
+        <p className="text-xs text-slate-400">ⓘ {t('speakerUnverified')}</p>
+      )}
+
       {report.warnings.length > 0 && (
         <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
           <div className="mb-1 font-semibold">{t('warnings')}</div>
@@ -138,7 +159,7 @@ function ReportView({ report, jobId, onReload }: { report: Report; jobId: string
         <div className="space-y-4 lg:sticky lg:top-20 lg:self-start">
           <Player report={report} pb={pb} />
           <Timeline report={report} pb={pb} />
-          <Transcript words={report.transcript.words} questions={report.questions} pb={pb} />
+          <Transcript words={report.transcript.words} questions={report.questions} labels={labels} pb={pb} focus={focus} />
         </div>
 
         <section className="panel flex min-h-[60vh] flex-col p-0">
@@ -162,16 +183,10 @@ function ReportView({ report, jobId, onReload }: { report: Report; jobId: string
                 ))}
               </nav>
               <div className="flex-1 overflow-y-auto p-4 lg:max-h-[calc(100vh-14rem)]">
-                {tab === 'questions' && <QuestionCards report={report} pb={pb} notes={notes} setNote={setNote} />}
+                {tab === 'questions' && <QuestionCards report={report} pb={pb} notes={notes} setNote={setNote} onReview={onReview}
+                  onEditBounds={() => setMode('segments')} />}
                 {tab === 'overview' && <QuestionTable report={report} pb={pb} />}
-                {tab === 'changes' && (
-                  <div className="space-y-6">
-                    <TrendStatements report={report} />
-                    <div><h3 className="panel-title mb-2">{t('perQuestionTrend')}</h3><PerQuestionTrend report={report} pb={pb} /></div>
-                    <div><h3 className="panel-title mb-2">{t('startVsEnd')}</h3><StartVsEnd report={report} /></div>
-                    <TypeBreakdown report={report} />
-                  </div>
-                )}
+                {tab === 'changes' && <ChangesTab report={report} pb={pb} />}
                 {tab === 'followups' && <Tips report={report} pb={pb} />}
                 {tab === 'notes' && <NotesPanel notes={notes} onChange={update} saveState={saveState} isDemo={isDemo} />}
               </div>

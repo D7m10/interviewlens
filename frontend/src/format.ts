@@ -10,7 +10,29 @@ export function fmtMetric(metric: string, v: unknown): string {
   }
 }
 
-export const num = (v: unknown): number | null => (typeof v === 'number' && isFinite(v) ? v : null)
+/**
+ * Label of a located question by the company's entered order (Q3 / س3), or "Extra 1" / "سؤال إضافي 1" for
+ * questions that were not in the list — never by its position in the recording.
+ */
+export function questionLabels(report: { questions: { index: number; question_id: string | null; question_title?: string; question_text: string }[];
+  entered_questions: { id: string; order: number; text: string; segment_index: number | null }[] }, lang: 'ar' | 'en') {
+  const out = new Map<number, { short: string; title: string }>()
+  report.entered_questions.forEach((e) => {
+    if (e.segment_index != null) out.set(e.segment_index, { short: `${lang === 'ar' ? 'س' : 'Q'}${e.order + 1}`, title: e.text })
+  })
+  let extra = 0
+  report.questions.forEach((q) => {
+    if (out.has(q.index)) return
+    extra += 1
+    const short = report.entered_questions.length ? (lang === 'ar' ? `إضافي ${extra}` : `Extra ${extra}`) : `${lang === 'ar' ? 'س' : 'Q'}${extra}`
+    out.set(q.index, { short, title: q.question_title || q.question_text })
+  })
+  return out
+}
+
+export const shortTitle = (s: string, n = 28) => (s.length <= n ? s : `${s.slice(0, n - 1)}…`)
+
+export const num =(v: unknown): number | null => (typeof v === 'number' && isFinite(v) ? v : null)
 
 export const ARROWS: Record<string, string> = { up: '↑', down: '↓', same: '=', na: '' }
 export const ARROW_CLASS: Record<string, string> = {
@@ -19,11 +41,12 @@ export const ARROW_CLASS: Record<string, string> = {
 
 /** Timeline / chip colors by question-answer match status (additional questions are neutral). */
 export const MATCH_COLOR: Record<string, string> = {
-  answered: '#22d3ee', partial: '#fbbf24', not_answered: '#fb7185', not_detected: '#64748b', additional: '#94a3b8',
+  answered: '#22d3ee', partial: '#fbbf24', not_answered: '#fb7185', not_detected: '#64748b', additional: '#94a3b8', no_answer: '#a78bfa',
 }
 export const MATCH_CHIP: Record<string, string> = {
   answered: 'bg-cyan-500/15 text-cyan-200', partial: 'bg-amber-400/15 text-amber-200',
   not_answered: 'bg-rose-500/15 text-rose-200', not_detected: 'bg-slate-500/20 text-slate-300',
+  no_answer: 'bg-violet-500/15 text-violet-200',
 }
 export const POINT_ICON: Record<string, { icon: string; cls: string }> = {
   covered: { icon: '✓', cls: 'bg-cyan-500 text-ink-950' },

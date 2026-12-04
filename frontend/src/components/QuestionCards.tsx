@@ -18,10 +18,30 @@ export function orderedItems(report: Report): Item[] {
   return items
 }
 
-export default function QuestionCards({ report, pb, notes, setNote }: {
+/** Match certainty, source and review state of a located question (never presented as certain when it is not). */
+export function MatchInfoLine({ q }: { q: Question }) {
+  const { t, lang } = useI18n()
+  const m = q.match
+  if (!m || m.status === 'additional') return null
+  const pct = m.confidence != null ? Math.round(m.confidence * 100) : null
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+      {m.status === 'needs_review' && <span className="chip bg-amber-400/20 font-semibold text-amber-200">⚠ {t('needsReview')}</span>}
+      {m.status === 'confirmed' && <span className="chip bg-ink-700 text-slate-300">✓ {t('matchConfirmed')}</span>}
+      {m.status === 'manual' && <span className="chip bg-ink-700 text-slate-300">✎ {t('matchManual')}</span>}
+      {pct != null && m.status !== 'manual' && <span>{t('matchCertainty')}: <span className="num font-semibold text-slate-200">{pct}%</span></span>}
+      {m.source && <span>· {t('matchSource')}: {t(tk('msrc_', m.source))}</span>}
+      {m.out_of_order && <span className="text-amber-200">· {t('outOfOrder')}</span>}
+      {m.disputed && <span className="text-amber-200">· {t('disputed')}</span>}
+    </div>
+  )
+}
+
+export default function QuestionCards({ report, pb, notes, setNote, onReview, onEditBounds }: {
   report: Report; pb: Playback; notes: Notes; setNote: (key: string, value: string) => void
+  onReview: (q: Question) => void; onEditBounds: () => void
 }) {
-  const { t, bi } = useI18n()
+  const { t, bi, lang } = useI18n()
   return (
     <div className="space-y-4">
       {orderedItems(report).map((it) => {
@@ -33,10 +53,10 @@ export default function QuestionCards({ report, pb, notes, setNote }: {
         const title = it.kind === 'entered' ? it.text : (q!.question_title || q!.question_text)
         const points = q?.content?.points ?? []
         return (
-          <article key={key} data-testid="question-card"
-            className={`rounded-xl border border-ink-700 bg-ink-850/60 p-4 transition ${active ? 'ring-1 ring-cyan-400/60' : ''}`}>
+          <article key={key} data-testid="question-card" id={q ? `qcard-${q.index}` : undefined}
+            className={`rounded-xl border bg-ink-850/60 p-4 transition ${q?.needs_review ? 'border-amber-400/60' : 'border-ink-700'} ${active ? 'ring-1 ring-cyan-400/60' : ''}`}>
             <header className="flex flex-wrap items-start gap-2">
-              <span className="mt-0.5 font-bold text-cyan-300">{it.kind === 'entered' ? `Q${it.order + 1}` : '+'}</span>
+              <span className="mt-0.5 font-bold text-cyan-300">{it.kind === 'entered' ? `${lang === 'ar' ? 'س' : 'Q'}${it.order + 1}` : '+'}</span>
               <h4 className="min-w-0 flex-1 font-semibold leading-snug" dir="auto">{title}</h4>
               {q && <button onClick={() => pb.seek(q.q_start)} className="num rounded-md bg-cyan-500/15 px-2 py-0.5 text-sm font-bold text-cyan-300 hover:bg-cyan-500/30">{mmss(q.q_start)}</button>}
             </header>
@@ -50,7 +70,18 @@ export default function QuestionCards({ report, pb, notes, setNote }: {
                 <span key={f} className="chip bg-ink-700 text-slate-300">{t(tk('flag_', f))}</span>)}
             </div>
 
+            {q && <MatchInfoLine q={q} />}
+            {q && (
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                <span>{t('boundsQ')} <span className="num text-slate-300">{mmss(q.q_start)}–{mmss(q.q_end)}</span></span>
+                <span>· {t('boundsA')} <span className="num text-slate-300">{q.answer_detected === false ? '—' : `${mmss(q.a_start)}–${mmss(q.a_end)}`}</span></span>
+                <button onClick={() => onReview(q)} className={`rounded-md px-2 py-0.5 font-semibold ${q.needs_review ? 'bg-amber-400/20 text-amber-100 hover:bg-amber-400/30' : 'bg-ink-700 text-cyan-200 hover:bg-ink-600'}`}>
+                  🔎 {t('reviewMatch')}</button>
+                {report.job_id !== 'demo' && <button onClick={onEditBounds} className="rounded-md bg-ink-700 px-2 py-0.5 text-cyan-200 hover:bg-ink-600">✎ {t('editBoundaries')}</button>}
+              </div>
+            )}
             {!q && <p className="mt-3 text-sm text-slate-400">{t('notDetectedHint')}</p>}
+            {q?.match_status === 'no_answer' && <p className="mt-3 text-sm text-violet-200">{t('noAnswerHint')}</p>}
 
             {q && q.spoken_text && it.kind === 'entered' && q.spoken_text.trim() !== title.trim() && (
               <p className="mt-2 text-xs text-slate-500" dir="auto">🎙 “{q.spoken_text}”</p>

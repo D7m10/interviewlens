@@ -1,13 +1,34 @@
-import { useState } from 'react'
-import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { fmtMetric, num } from '../format'
+import { useMemo, useState, type ReactNode } from 'react'
+import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { fmtMetric, num, questionLabels, shortTitle } from '../format'
 import { useI18n } from '../i18n'
 import type { Report } from '../types'
 import type { Playback } from '../usePlayback'
 
-const TREND_CHOICES = ['speech_rate_wpm', 'silence_before_s', 'fillers_per_100_words', 'pauses_per_min', 'head_movement']
+/** Indicators offered in the main chart, in this order. */
+const METRICS = ['speech_rate_wpm', 'silence_before_s', 'pauses_per_min', 'fillers_per_100_words', 'loudness_mean_db', 'head_movement']
+const MIN_POINTS = 3 // fewer answers with a value than this: no chart, no trend
 const AXIS = { stroke: '#64748b', fontSize: 11 }
 const TOOLTIP_STYLE = { background: '#0a1730', border: '1px solid #284a80', borderRadius: 8, color: '#e2e8f0', fontSize: 12 }
+const UNITS: Record<string, { en: string; ar: string }> = {
+  wpm: { en: 'words/min', ar: 'كلمة/دقيقة' }, s: { en: 's', ar: 'ث' }, '/min': { en: 'per min', ar: 'في الدقيقة' },
+  '/100w': { en: 'per 100 words', ar: 'لكل 100 كلمة' }, dB: { en: 'dB', ar: 'ديسيبل' }, '%': { en: '% of frame', ar: '٪ من الإطار' },
+}
+
+function Empty({ children }: { children: ReactNode }) {
+  return <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-ink-600 px-4 text-center text-sm text-slate-400">{children}</div>
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group rounded-xl border border-ink-700 bg-ink-850/40">
+      <summary className="cursor-pointer select-none px-4 py-2.5 text-sm font-medium text-slate-200">
+        <span className="me-2 inline-block transition group-open:rotate-90">›</span>{title}
+      </summary>
+      <div className="px-4 pb-4">{children}</div>
+    </details>
+  )
+}
 
 export function TrendStatements({ report }: { report: Report }) {
   const { bi } = useI18n()
@@ -23,76 +44,115 @@ export function TrendStatements({ report }: { report: Report }) {
   )
 }
 
-export function PerQuestionTrend({ report, pb }: { report: Report; pb: Playback }) {
-  const { t, bi } = useI18n()
-  const available = TREND_CHOICES.filter((m) => report.questions.some((q) => num(q.metrics[m]) !== null))
-  const [metric, setMetric] = useState(available[0] ?? 'speech_rate_wpm')
-  const data = report.questions.map((q, i) => ({
-    name: `Q${i + 1}`, value: num(q.metrics[metric]), flagged: Boolean(q.flags?.[metric]), start: q.q_start,
-  }))
+/** Changes tab: one main chart with an indicator selector; secondary details are collapsible. */
+export function ChangesTab({ report, pb }: { report: Report; pb: Playback }) {
+  const { t, bi, lang } = useI18n()
+  const labels = useMemo(() => questionLabels(report, lang), [report, lang])
+  const counts = Object.fromEntries(METRICS.map((m) => [m, report.questions.filter((q) => num(q.metrics[m]) !== null).length]))
+  const [metric, setMetric] = useState(METRICS.find((m) => counts[m] >= MIN_POINTS) ?? METRICS[0])
+  const unit = report.metric_specs[metric]?.unit ?? ''
+  const unitTxt = UNITS[unit]?.[lang] ?? unit
+  const name = bi(report.metric_specs[metric]?.name) || metric
   const base = num(report.baseline?.[metric])
+  const data = report.questions.map((q) => {
+    const l = labels.get(q.index)
+    return { short: l?.short ?? '', title: l?.title ?? '', value: num(q.metrics[metric]), flagged: Boolean(q.flags?.[metric]), start: q.q_start }
+  })
+  const missing = data.filter((d) => d.value === null).length
+
   return (
-    <div>
-      <div className="mb-3 flex flex-wrap gap-1.5">
-        {available.map((m) => (
-          <button key={m} onClick={() => setMetric(m)}
-            className={`rounded-lg px-2.5 py-1 text-xs transition ${m === metric ? 'bg-cyan-500 text-ink-950' : 'bg-ink-800 text-slate-300 hover:text-cyan-200'}`}>
-            {bi(report.metric_specs[m]?.name) || m}
-          </button>
-        ))}
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t('changesMetric')}>
+        {METRICS.map((m) => {
+          const off = counts[m] === 0
+          return (
+            <button key={m} onClick={() => setMetric(m)} disabled={off} title={off ? t('metricUnavailable') : undefined}
+              className={`rounded-lg px-2.5 py-1 text-xs transition ${m === metric ? 'bg-cyan-500 text-ink-950' : off ? 'cursor-not-allowed bg-ink-800/50 text-slate-600 line-through' : 'bg-ink-800 text-slate-300 hover:text-cyan-200'}`}>
+              {bi(report.metric_specs[m]?.name) || m}
+            </button>
+          )
+        })}
       </div>
-      <div className="h-56" dir="ltr">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 10, right: 16, bottom: 0, left: -10 }}>
-            <CartesianGrid stroke="#1a335f" strokeDasharray="3 3" />
-            <XAxis dataKey="name" {...AXIS} />
-            <YAxis {...AXIS} />
-            <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(v) => fmtMetric(metric, v)} />
-            {base !== null && <ReferenceLine y={base} stroke="#94a3b8" strokeDasharray="5 4"
-              label={{ value: t('baseline'), fill: '#94a3b8', fontSize: 10, position: 'insideTopRight' }} />}
-            <Line type="monotone" dataKey="value" stroke="#22d3ee" strokeWidth={2.5} isAnimationActive={false}
-              dot={(p: any) => (
-                <circle key={p.index} cx={p.cx} cy={p.cy} r={p.payload.flagged ? 7 : 5}
-                  fill={p.payload.flagged ? '#fbbf24' : '#22d3ee'} stroke="#050d1f" strokeWidth={2}
-                  style={{ cursor: 'pointer' }} onClick={() => pb.seek(p.payload.start)} />
-              )} />
-          </LineChart>
-        </ResponsiveContainer>
+
+      <div>
+        <h3 className="text-sm font-semibold text-slate-100">{name} <span className="font-normal text-slate-400">({unitTxt})</span></h3>
+        <p className="mt-1 text-xs text-slate-400">{t('indicatorNote')}</p>
       </div>
+
+      {counts[metric] === 0 ? <Empty>{t('metricUnavailable')}</Empty>
+        : counts[metric] < MIN_POINTS ? <Empty>{t('insufficientData')}</Empty> : (
+          <>
+            <div className="h-64" dir="ltr">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={data} margin={{ top: 16, right: 16, bottom: 18, left: -6 }}>
+                  <CartesianGrid stroke="#1a335f" strokeDasharray="3 3" />
+                  <XAxis dataKey="short" {...AXIS} interval={0} height={38}
+                    tick={(p: any) => {
+                      const d = data[p.index]
+                      return (
+                        <g transform={`translate(${p.x},${p.y + 10})`}>
+                          <text textAnchor="middle" fill="#cbd5e1" fontSize={11} fontWeight={700}>{d?.short}</text>
+                          <text y={13} textAnchor="middle" fill="#64748b" fontSize={9}>{shortTitle(d?.title ?? '', 14)}</text>
+                        </g>
+                      )
+                    }} />
+                  <YAxis {...AXIS} />
+                  <Tooltip contentStyle={TOOLTIP_STYLE}
+                    labelFormatter={(_, p: any) => { const d = p?.[0]?.payload; return d ? `${d.short} — ${shortTitle(d.title, 60)}` : '' }}
+                    formatter={(v) => [v == null ? t('noValue') : `${fmtMetric(metric, v)} ${unitTxt}`, name]} />
+                  {base !== null && <ReferenceLine y={base} stroke="#94a3b8" strokeDasharray="5 4"
+                    label={{ value: `${t('candidateMedian')}: ${fmtMetric(metric, base)}`, fill: '#94a3b8', fontSize: 10, position: 'insideTopRight' }} />}
+                  <Line type="linear" dataKey="value" stroke="#22d3ee" strokeWidth={2} isAnimationActive={false} connectNulls={false}
+                    dot={(p: any) => p.payload.value == null ? <g key={p.index} /> : (
+                      <circle key={p.index} cx={p.cx} cy={p.cy} r={p.payload.flagged ? 7 : 5}
+                        fill={p.payload.flagged ? '#fbbf24' : '#22d3ee'} stroke="#050d1f" strokeWidth={2}
+                        style={{ cursor: 'pointer' }} onClick={() => pb.seek(p.payload.start)} />
+                    )} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
+              <span className="flex items-center gap-1.5"><span className="h-0 w-5 border-t-2 border-dashed border-slate-400" />{t('candidateMedian')}</span>
+              <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-400" />{t('flaggedLegend')}</span>
+              {missing > 0 && <span>{missing} {t('valuesMissing')}</span>}
+            </div>
+          </>
+        )}
+
+      <Section title={t('detailsSummary')}><TrendStatements report={report} /></Section>
+      <Section title={t('startVsEnd')}><StartVsEnd report={report} metric={metric} unitTxt={unitTxt} labels={labels} /></Section>
+      <Section title={t('byType')}><TypeBreakdown report={report} /></Section>
     </div>
   )
 }
 
-export function StartVsEnd({ report }: { report: Report }) {
-  const { t, bi } = useI18n()
+/** Start vs end for the selected indicator: two compact cards with the real number of questions in each group. */
+export function StartVsEnd({ report, metric, unitTxt, labels }: {
+  report: Report; metric: string; unitTxt: string; labels: Map<number, { short: string }>
+}) {
+  const { t } = useI18n()
   const sve = report.trends.start_vs_end
-  if (!sve) return <p className="text-sm text-slate-400">—</p>
-  const rows = sve.metrics
+  const group = (idx: number[]) => {
+    const qs = report.questions.filter((q) => idx.includes(q.index))
+    const vals = qs.map((q) => num(q.metrics[metric])).filter((v): v is number => v !== null)
+    return { names: qs.map((q) => labels.get(q.index)?.short ?? ''), n: vals.length, mean: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null }
+  }
+  if (!sve) return <Empty>{t('insufficientData')}</Empty>
+  const a = group(sve.first_indices)
+  const b = group(sve.last_indices)
   return (
-    <div>
-      <div className="mb-2 flex gap-4 text-xs text-slate-400">
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-sky-400" />{t('firstThird')} (Q{sve.first_indices.map((i) => i + 1).join(', Q')})</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-cyan-300" />{t('lastThird')} (Q{sve.last_indices.map((i) => i + 1).join(', Q')})</span>
-      </div>
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
-        {rows.map((r) => (
-          <div key={r.metric} className={`rounded-xl border p-2 ${r.changed ? 'border-amber-400/60' : 'border-ink-700'}`}>
-            <div className="mb-1 line-clamp-1 text-xs text-slate-300">{bi(report.metric_specs[r.metric]?.name) || r.metric}</div>
-            <div className="h-24" dir="ltr">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={[{ n: t('firstThird'), v: r.first }, { n: t('lastThird'), v: r.last }]} margin={{ top: 14, right: 4, left: 4, bottom: 0 }}>
-                  <XAxis dataKey="n" hide />
-                  <YAxis hide domain={[0, 'auto']} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(v) => fmtMetric(r.metric, v)} cursor={{ fill: '#ffffff10' }} />
-                  <Bar dataKey="v" radius={[4, 4, 0, 0]} isAnimationActive={false}
-                    label={{ position: 'top', fill: '#cbd5e1', fontSize: 10, formatter: (v: unknown) => fmtMetric(r.metric, v) }}
-                    shape={(p: any) => <rect x={p.x} y={p.y} width={p.width} height={p.height} rx={4} fill={p.index === 0 ? '#38bdf8' : '#67e8f9'} />} />
-                </BarChart>
-              </ResponsiveContainer>
+    <div className="space-y-2">
+      <p className="text-xs text-slate-400">{t('startEndNote')}</p>
+      {a.n < 2 || b.n < 2 ? <Empty>{t('insufficientDataGroups')}</Empty> : (
+        <div className="grid grid-cols-2 gap-3">
+          {[[t('startGroup'), a], [t('endGroup'), b]].map(([label, g]: any) => (
+            <div key={label} className="rounded-xl border border-ink-700 bg-ink-800/60 p-3">
+              <div className="text-xs text-slate-400">{label} · <span className="num">{g.n}</span> {t('questionsCount')} ({g.names.join('، ')})</div>
+              <div className="num mt-1 text-2xl font-bold text-slate-100">{fmtMetric(metric, g.mean)} <span className="text-xs font-normal text-slate-400">{unitTxt}</span></div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -100,7 +160,7 @@ export function StartVsEnd({ report }: { report: Report }) {
 export function TypeBreakdown({ report }: { report: Report }) {
   const { t, bi } = useI18n()
   const types = Object.keys(report.trends.by_type || {})
-  if (types.length < 2) return null
+  if (types.length < 2) return <p className="text-sm text-slate-400">{t('insufficientData')}</p>
   const metrics = ['speech_rate_wpm', 'silence_before_s', 'fillers_per_100_words']
   return (
     <div className="overflow-x-auto rounded-xl border border-ink-700">
@@ -118,6 +178,7 @@ export function TypeBreakdown({ report }: { report: Report }) {
           ))}
         </tbody>
       </table>
+      <p className="px-3 py-2 text-[11px] text-slate-500">{t('typeNote')}</p>
     </div>
   )
 }

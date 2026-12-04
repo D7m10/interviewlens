@@ -33,3 +33,7 @@ body {
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #284a80; border-radius: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* review mode: question (solid) and answer (dashed) of the match being reviewed */
+.word-focus-q { background: rgba(251, 191, 36, 0.28); border-radius: 3px; }
+.word-focus-a { background: rgba(34, 211, 238, 0.12); border-bottom: 1px dashed rgba(34, 211, 238, 0.7); }

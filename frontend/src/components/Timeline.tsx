@@ -1,17 +1,16 @@
 import { mmss } from '../api'
-import { MATCH_COLOR } from '../format'
+import { MATCH_COLOR, questionLabels } from '../format'
 import { tk, useI18n } from '../i18n'
 import type { Report } from '../types'
 import type { Playback } from '../usePlayback'
 
 /** Full-duration timeline: question blocks colored by match status, observation markers, playhead. Always LTR. */
 export default function Timeline({ report, pb }: { report: Report; pb: Playback }) {
-  const { t, bi } = useI18n()
+  const { t, bi, lang } = useI18n()
   const dur = Math.max(pb.duration || report.duration_s, 1)
   const pct = (x: number) => `${Math.min(100, Math.max(0, (x / dur) * 100))}%`
-  const label = (i: number) => report.questions[i]?.source === 'additional' ? '+' : `Q${(enteredOrder.get(i) ?? i) + 1}`
-  const enteredOrder = new Map<number, number>()
-  report.entered_questions.forEach((e) => { if (e.segment_index != null) enteredOrder.set(e.segment_index, e.order) })
+  const labels = questionLabels(report, lang)
+  const label = (i: number) => labels.get(report.questions[i]?.index)?.short ?? `${i + 1}`
 
   const onBarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -31,7 +30,7 @@ export default function Timeline({ report, pb }: { report: Report; pb: Playback 
             const key = q.source === 'additional' ? 'additional' : q.match_status
             const color = MATCH_COLOR[key] ?? MATCH_COLOR.answered
             return (
-              <div key={q.index} className="absolute top-2 bottom-2 flex overflow-hidden rounded-md ring-1 ring-black/30"
+              <div key={q.index} className={`absolute top-2 bottom-2 flex overflow-hidden rounded-md ${q.needs_review ? 'outline outline-2 outline-offset-1 outline-amber-300' : 'ring-1 ring-black/30'}`}
                 style={{ left: pct(q.q_start), width: pct(q.a_end - q.q_start) }}
                 title={`${label(i)} · ${q.question_title || q.question_text} · ${q.source === 'additional' ? t('additionalQuestion') : t(tk('match_', q.match_status))}`}
                 onClick={(e) => { e.stopPropagation(); pb.seek(q.q_start) }}>
