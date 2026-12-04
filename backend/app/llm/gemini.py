@@ -22,6 +22,9 @@ made by the human evaluator. Hard rules you must always follow:
 Return strictly valid JSON matching the schema. Keep any quote verbatim from the transcript."""
 
 
+REQUEST_TIMEOUT_MS = 90_000
+
+
 class LLMUnavailable(Exception):
     pass
 
@@ -70,7 +73,8 @@ def _generate(prompt: str, schema: type[T]) -> T:
     except ImportError as e:
         raise LLMUnavailable("google-genai not installed") from e
 
-    client = genai.Client(api_key=s.gemini_api_key)
+    # A request must never hang the pipeline: give up after REQUEST_TIMEOUT_MS and fall back to the offline path.
+    client = genai.Client(api_key=s.gemini_api_key, http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_MS))
     last_err: Exception | None = None
     models = list(dict.fromkeys(m for m in (s.gemini_model, s.gemini_fallback_model) if m))
     # retry once on invalid JSON / transient error, then try the fallback model (e.g. when the main one is overloaded)
