@@ -1,0 +1,476 @@
+{
+ "offline": {
+  "job_id": "257b530298a84ea694a55a448081a2f4",
+  "elapsed_s": 90.05,
+  "stages": {
+   "extracting_audio": 0.23,
+   "transcribing": 47.0,
+   "segmenting": 5.72,
+   "audio_analysis": 1.54,
+   "video_analysis": 33.16,
+   "answer_analysis": 2.32,
+   "change_detection": 0.07,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 99.4,
+   "language": "ar",
+   "warnings": [
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في الضيافة.",
+     "spoken_text": "عرضنا بنفسك الواب الخدراتك في الضيادة.",
+     "q_start": 0.69,
+     "q_end": 4.77,
+     "a_start": 4.99,
+     "a_end": 14.87,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "عملت سنكين في استقبال كندق في جنبك. سنسجل دخول ضيوك وخروجهم وأرض على صلباتهم عبر الماجه.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خبرة في الفنادق أو الضيافة",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر مهام الاستقبال",
+       "status": "partial",
+       "time_s": 4.99
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.43,
+      "speech_rate_wpm": 106.9,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 6.07,
+      "pause_count": 1,
+      "answer_duration_s": 9.88,
+      "word_count": 16,
+      "loudness_mean_db": -21.05,
+      "loudness_var": 3.87,
+      "pitch_var": 2.71
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟",
+     "spoken_text": "ماذا تفعل إذا وصل ضيب ولم تجد حجزه في النظام؟",
+     "q_start": 16.06,
+     "q_end": 21.68,
+     "a_start": 21.96,
+     "a_end": 36.3,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "تطلب منه رحم تأكيد وأبحث بلسنه وتريفه ورحم الهاتف. وإذا لم أجد الحجر، أعرض عليه غرفة متاحة بنسر السعري، ثم أتابعوا مع قسم تجوزات لمعرفة السبب",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر التحقق من بيانات الحجز",
+       "status": "partial",
+       "time_s": 21.96
+      },
+      {
+       "point": "يذكر تقديم حل بديل للضيف",
+       "status": "partial",
+       "time_s": 27.0
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.32,
+      "speech_rate_wpm": 108.8,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 14.34,
+      "word_count": 26,
+      "loudness_mean_db": -21.06,
+      "loudness_var": 3.66,
+      "pitch_var": 2.43
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.",
+     "spoken_text": "حدثنا عن موقف الساعدة فيه ضيفاً في طلب غير معتاد",
+     "q_start": 37.74,
+     "q_end": 42.8,
+     "a_start": 43.12,
+     "a_end": 60.02,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "مرات طلب ضيف سعفة رعيد ميلاد لزوجاته في منصة في الليل اصطلت بمخبز يعمل على مدار السعري ورتبت السوطيل إلى الغرفة",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف موقفًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "partial",
+       "time_s": 55.22
+      }
+     ],
+     "flags": {
+      "pauses_per_min": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.32,
+      "speech_rate_wpm": 109.8,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 7.1,
+      "pause_count": 2,
+      "answer_duration_s": 16.9,
+      "word_count": 28,
+      "loudness_mean_db": -20.71,
+      "loudness_var": 3.82,
+      "pitch_var": 2.75
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "كيف تتعامل مع طابور طويل عند تسجيل الدخول؟",
+     "spoken_text": "كيف تتعامل مع طبور طويل عند تسجيل الدفول",
+     "q_start": 60.56,
+     "q_end": 65.22,
+     "a_start": 66.02,
+     "a_end": 75.2,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أطلب من ذنيل فتش جهاز الفين وأجهز بطاقات الغرفيز الخزوزات المؤكدة المطبقا حتى يكون تسجيل أفرعة",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر طلب المساعدة من زميل",
+       "status": "covered",
+       "time_s": 66.02
+      },
+      {
+       "point": "يذكر تجهيز البطاقات مسبقًا أو تسريع الإجراءات",
+       "status": "covered",
+       "time_s": 68.84
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.18,
+      "speech_rate_wpm": 104.6,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 9.18,
+      "word_count": 16,
+      "loudness_mean_db": -21.36,
+      "loudness_var": 3.45,
+      "pitch_var": 1.94
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "ما اللغات التي تتحدثها؟",
+     "spoken_text": "ما لغات التي تتحتها",
+     "q_start": 75.93,
+     "q_end": 78.93,
+     "a_start": 79.12,
+     "a_end": 86.4,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "هتحدثوا العربية والانجليزية لطلاقة ولدي مستوى متوسط في الفرمسية",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر اللغات",
+       "status": "covered",
+       "time_s": 79.12
+      },
+      {
+       "point": "يذكر مستوى الإتقان",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "lower"
+     },
+     "metrics": {
+      "silence_before_s": 0.19,
+      "speech_rate_wpm": 74.2,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 7.28,
+      "word_count": 9,
+      "loudness_mean_db": -20.61,
+      "loudness_var": 3.75,
+      "pitch_var": 2.62
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 4.99,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر خبرة في الفنادق أو الضيافة”. The answer was quite short (16 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر خبرة في الفنادق أو الضيافة”. كانت الإجابة قصيرة جدًا (16 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 21.96,
+     "content_flags": [
+      "no_example"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation.",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 55.3,
+     "content_flags": [
+      "no_example",
+      "points_missing"
+     ],
+     "metrics": [
+      "pauses_per_min"
+     ],
+     "text": {
+      "en": "There were more pauses inside the answer (7.1 vs. 0.0 per minute). The answer did not include a specific example of a real situation. Expected points not covered: “يصف موقفًا محددًا”. Compared with the candidate's other answers.",
+      "ar": "كانت التوقفات داخل الإجابة أكثر (7.1 مقابل 0.0 في الدقيقة). لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف موقفًا محددًا”. مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 66.02,
+     "content_flags": [
+      "no_example",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. The answer was quite short (16 words).",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. كانت الإجابة قصيرة جدًا (16 كلمة)."
+     }
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 79.12,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "speech_rate_wpm"
+     ],
+     "text": {
+      "en": "Speech was slower than the candidate's usual pace (74 vs. 107 words/min). Expected points not covered: “يذكر مستوى الإتقان”. The answer was quite short (9 words). Compared with the candidate's other answers.",
+      "ar": "كان الكلام أبطأ من معدل المرشح المعتاد (74 مقابل 107 كلمة/دقيقة). نقاط متوقعة لم تُغطَّ: “يذكر مستوى الإتقان”. كانت الإجابة قصيرة جدًا (9 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"عرّفنا بنفسك وبخبرتك في الضيافة.\", the expected points “يذكر خبرة في الفنادق أو الضيافة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"عرّفنا بنفسك وبخبرتك في الضيافة.\" لم تُغطَّ النقاط المتوقعة “يذكر خبرة في الفنادق أو الضيافة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      4.99
+     ]
+    },
+    {
+     "key": "no_example",
+     "question_index": 1,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"ماذا تفعل إذا وصل ضيف ولم تجد حجزه في النظام؟\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      21.96
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\", the expected points “يصف موقفًا محددًا” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\" لم تُغطَّ النقاط المتوقعة “يصف موقفًا محددًا”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      43.12
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\" where the candidate's response pattern changed (pauses per minute).",
+      "ar": "راجع اللحظة في \"حدثنا عن موقف ساعدت فيه ضيفًا في طلب غير معتاد.\" التي تغيّر فيها نمط استجابة المرشح (التوقفات في الدقيقة)."
+     },
+     "times": [
+      55.3
+     ]
+    },
+    {
+     "key": "no_example",
+     "question_index": 3,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"كيف تتعامل مع طابور طويل عند تسجيل الدخول؟\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"كيف تتعامل مع طابور طويل عند تسجيل الدخول؟\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      66.02
+     ]
+    },
+    {
+     "key": "too_short",
+     "question_index": 3,
+     "text": {
+      "en": "The answer to \"كيف تتعامل مع طابور طويل عند تسجيل الدخول؟\" was short; a follow-up could ask for more detail.",
+      "ar": "كانت إجابة \"كيف تتعامل مع طابور طويل عند تسجيل الدخول؟\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."
+     },
+     "times": [
+      66.02
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 4,
+     "text": {
+      "en": "For \"ما اللغات التي تتحدثها؟\", the expected points “يذكر مستوى الإتقان” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"ما اللغات التي تتحدثها؟\" لم تُغطَّ النقاط المتوقعة “يذكر مستوى الإتقان”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      79.12
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 4,
+     "text": {
+      "en": "Review the moment in \"ما اللغات التي تتحدثها؟\" where the candidate's response pattern changed (speech rate).",
+      "ar": "راجع اللحظة في \"ما اللغات التي تتحدثها؟\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام)."
+     },
+     "times": [
+      79.12
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate tended to decrease as the interview progressed (from 107 to 74, Spearman ρ = -0.6).",
+     "ar": "اتجه معدل الكلام إلى الانخفاض مع تقدّم المقابلة (من 107 إلى 74، ρ = -0.6)."
+    },
+    {
+     "en": "Pauses per minute: 6.1 in the first third vs. 0.0 in the last third.",
+     "ar": "التوقفات في الدقيقة: 6.1 في الثلث الأول مقابل 0.0 في الثلث الأخير."
+    },
+    {
+     "en": "Speech rate differed between personal and behavioral questions (91 vs. 108).",
+     "ar": "اختلف معدل الكلام بين الأسئلة الشخصية والسلوكية (91 مقابل 108)."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 106.9,
+    "silence_before_s": 0.32,
+    "pauses_per_min": 0.0,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 9.88,
+    "loudness_mean_db": -21.05,
+    "loudness_var": 3.75,
+    "pitch_var": 2.62,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}

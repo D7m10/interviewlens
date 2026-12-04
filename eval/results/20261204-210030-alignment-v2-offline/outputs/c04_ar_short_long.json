@@ -1,0 +1,469 @@
+{
+ "offline": {
+  "job_id": "680132c091294eac8568a7b38f70ebf1",
+  "elapsed_s": 196.82,
+  "stages": {
+   "extracting_audio": 0.24,
+   "transcribing": 118.46,
+   "segmenting": 13.59,
+   "audio_analysis": 3.13,
+   "video_analysis": 60.43,
+   "answer_analysis": 0.92,
+   "change_detection": 0.05,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 190.2,
+   "language": "ar",
+   "warnings": [
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في الموارد البشرية.",
+     "spoken_text": "عرفنا بنفسك و بخبراتك في الموارد البشرية.",
+     "q_start": 0.69,
+     "q_end": 4.83,
+     "a_start": 5.67,
+     "a_end": 18.01,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "عملت سنتين في قسم الموارد البشرية في مستشفى خاص. كنت انسق المقابلات وأجهز عقود الموظفين الجددي وأتابع ملفات الإجزاتي.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خبرة في الموارد البشرية",
+       "status": "partial",
+       "time_s": 5.67
+      },
+      {
+       "point": "يذكر مهام محددة قام بها",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.87,
+      "speech_rate_wpm": 92.4,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 12.34,
+      "word_count": 19,
+      "loudness_mean_db": -25.91,
+      "loudness_var": 12.55,
+      "pitch_var": 2.9
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تتعامل مع موظف جديد في أسبوعه الأول؟",
+     "spoken_text": "كيف تتعامل مع موظف جديد في أسبوعه الأول؟",
+     "q_start": 19.21,
+     "q_end": 23.93,
+     "a_start": 23.93,
+     "a_end": 26.31,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أرحب به وأعرفه على الفريق.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر برنامجًا تعريفيًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر تعريفه بالفريق",
+       "status": "covered",
+       "time_s": 23.93
+      },
+      {
+       "point": "يذكر المتابعة معه",
+       "status": "partial",
+       "time_s": 23.93
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.07,
+      "speech_rate_wpm": 126.1,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 2.38,
+      "word_count": 5,
+      "loudness_mean_db": -22.96,
+      "loudness_var": 8.33,
+      "pitch_var": 3.73
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.",
+     "spoken_text": "حدثنا عن مشروع في الموارد البشرية كنت مسؤولا عنه",
+     "q_start": 27.11,
+     "q_end": 32.53,
+     "a_start": 32.95,
+     "a_end": 139.96,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "في السنة الماضية كل فت بمشروع لتحويل طلبات الإجزات من الورق إلى نظام الالكتروني في البداية كانت الطلبات تكتب على نماذجة ورقية وتنتقل بين المدير المباشر",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف مشروعًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يوضح دوره في المشروع",
+       "status": "covered",
+       "time_s": 54.91
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {
+      "answer_duration_s": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.87,
+      "speech_rate_wpm": 106.3,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 1.12,
+      "pause_count": 2,
+      "answer_duration_s": 107.01,
+      "word_count": 187,
+      "loudness_mean_db": -24.07,
+      "loudness_var": 9.75,
+      "pitch_var": 2.96
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "كيف تحافظ على سرية بيانات الموظفين؟",
+     "spoken_text": "كيف تحافظ على سرية بيانات الموظفين",
+     "q_start": 139.96,
+     "q_end": 145.09,
+     "a_start": 145.12,
+     "a_end": 161.82,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "أحفظ الملفات في النظام الإلكتروني لا يدخله إلا موظفه القسم بكلمة مرور ولا أرسل أي بيانات لموظف إلا إذا كان مديره المباشر أو قسم الرواتب ويحتاجها فعلا لعمله",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر تقييد الوصول إلى الملفات",
+       "status": "covered",
+       "time_s": 145.12
+      },
+      {
+       "point": "يذكر عدم مشاركة البيانات إلا لمن يحتاجها",
+       "status": "covered",
+       "time_s": 145.12
+      }
+     ],
+     "flags": {
+      "pauses_per_min": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": 110.3,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 7.17,
+      "pause_count": 2,
+      "answer_duration_s": 16.73,
+      "word_count": 28,
+      "loudness_mean_db": -23.36,
+      "loudness_var": 8.84,
+      "pitch_var": 2.64
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "ما الذي تتطلع إليه في هذه الوظيفة؟",
+     "spoken_text": "ما الذي تتطلع إليه في هذه الوظيفة",
+     "q_start": 162.4,
+     "q_end": 166.46,
+     "a_start": 166.71,
+     "a_end": 177.79,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أتطلع إلى أن أتعلم إدارة ملفات التوظيف بالكامل من نشر الإعلان حتى توقيع العقد لأن هذا جزء أساسي من الوظيفة عندكم.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر شيئًا يريد تعلمه أو تطويره",
+       "status": "partial",
+       "time_s": 166.71
+      },
+      {
+       "point": "يربطه بمهام الوظيفة",
+       "status": "covered",
+       "time_s": 166.71
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.25,
+      "speech_rate_wpm": 113.7,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 11.08,
+      "word_count": 21,
+      "loudness_mean_db": -22.87,
+      "loudness_var": 7.35,
+      "pitch_var": 3.11
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 5.67,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level varied more than usual (12.6 vs. 8.8 dB spread). Expected points not covered: “يذكر مهام محددة قام بها”. The answer was quite short (19 words). Compared with the candidate's other answers.",
+      "ar": "تغيّر مستوى الصوت أكثر من المعتاد (12.6 مقابل 8.8 ديسيبل). نقاط متوقعة لم تُغطَّ: “يذكر مهام محددة قام بها”. كانت الإجابة قصيرة جدًا (19 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 23.93,
+     "content_flags": [
+      "no_example",
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. Expected points not covered: “يذكر برنامجًا تعريفيًا”. The answer was quite short (5 words).",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يذكر برنامجًا تعريفيًا”. كانت الإجابة قصيرة جدًا (5 كلمة)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 32.95,
+     "content_flags": [
+      "no_example",
+      "points_missing"
+     ],
+     "metrics": [
+      "answer_duration_s"
+     ],
+     "text": {
+      "en": "This answer was longer than the candidate's other answers (107 s vs. 12 s). The answer did not include a specific example of a real situation. Expected points not covered: “يصف مشروعًا محددًا”, “يذكر النتيجة”. Compared with the candidate's other answers.",
+      "ar": "كانت هذه الإجابة أطول من إجابات المرشح الأخرى (107 ث مقابل 12 ث). لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف مشروعًا محددًا”, “يذكر النتيجة”. مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 145.2,
+     "content_flags": [],
+     "metrics": [
+      "pauses_per_min"
+     ],
+     "text": {
+      "en": "There were more pauses inside the answer (7.2 vs. 0.0 per minute). Compared with the candidate's other answers.",
+      "ar": "كانت التوقفات داخل الإجابة أكثر (7.2 مقابل 0.0 في الدقيقة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 166.71,
+     "content_flags": [
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer was quite short (21 words).",
+      "ar": "كانت الإجابة قصيرة جدًا (21 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"عرّفنا بنفسك وبخبرتك في الموارد البشرية.\", the expected points “يذكر مهام محددة قام بها” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"عرّفنا بنفسك وبخبرتك في الموارد البشرية.\" لم تُغطَّ النقاط المتوقعة “يذكر مهام محددة قام بها”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      5.67
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 0,
+     "text": {
+      "en": "Review the moment in \"عرّفنا بنفسك وبخبرتك في الموارد البشرية.\" where the candidate's response pattern changed (voice level variation).",
+      "ar": "راجع اللحظة في \"عرّفنا بنفسك وبخبرتك في الموارد البشرية.\" التي تغيّر فيها نمط استجابة المرشح (تغيّر مستوى الصوت)."
+     },
+     "times": [
+      5.67
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"كيف تتعامل مع موظف جديد في أسبوعه الأول؟\", the expected points “يذكر برنامجًا تعريفيًا” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"كيف تتعامل مع موظف جديد في أسبوعه الأول؟\" لم تُغطَّ النقاط المتوقعة “يذكر برنامجًا تعريفيًا”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      23.93
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\", the expected points “يصف مشروعًا محددًا”, “يذكر النتيجة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\" لم تُغطَّ النقاط المتوقعة “يصف مشروعًا محددًا”, “يذكر النتيجة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      32.95
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 2,
+     "text": {
+      "en": "Review the moment in \"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\" where the candidate's response pattern changed (answer length (s)).",
+      "ar": "راجع اللحظة في \"حدثنا عن مشروع في الموارد البشرية كنت مسؤولًا عنه.\" التي تغيّر فيها نمط استجابة المرشح (مدة الإجابة (ث))."
+     },
+     "times": [
+      32.95
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 3,
+     "text": {
+      "en": "Review the moment in \"كيف تحافظ على سرية بيانات الموظفين؟\" where the candidate's response pattern changed (pauses per minute).",
+      "ar": "راجع اللحظة في \"كيف تحافظ على سرية بيانات الموظفين؟\" التي تغيّر فيها نمط استجابة المرشح (التوقفات في الدقيقة)."
+     },
+     "times": [
+      145.2
+     ]
+    },
+    {
+     "key": "too_short",
+     "question_index": 4,
+     "text": {
+      "en": "The answer to \"ما الذي تتطلع إليه في هذه الوظيفة؟\" was short; a follow-up could ask for more detail.",
+      "ar": "كانت إجابة \"ما الذي تتطلع إليه في هذه الوظيفة؟\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."
+     },
+     "times": [
+      166.71
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate: 92 in the first third vs. 114 in the last third.",
+     "ar": "معدل الكلام: 92 في الثلث الأول مقابل 114 في الثلث الأخير."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 110.3,
+    "silence_before_s": 0.25,
+    "pauses_per_min": 0.0,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 12.34,
+    "loudness_mean_db": -23.36,
+    "loudness_var": 8.84,
+    "pitch_var": 2.96,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}

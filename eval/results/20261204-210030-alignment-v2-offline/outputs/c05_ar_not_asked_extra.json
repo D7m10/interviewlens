@@ -1,0 +1,354 @@
+{
+ "offline": {
+  "job_id": "25f8efc7f59e4c079e9c3f5982065a77",
+  "elapsed_s": 41.09,
+  "stages": {
+   "extracting_audio": 0.22,
+   "transcribing": 25.0,
+   "segmenting": 1.54,
+   "audio_analysis": 0.48,
+   "video_analysis": 13.33,
+   "answer_analysis": 0.48,
+   "change_detection": 0.05,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 90.2,
+   "language": "ar",
+   "warnings": [
+    "not_detected",
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "1 entered question(s) were not detected in the recording. This does not mean they were not asked (the transcript or the matching may have missed them); place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 1 من الأسئلة المُدخلة في التسجيل. هذا لا يعني أنها لم تُطرح (قد يكون التفريغ أو المطابقة أخطأ)؛ حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    },
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 3
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك الإدارية.",
+     "spoken_text": "عرفنا بنفسك وبخبراتك الإدارية.",
+     "q_start": 0.69,
+     "q_end": 4.23,
+     "a_start": 5.03,
+     "a_end": 17.29,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "عملت ثلاث سنوات سكرتيرة في مكتب محمات. كنت أنظمة موعد المحمينة وأرد على الهاتفي وأرتب الملفات الورقية والإلكترونية.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خبرة إدارية سابقة",
+       "status": "covered",
+       "time_s": 5.03
+      },
+      {
+       "point": "يذكر مهام مكتبية محددة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.87,
+      "speech_rate_wpm": 88.1,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 12.26,
+      "word_count": 18,
+      "loudness_mean_db": -25.6,
+      "loudness_var": 11.16,
+      "pitch_var": 3.15
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "كيف تنظم جدول مواعيد مدير مشغول؟",
+     "spoken_text": "كيف تنظم جد ولا موعد مدير مشغول؟",
+     "q_start": 18.52,
+     "q_end": 22.5,
+     "a_start": 22.72,
+     "a_end": 46.65,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "استخدم تقويم اوتلوك وأشاركه مع المديري. وأتركوا ربع ساعة بين كل اجتماعين وأضعى الاجتماعات المهمة في الصباح لأن جدوله يزدحم بعد الظهري",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر استخدام تقويم إلكتروني",
+       "status": "covered",
+       "time_s": 22.72
+      },
+      {
+       "point": "يذكر ترك وقت بين المواعيد أو ترتيب الأولويات",
+       "status": "covered",
+       "time_s": 26.69
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.5,
+      "speech_rate_wpm": 103.5,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 5.01,
+      "pause_count": 2,
+      "answer_duration_s": 23.93,
+      "word_count": 38,
+      "loudness_mean_db": -24.64,
+      "loudness_var": 10.94,
+      "pitch_var": 3.3
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "ما البرامج المكتبية التي تتقنها؟",
+     "spoken_text": "ما البرامج المكتبية التي تتقنها؟",
+     "q_start": 48.33,
+     "q_end": 51.07,
+     "a_start": 51.16,
+     "a_end": 62.06,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أتقانه وورده وإكسل وبوربوينته وفي أكسل أعمل جدول متبعة للمصروفات مع معادلات وتمسيق شرتي",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر برامج محددة",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر مثالًا على الاستخدام",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": 81.6,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 5.46,
+      "pause_count": 1,
+      "answer_duration_s": 10.99,
+      "word_count": 14,
+      "loudness_mean_db": -25.24,
+      "loudness_var": 12.83,
+      "pitch_var": 2.79
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "لماذا تركت عملك السابق؟",
+     "spoken_text": "لماذا تركت عملك السابق",
+     "q_start": 62.86,
+     "q_end": 66.2,
+     "a_start": 66.43,
+     "a_end": 78.0,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "المكتب انتقل إلى مدينة أخرى وأنا أفضل البقاء هنا قرب عائلتي وكانت تجربة جيدة تعلمت فيها الكثير عن التنظيم",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر سببًا واضحًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يتحدث بشكل مهني عن عمله السابق",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.23,
+      "speech_rate_wpm": 104.9,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 5.19,
+      "pause_count": 1,
+      "answer_duration_s": 11.57,
+      "word_count": 19,
+      "loudness_mean_db": -23.96,
+      "loudness_var": 9.72,
+      "pitch_var": 2.67
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 5.03,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر مهام مكتبية محددة”. The answer was quite short (18 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر مهام مكتبية محددة”. كانت الإجابة قصيرة جدًا (18 كلمة)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 51.07,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر برامج محددة”, “يذكر مثالًا على الاستخدام”. The answer was quite short (14 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر برامج محددة”, “يذكر مثالًا على الاستخدام”. كانت الإجابة قصيرة جدًا (14 كلمة)."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 66.43,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر سببًا واضحًا”, “يتحدث بشكل مهني عن عمله السابق”. The answer was quite short (19 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر سببًا واضحًا”, “يتحدث بشكل مهني عن عمله السابق”. كانت الإجابة قصيرة جدًا (19 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"عرّفنا بنفسك وبخبرتك الإدارية.\", the expected points “يذكر مهام مكتبية محددة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"عرّفنا بنفسك وبخبرتك الإدارية.\" لم تُغطَّ النقاط المتوقعة “يذكر مهام مكتبية محددة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      5.03
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"ما البرامج المكتبية التي تتقنها؟\", the expected points “يذكر برامج محددة”, “يذكر مثالًا على الاستخدام” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"ما البرامج المكتبية التي تتقنها؟\" لم تُغطَّ النقاط المتوقعة “يذكر برامج محددة”, “يذكر مثالًا على الاستخدام”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      51.07
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 3,
+     "text": {
+      "en": "For \"لماذا تركت عملك السابق؟\", the expected points “يذكر سببًا واضحًا”, “يتحدث بشكل مهني عن عمله السابق” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"لماذا تركت عملك السابق؟\" لم تُغطَّ النقاط المتوقعة “يذكر سببًا واضحًا”, “يتحدث بشكل مهني عن عمله السابق”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      66.43
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف تتعامل مع المعلومات السرية في المكتب؟\" was not detected in the recording (it may still have been asked); check the recording, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف تتعامل مع المعلومات السرية في المكتب؟\" في التسجيل (قد يكون طُرح رغم ذلك)؛ راجع التسجيل، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Pauses per minute tended to increase as the interview progressed (from 0.0 to 5.2, Spearman ρ = 0.8).",
+     "ar": "اتجه التوقفات في الدقيقة إلى الارتفاع مع تقدّم المقابلة (من 0.0 إلى 5.2، ρ = 0.8)."
+    },
+    {
+     "en": "Speech rate: 88 in the first third vs. 105 in the last third.",
+     "ar": "معدل الكلام: 88 في الثلث الأول مقابل 105 في الثلث الأخير."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 95.8,
+    "silence_before_s": 0.365,
+    "pauses_per_min": 5.1,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 11.915,
+    "loudness_mean_db": -24.94,
+    "loudness_var": 11.05,
+    "pitch_var": 2.97,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}

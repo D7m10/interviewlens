@@ -1,0 +1,440 @@
+{
+ "offline": {
+  "job_id": "ab3d0089342a479db61445970b80f0a0",
+  "elapsed_s": 117.67,
+  "stages": {
+   "extracting_audio": 0.16,
+   "transcribing": 51.68,
+   "segmenting": 11.98,
+   "audio_analysis": 2.39,
+   "video_analysis": 47.84,
+   "answer_analysis": 3.54,
+   "change_detection": 0.07,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 143.4,
+   "language": "en",
+   "warnings": [
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "Please introduce yourself and your accounting background.",
+     "spoken_text": "Please introduce yourself and your accounting background.",
+     "q_start": 0.69,
+     "q_end": 3.69,
+     "a_start": 4.32,
+     "a_end": 11.92,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "I graduated in accounting last year and did a six -month internship at an audit firm. I used QuickBooks and Excel every day.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions accounting education or experience",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Mentions accounting software",
+       "status": "covered",
+       "time_s": 4.32
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.01,
+      "speech_rate_wpm": 181.6,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 7.6,
+      "word_count": 23,
+      "loudness_mean_db": -24.52,
+      "loudness_var": 8.76,
+      "pitch_var": 2.24
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "How do you make sure your work has no errors?",
+     "spoken_text": "How do you make sure your work has no errors?",
+     "q_start": 13.6,
+     "q_end": 15.74,
+     "a_start": 16.52,
+     "a_end": 17.72,
+     "answered": "no",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "I check it twice.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions reviewing or reconciling",
+       "status": "partial",
+       "time_s": 16.52
+      },
+      {
+       "point": "Mentions a checklist or second review",
+       "status": "covered",
+       "time_s": 16.52
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.16,
+      "speech_rate_wpm": 200.0,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 1.2,
+      "word_count": 4,
+      "loudness_mean_db": -23.58,
+      "loudness_var": 5.83,
+      "pitch_var": null
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "Tell us about a time you had to meet a tight deadline.",
+     "spoken_text": "Tell us about a time you had to meet a tight deadline.",
+     "q_start": 19.4,
+     "q_end": 22.16,
+     "a_start": 22.84,
+     "a_end": 36.44,
+     "answered": "partial",
+     "off_topic": true,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "My favorite hobby is football, and I play with friends every Friday evening. I also follow the European leagues and I support a team from Spain.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Describes a specific situation",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Explains how they organized the work",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "States the result",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.84,
+      "speech_rate_wpm": 180.9,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 13.6,
+      "word_count": 41,
+      "loudness_mean_db": -26.35,
+      "loudness_var": 15.6,
+      "pitch_var": 2.64
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "What did you learn during your internship?",
+     "spoken_text": "What did you learn during your internship?",
+     "q_start": 37.84,
+     "q_end": 39.92,
+     "a_start": 40.66,
+     "a_end": 117.12,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": true,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "During my internship at the audit firm I learned a lot, both technical skills and how a professional team works. In the first month I mostly prepared bank reconciliations for small clients.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions specific tasks or skills learned",
+       "status": "covered",
+       "time_s": 40.66
+      },
+      {
+       "point": "Mentions an example from the internship",
+       "status": "covered",
+       "time_s": 40.66
+      }
+     ],
+     "flags": {
+      "answer_duration_s": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 0.98,
+      "speech_rate_wpm": 177.3,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 76.46,
+      "word_count": 226,
+      "loudness_mean_db": -26.91,
+      "loudness_var": 16.39,
+      "pitch_var": 2.38
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "Why do you want to work in our finance team?",
+     "spoken_text": "Why do you want to work in our finance team?",
+     "q_start": 118.31,
+     "q_end": 120.69,
+     "a_start": 121.63,
+     "a_end": 131.01,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "I want to grow in a team where I can learn financial reporting. I read that your finance team closes the books in five days, and I want to learn",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Connects motivation to the role",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Mentions something specific about the company",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.11,
+      "speech_rate_wpm": 217.5,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 9.38,
+      "word_count": 34,
+      "loudness_mean_db": -25.15,
+      "loudness_var": 12.91,
+      "pitch_var": 2.46
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 4.32,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “Mentions accounting education or experience”. The answer was quite short (23 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “Mentions accounting education or experience”. كانت الإجابة قصيرة جدًا (23 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 16.52,
+     "content_flags": [
+      "answered_no",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not appear to address the question directly. The answer was quite short (4 words).",
+      "ar": "لم تبدُ الإجابة متعلقة بالسؤال بشكل مباشر. كانت الإجابة قصيرة جدًا (4 كلمة)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 22.84,
+     "content_flags": [
+      "answered_partial",
+      "off_topic",
+      "no_example",
+      "points_missing"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer addressed the question only partially. Part of the answer moved away from the question's topic. The answer did not include a specific example of a real situation. Expected points not covered: “Describes a specific situation”, “Explains how they organized the work”, “States the result”.",
+      "ar": "تناولت الإجابة السؤال بشكل جزئي. ابتعد جزء من الإجابة عن موضوع السؤال. لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “Describes a specific situation”, “Explains how they organized the work”, “States the result”."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 40.66,
+     "content_flags": [],
+     "metrics": [
+      "answer_duration_s"
+     ],
+     "text": {
+      "en": "This answer was longer than the candidate's other answers (76 s vs. 9 s). Compared with the candidate's other answers.",
+      "ar": "كانت هذه الإجابة أطول من إجابات المرشح الأخرى (76 ث مقابل 9 ث). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 121.63,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “Connects motivation to the role”, “Mentions something specific about the company”. The answer was quite short (34 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “Connects motivation to the role”, “Mentions something specific about the company”. كانت الإجابة قصيرة جدًا (34 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"Please introduce yourself and your accounting background.\", the expected points “Mentions accounting education or experience” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Please introduce yourself and your accounting background.\" لم تُغطَّ النقاط المتوقعة “Mentions accounting education or experience”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      4.32
+     ]
+    },
+    {
+     "key": "answered",
+     "question_index": 1,
+     "text": {
+      "en": "\"How do you make sure your work has no errors?\" was addressed only partially; rephrasing the question in a follow-up may help.",
+      "ar": "تمت الإجابة عن \"How do you make sure your work has no errors?\" بشكل جزئي؛ قد تفيد إعادة صياغة السؤال في سؤال متابعة."
+     },
+     "times": [
+      16.52
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"Tell us about a time you had to meet a tight deadline.\", the expected points “Describes a specific situation”, “Explains how they organized the work”, “States the result” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Tell us about a time you had to meet a tight deadline.\" لم تُغطَّ النقاط المتوقعة “Describes a specific situation”, “Explains how they organized the work”, “States the result”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      22.84
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 3,
+     "text": {
+      "en": "Review the moment in \"What did you learn during your internship?\" where the candidate's response pattern changed (answer length (s)).",
+      "ar": "راجع اللحظة في \"What did you learn during your internship?\" التي تغيّر فيها نمط استجابة المرشح (مدة الإجابة (ث))."
+     },
+     "times": [
+      40.66
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 4,
+     "text": {
+      "en": "For \"Why do you want to work in our finance team?\", the expected points “Connects motivation to the role”, “Mentions something specific about the company” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Why do you want to work in our finance team?\" لم تُغطَّ النقاط المتوقعة “Connects motivation to the role”, “Mentions something specific about the company”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      121.63
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Answer organization (0–2) tended to increase as the interview progressed (from 1.0 to 2.0, Spearman ρ = 0.87).",
+     "ar": "اتجه تنظيم الإجابة (0–2) إلى الارتفاع مع تقدّم المقابلة (من 1.0 إلى 2.0، ρ = 0.87)."
+    },
+    {
+     "en": "Speech rate: 182 in the first third vs. 218 in the last third.",
+     "ar": "معدل الكلام: 182 في الثلث الأول مقابل 218 في الثلث الأخير."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 181.6,
+    "silence_before_s": 1.01,
+    "pauses_per_min": 0.0,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 9.38,
+    "loudness_mean_db": -25.15,
+    "loudness_var": 12.91,
+    "pitch_var": 2.42,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}

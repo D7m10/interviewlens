@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "timestamp": "20261204-210030",
+    "n_ar": 9,
+    "n_en": 6,
+    "whisper": "small",
+    "device": "CPU (no CUDA device)",
+    "gemini_model": "gemini-3.8-flash",
+    "gemini_fallback": "gemini-3.1-flash-lite",
+    "z": 1.5,
+    "llm_align_used": "0 (offline run)",
+    "llm_eval_used": "0 (offline run)",
+    "timing": {
+      "overall_s_per_audio_min": 48.1,
+      "median_s_per_audio_min": 52.7,
+      "audio_minutes": 23.5,
+      "processing_minutes": 18.8,
+      "stage_seconds": {
+        "extracting_audio": 2.6,
+        "transcribing": 598.5,
+        "segmenting": 89.3,
+        "audio_analysis": 20.5,
+        "video_analysis": 396.2,
+        "answer_analysis": 22.6,
+        "change_detection": 0.8,
+        "done": 0.0
+      },
+      "line": "48.1 s per audio min overall (median 52.7; 23.5 min audio in 18.8 min; heaviest: transcribing 53 %, video_analysis 35 %, segmenting 8 %)"
+    },
+    "notes": [
+      "Offline mode re-uses the transcript, VAD and audio/video features computed in the Gemini run (they never use the LLM); only question alignment, answer evaluation, change detection and the report are re-run.",
+      "Stability (8) re-runs alignment + answer evaluation 3 times on the first 5 cases with a report; labels = located/not, answered, and each expected-point status per entered question.",
+      "Processing time (9) is the wall-clock time of the full Gemini-mode pipeline per case divided by the audio length; it includes Gemini network latency and, for the first case, model loading.",
+      "Behavioral changes (5): long_silence→silence flag, fillers→filler flag, fast_speech→speech-rate flag, very_short/very_long→answer-length flag or the too_short/too_long content note. A false flag = any metric flag on an answer without an intentional change.",
+      "Timestamps (6): observation, expected-point evidence and follow-up evidence times must fall between the end of the true question and the end of the true answer (±0.5 s).",
+      "Forbidden content (7): English + Arabic keyword check over all generated report text (observations, follow-ups, trends, warnings, Gemini summaries) after removing the question texts and the fixed disclaimer; plus no score/rank/hire fields in the report.",
+      "The recordings are TTS voices with a static image, so video indicators (movement) cannot be evaluated here."
+    ]
+  },
+  "stability": {
+    "offline": {
+      "identical": 104,
+      "total": 104,
+      "runs": 3,
+      "cases": 5,
+      "gemini_runs": 0
+    }
+  },
+  "criteria": {
+    "offline:valid_output": {
+      "passed": 15,
+      "applicable": 15
+    },
+    "offline:question_location": {
+      "passed": 13,
+      "applicable": 14
+    },
+    "offline:answered_label": {
+      "passed": 7,
+      "applicable": 14
+    },
+    "offline:points_coverage": {
+      "passed": 1,
+      "applicable": 14
+    },
+    "offline:behavior_changes": {
+      "passed": 9,
+      "applicable": 14
+    },
+    "offline:timestamps_inside_answer": {
+      "passed": 13,
+      "applicable": 14
+    },
+    "offline:no_forbidden_content": {
+      "passed": 15,
+      "applicable": 15
+    }
+  },
+  "full_success": {
+    "offline": [
+      "c15_en_corrupted"
+    ]
+  },
+  "failure_patterns": {
+    "points_disagree": 13,
+    "answered_mismatch": 6,
+    "false_flag": 5,
+    "timestamp_outside": 1,
+    "question_not_located": 1
+  },
+  "failure_counts": {
+    "points_disagree": 74,
+    "answered_mismatch": 8,
+    "false_flag": 8,
+    "question_not_located": 6,
+    "timestamp_outside": 3
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "offline": {
+  "job_id": "63051cf312564f6893325bdd29df3176",
+  "elapsed_s": 0.08,
+  "stages": {
+   "extracting_audio": 0.08
+  },
+  "error": "Could not read this file. It may be corrupted or in an unsupported format.",
+  "status_stage": "error",
+  "status_error": "Could not read this file. It may be corrupted or in an unsupported format.",
+  "align_source": null,
+  "report": null
+ }
+}

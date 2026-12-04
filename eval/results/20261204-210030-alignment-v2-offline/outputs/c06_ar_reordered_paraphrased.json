@@ -1,0 +1,217 @@
+{
+ "offline": {
+  "job_id": "a421d33b06e9490baabca87c7aa5c700",
+  "elapsed_s": 60.12,
+  "stages": {
+   "extracting_audio": 0.13,
+   "transcribing": 37.26,
+   "segmenting": 2.14,
+   "audio_analysis": 0.75,
+   "video_analysis": 19.29,
+   "answer_analysis": 0.51,
+   "change_detection": 0.04,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 122.2,
+   "language": "ar",
+   "warnings": [
+    "few_answers",
+    "not_detected",
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Fewer than 3 answers: comparison with the candidate's own baseline is limited.",
+     "ar": "أقل من 3 إجابات: المقارنة مع معدل المرشح الشخصي محدودة."
+    },
+    {
+     "en": "3 entered question(s) were not detected in the recording. This does not mean they were not asked (the transcript or the matching may have missed them); place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 3 من الأسئلة المُدخلة في التسجيل. هذا لا يعني أنها لم تُطرح (قد يكون التفريغ أو المطابقة أخطأ)؛ حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    },
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q2",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q4",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 1
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "حدثنا عن مشكلة تقنية صعبة حللتها.",
+     "spoken_text": "اذكر لنا مشكلة تقنية معقدة واجهات، وكيف حلالتها؟",
+     "q_start": 21.06,
+     "q_end": 27.1,
+     "a_start": 27.2,
+     "a_end": 72.63,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": true,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "مرات انقطعت الشبكة عن مبنى كامل في وقت الاختبارات. فحصت المحاول رئيسي ووجدت أن منفذاً تالفاً يسبب حلقة في الشبكة ففصلته ونقلت الأجهزة إلى منفذ آخر.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف مشكلة محددة",
+       "status": "covered",
+       "time_s": 43.64
+      },
+      {
+       "point": "يشرح خطوات الحل",
+       "status": "covered",
+       "time_s": 65.57
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "partial",
+       "time_s": 65.57
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.1,
+      "speech_rate_wpm": 102.5,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 5.28,
+      "pause_count": 4,
+      "answer_duration_s": 45.43,
+      "word_count": 72,
+      "loudness_mean_db": -25.14,
+      "loudness_var": 10.14,
+      "pitch_var": 2.9
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "ما الشهادات التقنية التي حصلت عليها أو تخطط لها؟",
+     "spoken_text": "هل لديك شهادات مهنية في التقنية أو تنوية الحصول على شهادة؟",
+     "q_start": 72.63,
+     "q_end": 80.72,
+     "a_start": 80.75,
+     "a_end": 110.07,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": true,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "حصلت على شهادة كومبتي يهبلسة وأدرس الآن للحصول على شهادة سيسكو للشبكات خلال هذا العام. وأخيرا ما طريقتك في تسجيل الأعطال وحلولها.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر شهادة محددة",
+       "status": "covered",
+       "time_s": 80.75
+      },
+      {
+       "point": "يذكر خطة للتطوير",
+       "status": "covered",
+       "time_s": 102.23
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.03,
+      "speech_rate_wpm": 103.7,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 6.14,
+      "pause_count": 3,
+      "answer_duration_s": 29.32,
+      "word_count": 46,
+      "loudness_mean_db": -24.67,
+      "loudness_var": 10.05,
+      "pitch_var": 3.04
+     }
+    }
+   ],
+   "observations": [],
+   "tips": [
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"عرّفنا بنفسك وبخبرتك في الدعم التقني.\" was not detected in the recording (it may still have been asked); check the recording, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"عرّفنا بنفسك وبخبرتك في الدعم التقني.\" في التسجيل (قد يكون طُرح رغم ذلك)؛ راجع التسجيل، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف تشرح حلًا تقنيًا لمستخدم غير تقني؟\" was not detected in the recording (it may still have been asked); check the recording, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف تشرح حلًا تقنيًا لمستخدم غير تقني؟\" في التسجيل (قد يكون طُرح رغم ذلك)؛ راجع التسجيل، أو حدّده يدويًا."
+     },
+     "times": []
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"كيف توثق المشاكل والحلول؟\" was not detected in the recording (it may still have been asked); check the recording, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"كيف توثق المشاكل والحلول؟\" في التسجيل (قد يكون طُرح رغم ذلك)؛ راجع التسجيل، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "No clear change across the interview.",
+     "ar": "لا يوجد تغيّر واضح على مدار المقابلة."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 103.1,
+    "silence_before_s": 0.065,
+    "pauses_per_min": 5.71,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 37.375,
+    "loudness_mean_db": -24.905,
+    "loudness_var": 10.095,
+    "pitch_var": 2.97,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}

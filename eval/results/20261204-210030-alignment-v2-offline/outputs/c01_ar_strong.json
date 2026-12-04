@@ -1,0 +1,411 @@
+{
+ "offline": {
+  "job_id": "622cf1a3599f4642aa2f2b6e686bb4f7",
+  "elapsed_s": 75.92,
+  "stages": {
+   "extracting_audio": 0.25,
+   "transcribing": 37.22,
+   "segmenting": 13.54,
+   "audio_analysis": 2.5,
+   "video_analysis": 21.6,
+   "answer_analysis": 0.75,
+   "change_detection": 0.05,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 142.2,
+   "language": "ar",
+   "warnings": [
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "عرّفنا بنفسك وبخبرتك في خدمة العملاء.",
+     "spoken_text": "عرفنا بنفسك وبخبراتك في خدمة العملاء.",
+     "q_start": 2.42,
+     "q_end": 6.18,
+     "a_start": 6.67,
+     "a_end": 29.46,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "عملت ثلاث سنوات في مركز اتصال لشركة اتصالات أرد على استفسارات الفواتير والباقات. وقبل ذلك عملت في متجر الالكترونيات أساعد الزبائن في اختيار الأجهزة.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر خبرة سابقة في التعامل مع العملاء",
+       "status": "covered",
+       "time_s": 14.88
+      },
+      {
+       "point": "يذكر مهارات التواصل",
+       "status": "covered",
+       "time_s": 21.66
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.72,
+      "speech_rate_wpm": 100.0,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 22.79,
+      "word_count": 38,
+      "loudness_mean_db": -24.47,
+      "loudness_var": 9.72,
+      "pitch_var": 2.92
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "حدثنا عن موقف تعاملت فيه مع عميل غاضب.",
+     "spoken_text": "حدثنا عن موقف تعاملت فيه مع عميل غاضب",
+     "q_start": 30.23,
+     "q_end": 35.03,
+     "a_start": 35.03,
+     "a_end": 61.75,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "في احد المرات اتصل عميل غاضب لان فتورته تضاعفت فجأة استمعت له حتى انها كلامه ثم اعتذرت عن الازعاج ورجعت الفتورة معه سطرا سطرا",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يصف موقفًا محددًا",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يوضح ما قام به",
+       "status": "covered",
+       "time_s": 41.04
+      },
+      {
+       "point": "يذكر النتيجة",
+       "status": "partial",
+       "time_s": 56.69
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.0,
+      "speech_rate_wpm": 100.3,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 4.49,
+      "pause_count": 2,
+      "answer_duration_s": 26.72,
+      "word_count": 42,
+      "loudness_mean_db": -24.25,
+      "loudness_var": 9.64,
+      "pitch_var": 2.8
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "كيف ترتب أولوياتك عندما ينتظر عدد كبير من العملاء؟",
+     "spoken_text": "كيف ترتبوا لوياتك عندما ينتظر عدد كبير من العملار؟",
+     "q_start": 63.19,
+     "q_end": 68.99,
+     "a_start": 69.02,
+     "a_end": 85.64,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "أبدأ بالحالات التي توقفت فيها الخدمة تماما عن العميل لأنها الأكثر ضررا. بعدها أجيب عن الأسئلة السريعة حتى يتحرك الطبور.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يشرح طريقة لترتيب الأولويات",
+       "status": "partial",
+       "time_s": 80.94
+      },
+      {
+       "point": "يذكر إبلاغ العملاء بوقت الانتظار",
+       "status": "covered",
+       "time_s": 80.94
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.21,
+      "speech_rate_wpm": 97.5,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 16.62,
+      "word_count": 27,
+      "loudness_mean_db": -23.81,
+      "loudness_var": 8.81,
+      "pitch_var": 3.18
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "ما الأنظمة أو البرامج التي استخدمتها في دعم العملاء؟",
+     "spoken_text": "ما الأنظمة أو البرامج التي استخدمتها في الدعم العملاء؟",
+     "q_start": 86.15,
+     "q_end": 92.01,
+     "a_start": 92.04,
+     "a_end": 110.76,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "استخدمت نظام زندسك لإدارة التذاكري ونظام سلزفورس لإدارة علاقات العملاء. كنت أصنف كل تذكرة حسب نوع المشكلة وأستخدم ردود جاهزة للأسئلة المتكررة وهذا قل وقت الرد عندي بشكل واضح.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يذكر أنظمة محددة مثل نظام تذاكر أو نظام إدارة علاقات العملاء",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يشرح كيف استخدمها",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.29,
+      "speech_rate_wpm": 96.6,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 3.21,
+      "pause_count": 1,
+      "answer_duration_s": 18.72,
+      "word_count": 29,
+      "loudness_mean_db": -24.36,
+      "loudness_var": 9.17,
+      "pitch_var": 2.85
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "لماذا تريد العمل في خدمة العملاء معنا؟",
+     "spoken_text": "لماذا تريد العمل في خدمة العملاء معنى؟",
+     "q_start": 111.49,
+     "q_end": 115.63,
+     "a_start": 115.82,
+     "a_end": 129.75,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "أحب حل مشاكل الناس ورؤية المشكلة وقد أغلقت وقرأت أن فريقكم يخدم العملاء باللغتين العربية والإنجليزية وأنا أتحدث اللغتين بطلاقة",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "يربط دوافعه بطبيعة الوظيفة",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "يذكر شيئًا محددًا عن الشركة",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.19,
+      "speech_rate_wpm": 90.7,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 4.31,
+      "pause_count": 1,
+      "answer_duration_s": 13.93,
+      "word_count": 20,
+      "loudness_mean_db": -24.18,
+      "loudness_var": 9.72,
+      "pitch_var": 2.85
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 1,
+     "timestamp_s": 35.03,
+     "content_flags": [
+      "no_example",
+      "points_missing"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. Expected points not covered: “يصف موقفًا محددًا”.",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “يصف موقفًا محددًا”."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 69.02,
+     "content_flags": [
+      "no_example"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation.",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 92.04,
+     "content_flags": [
+      "points_missing"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يذكر أنظمة محددة مثل نظام تذاكر أو نظام إدارة علاقات العملاء”, “يشرح كيف استخدمها”.",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يذكر أنظمة محددة مثل نظام تذاكر أو نظام إدارة علاقات العملاء”, “يشرح كيف استخدمها”."
+     }
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 115.82,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “يربط دوافعه بطبيعة الوظيفة”, “يذكر شيئًا محددًا عن الشركة”. The answer was quite short (20 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “يربط دوافعه بطبيعة الوظيفة”, “يذكر شيئًا محددًا عن الشركة”. كانت الإجابة قصيرة جدًا (20 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"حدثنا عن موقف تعاملت فيه مع عميل غاضب.\", the expected points “يصف موقفًا محددًا” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"حدثنا عن موقف تعاملت فيه مع عميل غاضب.\" لم تُغطَّ النقاط المتوقعة “يصف موقفًا محددًا”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      35.03
+     ]
+    },
+    {
+     "key": "no_example",
+     "question_index": 2,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"كيف ترتب أولوياتك عندما ينتظر عدد كبير من العملاء؟\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"كيف ترتب أولوياتك عندما ينتظر عدد كبير من العملاء؟\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      69.02
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 3,
+     "text": {
+      "en": "For \"ما الأنظمة أو البرامج التي استخدمتها في دعم العملاء؟\", the expected points “يذكر أنظمة محددة مثل نظام تذاكر أو نظام إدارة علاقات العملاء”, “يشرح كيف استخدمها” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"ما الأنظمة أو البرامج التي استخدمتها في دعم العملاء؟\" لم تُغطَّ النقاط المتوقعة “يذكر أنظمة محددة مثل نظام تذاكر أو نظام إدارة علاقات العملاء”, “يشرح كيف استخدمها”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      92.04
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 4,
+     "text": {
+      "en": "For \"لماذا تريد العمل في خدمة العملاء معنا؟\", the expected points “يربط دوافعه بطبيعة الوظيفة”, “يذكر شيئًا محددًا عن الشركة” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"لماذا تريد العمل في خدمة العملاء معنا؟\" لم تُغطَّ النقاط المتوقعة “يربط دوافعه بطبيعة الوظيفة”, “يذكر شيئًا محددًا عن الشركة”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      115.82
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Answer organization (0–2) tended to decrease as the interview progressed (from 2.0 to 1.0, Spearman ρ = -0.71).",
+     "ar": "اتجه تنظيم الإجابة (0–2) إلى الانخفاض مع تقدّم المقابلة (من 2.0 إلى 1.0، ρ = -0.71)."
+    },
+    {
+     "en": "Pauses per minute: 0.0 in the first third vs. 4.3 in the last third.",
+     "ar": "التوقفات في الدقيقة: 0.0 في الثلث الأول مقابل 4.3 في الثلث الأخير."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 97.5,
+    "silence_before_s": 0.21,
+    "pauses_per_min": 3.21,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 18.72,
+    "loudness_mean_db": -24.25,
+    "loudness_var": 9.64,
+    "pitch_var": 2.85,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}

@@ -1,0 +1,468 @@
+{
+ "offline": {
+  "job_id": "814486f864bb47f48ed4fcd2898bef36",
+  "elapsed_s": 65.91,
+  "stages": {
+   "extracting_audio": 0.18,
+   "transcribing": 32.01,
+   "segmenting": 5.45,
+   "audio_analysis": 1.09,
+   "video_analysis": 24.73,
+   "answer_analysis": 2.37,
+   "change_detection": 0.07,
+   "done": 0.0
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 78.2,
+   "language": "en",
+   "warnings": [
+    "not_detected",
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "1 entered question(s) were not detected in the recording. This does not mean they were not asked (the transcript or the matching may have missed them); place them manually in \"Edit segments\" if they were asked.",
+     "ar": "لم يُكتشف 1 من الأسئلة المُدخلة في التسجيل. هذا لا يعني أنها لم تُطرح (قد يكون التفريغ أو المطابقة أخطأ)؛ حدّدها يدويًا في \"تعديل المقاطع\" إذا كانت قد طُرحت."
+    },
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "not_detected",
+     "segment_index": null
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "Can you introduce yourself and your retail experience?",
+     "spoken_text": "Can you introduce yourself and your retail experience?",
+     "q_start": 0.66,
+     "q_end": 3.76,
+     "a_start": 4.58,
+     "a_end": 13.78,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "I have worked in retail for four years, first as a cashier and then as a shift leader in a clothing store. As shift leader I train new staff and plan the breaks.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions retail experience",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Mentions supervising or training others",
+       "status": "covered",
+       "time_s": 10.98
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.94,
+      "speech_rate_wpm": 215.2,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 9.2,
+      "word_count": 33,
+      "loudness_mean_db": -25.59,
+      "loudness_var": 13.14,
+      "pitch_var": 2.26
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "How do you motivate your team on a busy day?",
+     "spoken_text": "How do you motivate your team on a busy day?",
+     "q_start": 15.28,
+     "q_end": 17.5,
+     "a_start": 18.26,
+     "a_end": 28.22,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "Before we open, I give everyone a clear area and one goal for the day. During the day I help at the busiest counter myself, and I thank people by name in the evening meeting.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions clear task assignment",
+       "status": "partial",
+       "time_s": 18.26
+      },
+      {
+       "point": "Mentions recognition or support",
+       "status": "partial",
+       "time_s": 22.82
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.9,
+      "speech_rate_wpm": 210.8,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 9.96,
+      "word_count": 35,
+      "loudness_mean_db": -26.41,
+      "loudness_var": 17.45,
+      "pitch_var": 2.4
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "Tell us about a time you handled a conflict between two employees.",
+     "spoken_text": "Tell us about a time you handled a conflict between two employees.",
+     "q_start": 29.17,
+     "q_end": 32.97,
+     "a_start": 33.95,
+     "a_end": 45.61,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "organized",
+     "summary": "Two cashiers argued about who should take the weekend shifts. I met them separately, then together, and we made a fair rotation for the next two months.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Describes a specific situation",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Explains what they did",
+       "status": "partial",
+       "time_s": 37.73
+      },
+      {
+       "point": "States the result",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.03,
+      "speech_rate_wpm": 185.2,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 11.66,
+      "word_count": 36,
+      "loudness_mean_db": -25.3,
+      "loudness_var": 12.15,
+      "pitch_var": 2.41
+     }
+    },
+    {
+     "index": 3,
+     "question_id": null,
+     "source": "additional",
+     "question_title": "Are you able to start next month?",
+     "spoken_text": "Are you able to start next month?",
+     "q_start": 47.42,
+     "q_end": 49.08,
+     "a_start": 50.14,
+     "a_end": 52.92,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "Yes, I can start on the first of next month.",
+     "summary_source": "excerpt",
+     "points": [],
+     "flags": {
+      "loudness_mean_db": "lower",
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 1.12,
+      "speech_rate_wpm": 215.8,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 2.78,
+      "word_count": 10,
+      "loudness_mean_db": -30.65,
+      "loudness_var": 21.71,
+      "pitch_var": 2.61
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "What would you improve in a store's customer experience?",
+     "spoken_text": "What would you improve in a store's customer experience?",
+     "q_start": 54.37,
+     "q_end": 57.19,
+     "a_start": 57.73,
+     "a_end": 65.23,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "I would add a small express counter for customers with one or two items, because long queues are the main complaint in most stores.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions a specific improvement",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Explains why it helps customers",
+       "status": "covered",
+       "time_s": 57.73
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.01,
+      "speech_rate_wpm": 192.0,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 7.5,
+      "word_count": 24,
+      "loudness_mean_db": -26.17,
+      "loudness_var": 14.49,
+      "pitch_var": 2.18
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 4.58,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “Mentions retail experience”. The answer was quite short (33 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “Mentions retail experience”. كانت الإجابة قصيرة جدًا (33 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 18.26,
+     "content_flags": [
+      "no_example",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. The answer was quite short (35 words).",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. كانت الإجابة قصيرة جدًا (35 كلمة)."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 33.95,
+     "content_flags": [
+      "no_example",
+      "points_missing"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. Expected points not covered: “Describes a specific situation”, “States the result”.",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “Describes a specific situation”, “States the result”."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 50.14,
+     "content_flags": [
+      "too_short"
+     ],
+     "metrics": [
+      "loudness_mean_db",
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Voice level was quieter than in the candidate's other answers (-30.6 vs. -26.2 dB). Voice level varied more than usual (21.7 vs. 14.5 dB spread). The answer was quite short (10 words). Compared with the candidate's other answers.",
+      "ar": "كان مستوى الصوت أخفض من إجابات المرشح الأخرى (-30.6 مقابل -26.2 ديسيبل). تغيّر مستوى الصوت أكثر من المعتاد (21.7 مقابل 14.5 ديسيبل). كانت الإجابة قصيرة جدًا (10 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 57.73,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “Mentions a specific improvement”. The answer was quite short (24 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “Mentions a specific improvement”. كانت الإجابة قصيرة جدًا (24 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"Can you introduce yourself and your retail experience?\", the expected points “Mentions retail experience” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Can you introduce yourself and your retail experience?\" لم تُغطَّ النقاط المتوقعة “Mentions retail experience”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      4.58
+     ]
+    },
+    {
+     "key": "no_example",
+     "question_index": 1,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"How do you motivate your team on a busy day?\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"How do you motivate your team on a busy day?\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      18.26
+     ]
+    },
+    {
+     "key": "too_short",
+     "question_index": 1,
+     "text": {
+      "en": "The answer to \"How do you motivate your team on a busy day?\" was short; a follow-up could ask for more detail.",
+      "ar": "كانت إجابة \"How do you motivate your team on a busy day?\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."
+     },
+     "times": [
+      18.26
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 2,
+     "text": {
+      "en": "For \"Tell us about a time you handled a conflict between two emp…\", the expected points “Describes a specific situation”, “States the result” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Tell us about a time you handled a conflict between two emp…\" لم تُغطَّ النقاط المتوقعة “Describes a specific situation”, “States the result”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      33.95
+     ]
+    },
+    {
+     "key": "too_short",
+     "question_index": 3,
+     "text": {
+      "en": "The answer to \"Are you able to start next month?\" was short; a follow-up could ask for more detail.",
+      "ar": "كانت إجابة \"Are you able to start next month?\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."
+     },
+     "times": [
+      50.14
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 3,
+     "text": {
+      "en": "Review the moment in \"Are you able to start next month?\" where the candidate's response pattern changed (voice level, voice level variation).",
+      "ar": "راجع اللحظة في \"Are you able to start next month?\" التي تغيّر فيها نمط استجابة المرشح (مستوى الصوت، تغيّر مستوى الصوت)."
+     },
+     "times": [
+      50.14,
+      50.14
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 4,
+     "text": {
+      "en": "For \"What would you improve in a store's customer experience?\", the expected points “Mentions a specific improvement” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"What would you improve in a store's customer experience?\" لم تُغطَّ النقاط المتوقعة “Mentions a specific improvement”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      57.73
+     ]
+    },
+    {
+     "key": "not_detected",
+     "question_index": null,
+     "text": {
+      "en": "\"How do you reduce stock losses in a store?\" was not detected in the recording (it may still have been asked); check the recording, or place it manually.",
+      "ar": "لم يُكتشف سؤال \"How do you reduce stock losses in a store?\" في التسجيل (قد يكون طُرح رغم ذلك)؛ راجع التسجيل، أو حدّده يدويًا."
+     },
+     "times": []
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Answer organization (0–2) tended to decrease as the interview progressed (from 2.0 to 1.0, Spearman ρ = -0.71).",
+     "ar": "اتجه تنظيم الإجابة (0–2) إلى الانخفاض مع تقدّم المقابلة (من 2.0 إلى 1.0، ρ = -0.71)."
+    },
+    {
+     "en": "Speech rate: 215 in the first third vs. 192 in the last third.",
+     "ar": "معدل الكلام: 215 في الثلث الأول مقابل 192 في الثلث الأخير."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 210.8,
+    "silence_before_s": 1.01,
+    "pauses_per_min": 0.0,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 9.2,
+    "loudness_mean_db": -26.17,
+    "loudness_var": 14.49,
+    "pitch_var": 2.4,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}

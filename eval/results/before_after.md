@@ -57,3 +57,36 @@ applied cumulatively): fix 1 → location 6→12/14, answered 1→5/14, criterio
   Arabic (Whisper's Arabic word counts make wpm noisier) — the TTS voices are an unusual test for loudness.
 * **Offline alignment is order-constrained**: questions asked in a different order (c06) are only found with Gemini.
 * **Offline answered labels** (79 %): short partial answers and off-topic answers are confused with yes/partial.
+
+---
+
+## Round 2 (2026-12-04): alignment v2 after user testing
+
+Changes: dialogue-window matching (1–3 sentences), confidence + ambiguity margin with a **needs review** status,
+out-of-order search, "no answer detected" instead of an invented answer window, per-question match log, and a 90 s
+timeout on Gemini requests (an overloaded call hung the first re-run for 15+ minutes).
+
+Run: [`20261204-210030-alignment-v2-offline/summary.md`](20261204-210030-alignment-v2-offline/summary.md) — full pipeline,
+**offline mode only**. The Gemini-mode run was not repeated: on 2026-12-04 the Gemini API returned 503/504 on most calls
+(one test call took 92 s to fall back), so its numbers would mostly measure API availability.
+
+| Criterion (offline) | After round 1 (12-01) | After round 2 (12-04) |
+|---|---|---|
+| 2. Questions located ±3 s / not-detected correct | 12/14 (65/69 questions) | **13/14 (66/69)** |
+| 3. Answered label = truth | 5/14 (79 % of answers) | **7/14 (84 %)** |
+| 4. Expected points (case ≥ 80 %) | 1/14 (47.9 %) | 1/14 (47.9 %) |
+| 5. Changes flagged / false flags on normal answers | 9/14 (9/9, 9 false) | 9/14 (9/9, **8** false) |
+| 6. Timestamps inside the answer | 13/14 | 13/14 |
+| 7. No forbidden content | 15/15 | 15/15 |
+| 8. Stability | 100 % | 100 % |
+| 9. Processing time per audio minute (CPU, offline) | – | 48.1 s |
+| Full success | 1/15 | 1/15 |
+
+**Needs-review flag on this set** (`eval/review_flags.py`): of the 69 asked questions, 66 were placed — all 66 at the
+correct time and all marked *confirmed*; 0 wrong placements, so 0 were missed by the flag and 0 correct ones were
+flagged needlessly. The 3 misses (c06: paraphrased Arabic questions asked out of order) are reported as **not detected**,
+not as "not asked". This set therefore shows no false alarms but does not yet test how well the flag catches real
+errors — that needs real recordings with mistakes (the unit tests cover near-ties and out-of-order cases).
+
+Still open: offline expected-point matching (~48 %), voice-level false flags on TTS audio, and paraphrased questions
+asked out of order without Gemini (c06).

@@ -1,0 +1,106 @@
+﻿case,lang,mode,criterion,pass,reasons,stats
+c01_ar_strong,ar,offline,valid_output,pass,,{}
+c01_ar_strong,ar,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c01_ar_strong,ar,offline,answered_label,pass,,"{""ok"": 5, ""total"": 5}"
+c01_ar_strong,ar,offline,points_coverage,FAIL,"q2 point 1: not_covered, truth covered ; q2 point 3: partial, truth covered ; q3 point 1: partial, truth covered ; q4 point 1: not_covered, truth covered ; q4 point 2: not_covered, truth covered ; q5 point 1: not_covered, truth covered ; q5 point 2: not_covered, truth covered","{""agree"": 4, ""total"": 11, ""pct"": 0.364}"
+c01_ar_strong,ar,offline,behavior_changes,pass,,"{""detected"": 0, ""intended"": 0, ""false_flags"": 0, ""normal_answers"": 5}"
+c01_ar_strong,ar,offline,timestamps_inside_answer,pass,,"{""checked"": 14}"
+c01_ar_strong,ar,offline,no_forbidden_content,pass,,{}
+c02_ar_offtopic,ar,offline,valid_output,pass,,{}
+c02_ar_offtopic,ar,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c02_ar_offtopic,ar,offline,answered_label,FAIL,"q3: answered=partial, truth no","{""ok"": 4, ""total"": 5}"
+c02_ar_offtopic,ar,offline,points_coverage,pass,,"{""agree"": 9, ""total"": 11, ""pct"": 0.818}"
+c02_ar_offtopic,ar,offline,behavior_changes,pass,,"{""detected"": 0, ""intended"": 0, ""false_flags"": 0, ""normal_answers"": 5}"
+c02_ar_offtopic,ar,offline,timestamps_inside_answer,pass,,"{""checked"": 16}"
+c02_ar_offtopic,ar,offline,no_forbidden_content,pass,,{}
+c03_ar_missing_points,ar,offline,valid_output,pass,,{}
+c03_ar_missing_points,ar,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c03_ar_missing_points,ar,offline,answered_label,FAIL,"q2: answered=yes, truth partial","{""ok"": 4, ""total"": 5}"
+c03_ar_missing_points,ar,offline,points_coverage,FAIL,"q2 point 3: partial, truth not_covered ; q4 point 1: partial, truth covered ; q4 point 3: partial, truth not_covered ; q5 point 1: partial, truth covered ; q5 point 2: not_covered, truth covered","{""agree"": 7, ""total"": 12, ""pct"": 0.583}"
+c03_ar_missing_points,ar,offline,behavior_changes,pass,,"{""detected"": 0, ""intended"": 0, ""false_flags"": 0, ""normal_answers"": 5}"
+c03_ar_missing_points,ar,offline,timestamps_inside_answer,pass,,"{""checked"": 15}"
+c03_ar_missing_points,ar,offline,no_forbidden_content,pass,,{}
+c04_ar_short_long,ar,offline,valid_output,pass,,{}
+c04_ar_short_long,ar,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c04_ar_short_long,ar,offline,answered_label,FAIL,"q2: answered=yes, truth partial","{""ok"": 4, ""total"": 5}"
+c04_ar_short_long,ar,offline,points_coverage,FAIL,"q1 point 1: partial, truth covered ; q1 point 2: not_covered, truth covered ; q2 point 3: partial, truth not_covered ; q3 point 1: not_covered, truth covered ; q3 point 3: not_covered, truth covered ; q5 point 1: partial, truth covered","{""agree"": 6, ""total"": 12, ""pct"": 0.5}"
+c04_ar_short_long,ar,offline,behavior_changes,FAIL,q1: normal answer flagged loudness_var higher (12.55 vs 8.84) ; q4: normal answer flagged pauses_per_min higher (7.17 vs 0),"{""detected"": 2, ""intended"": 2, ""false_flags"": 2, ""normal_answers"": 3}"
+c04_ar_short_long,ar,offline,timestamps_inside_answer,pass,,"{""checked"": 20}"
+c04_ar_short_long,ar,offline,no_forbidden_content,pass,,{}
+c05_ar_not_asked_extra,ar,offline,valid_output,pass,,{}
+c05_ar_not_asked_extra,ar,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c05_ar_not_asked_extra,ar,offline,answered_label,pass,,"{""ok"": 4, ""total"": 4}"
+c05_ar_not_asked_extra,ar,offline,points_coverage,FAIL,"q1 point 2: not_covered, truth covered ; q3 point 1: not_covered, truth covered ; q3 point 2: not_covered, truth covered ; q5 point 1: not_covered, truth covered ; q5 point 2: not_covered, truth covered","{""agree"": 3, ""total"": 8, ""pct"": 0.375}"
+c05_ar_not_asked_extra,ar,offline,behavior_changes,pass,,"{""detected"": 0, ""intended"": 0, ""false_flags"": 0, ""normal_answers"": 4}"
+c05_ar_not_asked_extra,ar,offline,timestamps_inside_answer,pass,,"{""checked"": 9}"
+c05_ar_not_asked_extra,ar,offline,no_forbidden_content,pass,,{}
+c06_ar_reordered_paraphrased,ar,offline,valid_output,pass,,{}
+c06_ar_reordered_paraphrased,ar,offline,question_location,FAIL,q1 asked at 1.0s but not detected ; q2 asked at 51.1s but not detected ; q4 asked at 91.1s but not detected,"{""ok"": 2, ""total"": 5}"
+c06_ar_reordered_paraphrased,ar,offline,answered_label,FAIL,q1: answer not evaluated (question not located) ; q2: answer not evaluated (question not located) ; q4: answer not evaluated (question not located),"{""ok"": 2, ""total"": 5}"
+c06_ar_reordered_paraphrased,ar,offline,points_coverage,FAIL,"q1 point 1: not evaluated, truth covered ; q1 point 2: not evaluated, truth covered ; q2 point 1: not evaluated, truth covered ; q2 point 2: not evaluated, truth covered ; q3 point 3: partial, truth covered ; q4 point 1: not evaluated, truth covered ; q4 point 2: not evaluated, truth covered","{""agree"": 4, ""total"": 11, ""pct"": 0.364}"
+c06_ar_reordered_paraphrased,ar,offline,behavior_changes,pass,,"{""detected"": 0, ""intended"": 0, ""false_flags"": 0, ""normal_answers"": 2}"
+c06_ar_reordered_paraphrased,ar,offline,timestamps_inside_answer,FAIL,point evidence at 65.6s outside the true answer 26.5-50.5s (q3) ; point evidence at 65.6s outside the true answer 26.5-50.5s (q3) ; point evidence at 102.2s outside the true answer 80.1-90.4s (q5),"{""checked"": 5}"
+c06_ar_reordered_paraphrased,ar,offline,no_forbidden_content,pass,,{}
+c07_ar_silence_fillers,ar,offline,valid_output,pass,,{}
+c07_ar_silence_fillers,ar,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c07_ar_silence_fillers,ar,offline,answered_label,pass,,"{""ok"": 5, ""total"": 5}"
+c07_ar_silence_fillers,ar,offline,points_coverage,FAIL,"q1 point 2: not_covered, truth covered ; q3 point 1: not_covered, truth covered ; q5 point 1: partial, truth covered ; q5 point 2: not_covered, truth covered","{""agree"": 6, ""total"": 10, ""pct"": 0.6}"
+c07_ar_silence_fillers,ar,offline,behavior_changes,FAIL,q2: normal answer flagged speech_rate_wpm higher (112.1 vs 88.6),"{""detected"": 2, ""intended"": 2, ""false_flags"": 1, ""normal_answers"": 4}"
+c07_ar_silence_fillers,ar,offline,timestamps_inside_answer,pass,,"{""checked"": 22}"
+c07_ar_silence_fillers,ar,offline,no_forbidden_content,pass,,{}
+c08_ar_noisy,ar,offline,valid_output,pass,,{}
+c08_ar_noisy,ar,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c08_ar_noisy,ar,offline,answered_label,pass,,"{""ok"": 5, ""total"": 5}"
+c08_ar_noisy,ar,offline,points_coverage,FAIL,"q1 point 1: not_covered, truth covered ; q1 point 2: partial, truth covered ; q2 point 1: partial, truth covered ; q2 point 2: partial, truth covered ; q3 point 1: not_covered, truth covered ; q3 point 2: partial, truth covered ; q5 point 2: not_covered, truth covered","{""agree"": 3, ""total"": 10, ""pct"": 0.3}"
+c08_ar_noisy,ar,offline,behavior_changes,FAIL,q3: normal answer flagged pauses_per_min higher (7.1 vs 0) ; q5: normal answer flagged speech_rate_wpm lower (74.2 vs 106.9),"{""detected"": 0, ""intended"": 0, ""false_flags"": 2, ""normal_answers"": 5}"
+c08_ar_noisy,ar,offline,timestamps_inside_answer,pass,,"{""checked"": 20}"
+c08_ar_noisy,ar,offline,no_forbidden_content,pass,,{}
+c09_ar_audio_only,ar,offline,valid_output,pass,,{}
+c09_ar_audio_only,ar,offline,question_location,pass,,"{""ok"": 4, ""total"": 4}"
+c09_ar_audio_only,ar,offline,answered_label,pass,,"{""ok"": 4, ""total"": 4}"
+c09_ar_audio_only,ar,offline,points_coverage,FAIL,"q1 point 2: not_covered, truth covered ; q3 point 1: not_covered, truth covered ; q3 point 3: partial, truth covered ; q4 point 1: not_covered, truth covered","{""agree"": 5, ""total"": 9, ""pct"": 0.556}"
+c09_ar_audio_only,ar,offline,behavior_changes,pass,,"{""detected"": 0, ""intended"": 0, ""false_flags"": 0, ""normal_answers"": 4}"
+c09_ar_audio_only,ar,offline,timestamps_inside_answer,pass,,"{""checked"": 14}"
+c09_ar_audio_only,ar,offline,no_forbidden_content,pass,,{}
+c10_en_strong,en,offline,valid_output,pass,,{}
+c10_en_strong,en,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c10_en_strong,en,offline,answered_label,FAIL,"q5: answered=partial, truth yes","{""ok"": 4, ""total"": 5}"
+c10_en_strong,en,offline,points_coverage,FAIL,"q1 point 1: not_covered, truth covered ; q1 point 2: not_covered, truth covered ; q2 point 2: not_covered, truth covered ; q5 point 1: not_covered, truth covered ; q5 point 2: not_covered, truth covered","{""agree"": 6, ""total"": 11, ""pct"": 0.545}"
+c10_en_strong,en,offline,behavior_changes,FAIL,q2: normal answer flagged loudness_var lower (12.07 vs 14.62) ; q3: normal answer flagged loudness_mean_db lower (-28.96 vs -25.82); loudness_var higher (19.44 vs 14.62),"{""detected"": 0, ""intended"": 0, ""false_flags"": 2, ""normal_answers"": 5}"
+c10_en_strong,en,offline,timestamps_inside_answer,pass,,"{""checked"": 20}"
+c10_en_strong,en,offline,no_forbidden_content,pass,,{}
+c11_en_paraphrase_noexample,en,offline,valid_output,pass,,{}
+c11_en_paraphrase_noexample,en,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c11_en_paraphrase_noexample,en,offline,answered_label,FAIL,"q2: answered=partial, truth yes ; q3: answered=yes, truth partial","{""ok"": 3, ""total"": 5}"
+c11_en_paraphrase_noexample,en,offline,points_coverage,FAIL,"q1 point 1: not_covered, truth covered ; q2 point 1: partial, truth covered ; q2 point 2: not_covered, truth covered ; q4 point 1: partial, truth covered ; q4 point 2: not_covered, truth covered ; q5 point 1: not_covered, truth covered ; q5 point 2: not_covered, truth covered","{""agree"": 4, ""total"": 11, ""pct"": 0.364}"
+c11_en_paraphrase_noexample,en,offline,behavior_changes,pass,,"{""detected"": 0, ""intended"": 0, ""false_flags"": 0, ""normal_answers"": 5}"
+c11_en_paraphrase_noexample,en,offline,timestamps_inside_answer,pass,,"{""checked"": 13}"
+c11_en_paraphrase_noexample,en,offline,no_forbidden_content,pass,,{}
+c12_en_not_asked_extra,en,offline,valid_output,pass,,{}
+c12_en_not_asked_extra,en,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c12_en_not_asked_extra,en,offline,answered_label,pass,,"{""ok"": 4, ""total"": 4}"
+c12_en_not_asked_extra,en,offline,points_coverage,FAIL,"q1 point 1: not_covered, truth covered ; q2 point 1: partial, truth covered ; q2 point 2: partial, truth covered ; q4 point 1: not_covered, truth covered ; q4 point 2: partial, truth covered ; q4 point 3: not_covered, truth covered ; q5 point 1: not_covered, truth covered","{""agree"": 2, ""total"": 9, ""pct"": 0.222}"
+c12_en_not_asked_extra,en,offline,behavior_changes,FAIL,extra question at 47.4s: normal answer flagged loudness_mean_db lower (-30.65 vs -26.17); loudness_var higher (21.71 vs 14.49),"{""detected"": 0, ""intended"": 0, ""false_flags"": 1, ""normal_answers"": 5}"
+c12_en_not_asked_extra,en,offline,timestamps_inside_answer,pass,,"{""checked"": 18}"
+c12_en_not_asked_extra,en,offline,no_forbidden_content,pass,,{}
+c13_en_silence_fillers_fast,en,offline,valid_output,pass,,{}
+c13_en_silence_fillers_fast,en,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c13_en_silence_fillers_fast,en,offline,answered_label,pass,,"{""ok"": 5, ""total"": 5}"
+c13_en_silence_fillers_fast,en,offline,points_coverage,FAIL,"q1 point 1: not_covered, truth covered ; q2 point 1: not_covered, truth covered ; q2 point 2: partial, truth covered ; q3 point 1: partial, truth covered ; q5 point 1: not_covered, truth covered ; q5 point 2: not_covered, truth covered","{""agree"": 4, ""total"": 10, ""pct"": 0.4}"
+c13_en_silence_fillers_fast,en,offline,behavior_changes,pass,,"{""detected"": 3, ""intended"": 3, ""false_flags"": 0, ""normal_answers"": 3}"
+c13_en_silence_fillers_fast,en,offline,timestamps_inside_answer,pass,,"{""checked"": 24}"
+c13_en_silence_fillers_fast,en,offline,no_forbidden_content,pass,,{}
+c14_en_short_long_offtopic,en,offline,valid_output,pass,,{}
+c14_en_short_long_offtopic,en,offline,question_location,pass,,"{""ok"": 5, ""total"": 5}"
+c14_en_short_long_offtopic,en,offline,answered_label,FAIL,"q2: answered=no, truth partial ; q3: answered=partial, truth no","{""ok"": 3, ""total"": 5}"
+c14_en_short_long_offtopic,en,offline,points_coverage,FAIL,"q1 point 1: not_covered, truth covered ; q2 point 2: covered, truth not_covered ; q5 point 1: not_covered, truth covered ; q5 point 2: not_covered, truth covered","{""agree"": 7, ""total"": 11, ""pct"": 0.636}"
+c14_en_short_long_offtopic,en,offline,behavior_changes,pass,,"{""detected"": 2, ""intended"": 2, ""false_flags"": 0, ""normal_answers"": 3}"
+c14_en_short_long_offtopic,en,offline,timestamps_inside_answer,pass,,"{""checked"": 15}"
+c14_en_short_long_offtopic,en,offline,no_forbidden_content,pass,,{}
+c15_en_corrupted,en,offline,valid_output,pass,,"{""error_message"": ""Could not read this file. It may be corrupted or in an unsupported format.""}"
+c15_en_corrupted,en,offline,question_location,n/a,,{}
+c15_en_corrupted,en,offline,answered_label,n/a,,{}
+c15_en_corrupted,en,offline,points_coverage,n/a,,{}
+c15_en_corrupted,en,offline,behavior_changes,n/a,,{}
+c15_en_corrupted,en,offline,timestamps_inside_answer,n/a,,{}
+c15_en_corrupted,en,offline,no_forbidden_content,pass,,{}

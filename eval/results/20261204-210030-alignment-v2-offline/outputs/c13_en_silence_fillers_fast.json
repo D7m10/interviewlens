@@ -1,0 +1,497 @@
+{
+ "offline": {
+  "job_id": "244e10c0ccf14d028f573f1d25b60b4c",
+  "elapsed_s": 68.28,
+  "stages": {
+   "extracting_audio": 0.17,
+   "transcribing": 29.65,
+   "segmenting": 5.88,
+   "audio_analysis": 1.23,
+   "video_analysis": 28.98,
+   "answer_analysis": 2.28,
+   "change_detection": 0.07,
+   "done": 0.01
+  },
+  "error": null,
+  "status_stage": "done",
+  "status_error": null,
+  "align_source": "heuristic",
+  "report": {
+   "analysis_source": "heuristic",
+   "has_video": true,
+   "duration_s": 86.2,
+   "language": "en",
+   "warnings": [
+    "offline_mode"
+   ],
+   "warning_texts": [
+    {
+     "en": "Offline analysis mode (no Gemini key): question matching and content labels use simpler methods.",
+     "ar": "وضع التحليل دون اتصال (بدون مفتاح Gemini): مطابقة الأسئلة وتصنيف المحتوى يعتمدان على طرق أبسط."
+    }
+   ],
+   "entered": [
+    {
+     "id": "q1",
+     "status": "detected",
+     "segment_index": 0
+    },
+    {
+     "id": "q2",
+     "status": "detected",
+     "segment_index": 1
+    },
+    {
+     "id": "q3",
+     "status": "detected",
+     "segment_index": 2
+    },
+    {
+     "id": "q4",
+     "status": "detected",
+     "segment_index": 3
+    },
+    {
+     "id": "q5",
+     "status": "detected",
+     "segment_index": 4
+    }
+   ],
+   "segments": [
+    {
+     "index": 0,
+     "question_id": "q1",
+     "source": "entered",
+     "question_title": "Can you tell us about yourself and your call center experience?",
+     "spoken_text": "Can you tell us about yourself and your call center experience?",
+     "q_start": 0.66,
+     "q_end": 4.16,
+     "a_start": 4.9,
+     "a_end": 12.62,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "I worked for one year in an inbound call center for an internet provider. I handled billing questions and basic connection problems.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions call center or phone support experience",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Mentions the type of calls handled",
+       "status": "covered",
+       "time_s": 9.68
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.04,
+      "speech_rate_wpm": 171.0,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 7.72,
+      "word_count": 22,
+      "loudness_mean_db": -24.62,
+      "loudness_var": 12.16,
+      "pitch_var": 2.52
+     }
+    },
+    {
+     "index": 1,
+     "question_id": "q2",
+     "source": "entered",
+     "question_title": "Tell us about a call you found difficult and how you handled it.",
+     "spoken_text": "Tell us about a call you found difficult and how you handled it.",
+     "q_start": 13.94,
+     "q_end": 17.4,
+     "a_start": 20.15,
+     "a_end": 37.43,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "ok",
+     "organization": "fragmented",
+     "summary": "U -M -M, well, uh, there was, U -M -M, a customer who, uh, called about, U -M -M, a canceled order. Uh, I, U -M -M, checked the, uh, order history and, U -M -M, I offered, uh, a …",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Describes a specific call",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Explains what they did",
+       "status": "partial",
+       "time_s": 29.53
+      }
+     ],
+     "flags": {
+      "silence_before_s": "higher",
+      "fillers_per_100_words": "higher",
+      "loudness_mean_db": "lower",
+      "loudness_var": "higher"
+     },
+     "metrics": {
+      "silence_before_s": 2.75,
+      "speech_rate_wpm": 149.3,
+      "fillers_per_100_words": 11.63,
+      "filler_count": 5,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 17.28,
+      "word_count": 43,
+      "loudness_mean_db": -38.74,
+      "loudness_var": 30.95,
+      "pitch_var": 2.03
+     }
+    },
+    {
+     "index": 2,
+     "question_id": "q3",
+     "source": "entered",
+     "question_title": "How do you meet call time targets without rushing customers?",
+     "spoken_text": "How do you meet call time targets without rushing customers?",
+     "q_start": 38.58,
+     "q_end": 41.7,
+     "a_start": 42.46,
+     "a_end": 50.18,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "I keep the knowledge base open so I can find answers fast. Before I end the call, I ask if the problem is fully solved.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions efficient tools or scripts",
+       "status": "partial",
+       "time_s": 42.46
+      },
+      {
+       "point": "Mentions confirming the customer's issue is solved",
+       "status": "covered",
+       "time_s": 46.54
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 1.0,
+      "speech_rate_wpm": 194.3,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 7.72,
+      "word_count": 25,
+      "loudness_mean_db": -26.88,
+      "loudness_var": 14.72,
+      "pitch_var": 2.33
+     }
+    },
+    {
+     "index": 3,
+     "question_id": "q4",
+     "source": "entered",
+     "question_title": "What do you do when you do not know the answer to a question?",
+     "spoken_text": "What do you do when you do not know the answer to a question?",
+     "q_start": 51.25,
+     "q_end": 54.21,
+     "a_start": 55.17,
+     "a_end": 60.93,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "organized",
+     "summary": "I put the customer on a short hold and check the knowledge base or ask my team leader. Then I come back and explain exactly what will happen next and when they will hear from us.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Mentions checking a resource or asking a colleague",
+       "status": "covered",
+       "time_s": 55.17
+      },
+      {
+       "point": "Mentions telling the customer what happens next",
+       "status": "covered",
+       "time_s": 55.17
+      }
+     ],
+     "flags": {
+      "speech_rate_wpm": "higher",
+      "loudness_var": "lower"
+     },
+     "metrics": {
+      "silence_before_s": 1.19,
+      "speech_rate_wpm": 375.0,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 5.76,
+      "word_count": 36,
+      "loudness_mean_db": -22.45,
+      "loudness_var": 4.47,
+      "pitch_var": 2.34
+     }
+    },
+    {
+     "index": 4,
+     "question_id": "q5",
+     "source": "entered",
+     "question_title": "Why do you want to join our support team?",
+     "spoken_text": "Why do you want to join our support team?",
+     "q_start": 62.25,
+     "q_end": 64.43,
+     "a_start": 65.22,
+     "a_end": 72.8,
+     "answered": "yes",
+     "off_topic": false,
+     "has_example": false,
+     "length_label": "too_short",
+     "organization": "somewhat",
+     "summary": "I enjoy solving problems on the phone, and I know your team supports customers in both English and Arabic, which fits my skills.",
+     "summary_source": "excerpt",
+     "points": [
+      {
+       "point": "Connects motivation to the role",
+       "status": "not_covered",
+       "time_s": null
+      },
+      {
+       "point": "Mentions something specific about the company",
+       "status": "not_covered",
+       "time_s": null
+      }
+     ],
+     "flags": {},
+     "metrics": {
+      "silence_before_s": 0.97,
+      "speech_rate_wpm": 182.1,
+      "fillers_per_100_words": 0.0,
+      "filler_count": 0,
+      "pauses_per_min": 0.0,
+      "pause_count": 0,
+      "answer_duration_s": 7.58,
+      "word_count": 23,
+      "loudness_mean_db": -27.84,
+      "loudness_var": 19.11,
+      "pitch_var": 2.47
+     }
+    }
+   ],
+   "observations": [
+    {
+     "question_index": 0,
+     "timestamp_s": 4.9,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “Mentions call center or phone support experience”. The answer was quite short (22 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “Mentions call center or phone support experience”. كانت الإجابة قصيرة جدًا (22 كلمة)."
+     }
+    },
+    {
+     "question_index": 1,
+     "timestamp_s": 17.4,
+     "content_flags": [
+      "no_example",
+      "points_missing",
+      "fragmented"
+     ],
+     "metrics": [
+      "silence_before_s",
+      "fillers_per_100_words",
+      "loudness_mean_db",
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Silence before answering was longer (2.8 s vs. the candidate's typical 1.0 s). Filler words were more frequent (11.6 vs. 0.0 per 100 words). Voice level was quieter than in the candidate's other answers (-38.7 vs. -26.9 dB). Voice level varied more than usual (30.9 vs. 14.7 dB spread). The answer did not include a specific example of a real situation. Expected points not covered: “Describes a specific call”. The answer structure was fragmented (restarts, pauses or fillers broke the flow). Compared with the candidate's other answers.",
+      "ar": "كان الصمت قبل الإجابة أطول (2.8 ث مقارنةً بمعدل المرشح المعتاد 1.0 ث). كانت كلمات الحشو أكثر تكرارًا (11.6 مقابل 0.0 لكل 100 كلمة). كان مستوى الصوت أخفض من إجابات المرشح الأخرى (-38.7 مقابل -26.9 ديسيبل). تغيّر مستوى الصوت أكثر من المعتاد (30.9 مقابل 14.7 ديسيبل). لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. نقاط متوقعة لم تُغطَّ: “Describes a specific call”. كان هيكل الإجابة متقطعًا (إعادة بدء أو توقفات أو كلمات حشو قطعت التسلسل). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 2,
+     "timestamp_s": 42.46,
+     "content_flags": [
+      "no_example",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "The answer did not include a specific example of a real situation. The answer was quite short (25 words).",
+      "ar": "لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. كانت الإجابة قصيرة جدًا (25 كلمة)."
+     }
+    },
+    {
+     "question_index": 3,
+     "timestamp_s": 55.17,
+     "content_flags": [
+      "no_example",
+      "too_short"
+     ],
+     "metrics": [
+      "speech_rate_wpm",
+      "loudness_var"
+     ],
+     "text": {
+      "en": "Speech was faster than the candidate's usual pace (375 vs. 182 words/min). Voice level was more even than usual (4.5 vs. 14.7 dB spread). The answer did not include a specific example of a real situation. The answer was quite short (36 words). Compared with the candidate's other answers.",
+      "ar": "كان الكلام أسرع من معدل المرشح المعتاد (375 مقابل 182 كلمة/دقيقة). كان مستوى الصوت أكثر ثباتًا من المعتاد (4.5 مقابل 14.7 ديسيبل). لم تتضمن الإجابة مثالًا محددًا من موقف حقيقي. كانت الإجابة قصيرة جدًا (36 كلمة). مقارنةً بإجابات المرشح الأخرى."
+     }
+    },
+    {
+     "question_index": 4,
+     "timestamp_s": 65.22,
+     "content_flags": [
+      "points_missing",
+      "too_short"
+     ],
+     "metrics": [],
+     "text": {
+      "en": "Expected points not covered: “Connects motivation to the role”, “Mentions something specific about the company”. The answer was quite short (23 words).",
+      "ar": "نقاط متوقعة لم تُغطَّ: “Connects motivation to the role”, “Mentions something specific about the company”. كانت الإجابة قصيرة جدًا (23 كلمة)."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "key": "points_missing",
+     "question_index": 0,
+     "text": {
+      "en": "For \"Can you tell us about yourself and your call center experie…\", the expected points “Mentions call center or phone support experience” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Can you tell us about yourself and your call center experie…\" لم تُغطَّ النقاط المتوقعة “Mentions call center or phone support experience”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      4.9
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 1,
+     "text": {
+      "en": "For \"Tell us about a call you found difficult and how you handle…\", the expected points “Describes a specific call” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Tell us about a call you found difficult and how you handle…\" لم تُغطَّ النقاط المتوقعة “Describes a specific call”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      20.15
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 1,
+     "text": {
+      "en": "Review the moment in \"Tell us about a call you found difficult and how you handle…\" where the candidate's response pattern changed (silence before reply, filler words per 100 words, voice level).",
+      "ar": "راجع اللحظة في \"Tell us about a call you found difficult and how you handle…\" التي تغيّر فيها نمط استجابة المرشح (الصمت قبل الرد، كلمات الحشو لكل 100 كلمة، مستوى الصوت)."
+     },
+     "times": [
+      17.4,
+      17.4,
+      17.4,
+      17.4
+     ]
+    },
+    {
+     "key": "no_example",
+     "question_index": 2,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"How do you meet call time targets without rushing customers?\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"How do you meet call time targets without rushing customers?\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      42.46
+     ]
+    },
+    {
+     "key": "too_short",
+     "question_index": 2,
+     "text": {
+      "en": "The answer to \"How do you meet call time targets without rushing customers?\" was short; a follow-up could ask for more detail.",
+      "ar": "كانت إجابة \"How do you meet call time targets without rushing customers?\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."
+     },
+     "times": [
+      42.46
+     ]
+    },
+    {
+     "key": "no_example",
+     "question_index": 3,
+     "text": {
+      "en": "Consider a follow-up asking for one specific example for \"What do you do when you do not know the answer to a questio…\" (situation, action, result).",
+      "ar": "يمكنك طرح سؤال متابعة يطلب مثالًا محددًا لسؤال \"What do you do when you do not know the answer to a questio…\" (الموقف، الإجراء، النتيجة)."
+     },
+     "times": [
+      55.17
+     ]
+    },
+    {
+     "key": "too_short",
+     "question_index": 3,
+     "text": {
+      "en": "The answer to \"What do you do when you do not know the answer to a questio…\" was short; a follow-up could ask for more detail.",
+      "ar": "كانت إجابة \"What do you do when you do not know the answer to a questio…\" قصيرة؛ يمكن طلب مزيد من التفاصيل في سؤال متابعة."
+     },
+     "times": [
+      55.17
+     ]
+    },
+    {
+     "key": "pattern",
+     "question_index": 3,
+     "text": {
+      "en": "Review the moment in \"What do you do when you do not know the answer to a questio…\" where the candidate's response pattern changed (speech rate, voice level variation).",
+      "ar": "راجع اللحظة في \"What do you do when you do not know the answer to a questio…\" التي تغيّر فيها نمط استجابة المرشح (معدل الكلام، تغيّر مستوى الصوت)."
+     },
+     "times": [
+      55.17,
+      55.17
+     ]
+    },
+    {
+     "key": "points_missing",
+     "question_index": 4,
+     "text": {
+      "en": "For \"Why do you want to join our support team?\", the expected points “Connects motivation to the role”, “Mentions something specific about the company” were not covered; consider asking about them in a follow-up.",
+      "ar": "في سؤال \"Why do you want to join our support team?\" لم تُغطَّ النقاط المتوقعة “Connects motivation to the role”, “Mentions something specific about the company”؛ يمكنك السؤال عنها في سؤال متابعة."
+     },
+     "times": [
+      65.22
+     ]
+    }
+   ],
+   "trend_statements": [
+    {
+     "en": "Speech rate differed between personal and behavioral questions (177 vs. 240).",
+     "ar": "اختلف معدل الكلام بين الأسئلة الشخصية والسلوكية (177 مقابل 240)."
+    },
+    {
+     "en": "Filler words per 100 words differed between personal and behavioral questions (0.0 vs. 3.9).",
+     "ar": "اختلف كلمات الحشو لكل 100 كلمة بين الأسئلة الشخصية والسلوكية (0.0 مقابل 3.9)."
+    }
+   ],
+   "baseline": {
+    "speech_rate_wpm": 182.1,
+    "silence_before_s": 1.04,
+    "pauses_per_min": 0.0,
+    "fillers_per_100_words": 0.0,
+    "answer_duration_s": 7.72,
+    "loudness_mean_db": -26.88,
+    "loudness_var": 14.72,
+    "pitch_var": 2.34,
+    "head_movement": null,
+    "posture_shift_per_min": null,
+    "repetitive_movement_per_min": 0.0
+   },
+   "forbidden_keys": []
+  }
+ }
+}
